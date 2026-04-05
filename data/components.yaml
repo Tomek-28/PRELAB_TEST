@@ -1,0 +1,2578 @@
+components:
+  - id: u-trubice
+    z_index: 50
+    name: U-trubice
+    type: assembly
+    scale: 0.5
+    component_source: internal
+    note_short: Skleněná trubice ve tvaru U (spojené nádoby)
+    note_long: |
+      Skleněná trubice ohnutá do tvaru písmene U. V laboratoři má
+      široké využití – jako kapalinový manometr pro měření tlaku,
+      jako solný můstek v elektrochemii, nebo naplněná sušidlem
+      pro sušení procházejících plynů.
+    link_wiki: https://cs.wikipedia.org/wiki/Spojen%C3%A9_n%C3%A1doby
+    connectors:
+      - id: A
+        number: 1
+        x: 62
+        y: 10
+        compatibility:
+          - group: sklenene_nadoby
+      
+      - id: B
+        number: 2
+        x: 62
+        y: 300
+
+      - id: C
+        number: 1
+        x: 610
+        y: 10
+
+      - id: D
+        number: 2
+        x: 610
+        y: 300
+
+  - id: hadice
+    z_index: 100
+    name: Laboratorní hadice
+    type: connections
+    scale: 0.6
+    component_source: internal
+    note_short: Flexibilní spojovací prvek pro rozvod kapalin, plynů a vakua v aparaturách.
+    note_long: |
+      Laboratorní hadice slouží k flexibilnímu propojení součástí aparatur, jako jsou chladiče, vývěvy či zásobní nádoby. Podle materiálu se dělí na gumové pro běžné rozvody vody nebo plynů a silikonové, které vynikají vysokou tepelnou a chemickou odolností. Pro specifické účely se používají hadice z PVC nebo Tygonu, které jsou často průhledné a umožňují sledovat tok média uvnitř systému. Důležitou variantou jsou vakuové hadice se silnou stěnou, které zabraňují kolapsu trubice při působení vnějšího atmosférického tlaku. Hadice se upevňují na skleněné olivky, přičemž pro snadnější nasazení lze sklo navlhčit vodou nebo glycerolem. Při práci s vyšším tlakem je nezbytné zajistit všechny spoje hadicovými sponami nebo drátkováním, aby nedošlo k jejich nebezpečnému uvolnění z nástavce.
+    link_wiki: https://cs.wikipedia.org/wiki/Hadice_(technika)
+    connectors:
+      - id: A
+        number: 1
+        x: 50
+        y: 165
+      - id: B
+        number: 1
+        x: 1337
+        y: 155
+
+  - id: zkumavka
+    z_index: 100
+    name: Zkumavka
+    type: assembly
+    scale: 0.5
+    component_source: internal
+    note_short: Štíhlá válcovitá nádoba pro provádění reakcí v malém měřítku.
+    note_long: |
+      Zkumavka je jednou z nejrozšířenějších laboratorních pomůcek válcovitého tvaru, která je na jednom konci otevřená a na druhém uzavřená kulatým, plochým nebo kónickým dnem. V chemii se využívá především pro kvalitativní analýzu a pozorování změn v malých objemech vzorků. Vyrábí se z tenkostěnného borosilikátového skla, což umožňuje její přímé zahřívání v plameni kahanu. Kromě standardních typů existují také zkumavky se skleněným zábrusem pro hermetické uzavření zátkou nebo graduované varianty pro orientační měření objemu. Při práci se zkumavky ukládají do speciálních stojanů a pro manipulaci za tepla se používají dřevěné nebo kovové držáky. V biologii a medicíně slouží k odběrům a kultivaci mikroorganismů nebo ke zpracování vzorků v centrifugách.
+    link_wiki: https://cs.wikipedia.org/wiki/Zkumavka
+    connectors:
+      - id: A
+        number: 1
+        x: 60
+        y: 0
+      - id: B
+        number: 2
+        x: 60
+        y: 120
+      - id: C
+        number: 1
+        x: 60
+        y: 420
+
+  - id: pipetovaci_balonek
+    z_index: 100
+    name: Pipetovací balónek
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Gumová pomůcka se třemi ventily pro bezpečné nasávání kapalin pipetami.
+    note_long: |
+      Pipetovací balónek, známý jako Peleova hruška, slouží k bezpečnému nasávání kapalin do pipet. Skládá se ze tří ventilů pro ovládání tlaku. Horní ventil vypouští vzduch pro vytvoření podtlaku, středový nasává kapalinu do pipety a postranní ji kontrolovaně vypouští. Pomůcka eliminuje riziko poleptání či otravy při nasávání ústy. Je vyrobena z odolného kaučuku a spodní nástavec těsně přiléhá k pipetám různých průměrů. Při práci je nutné zabránit vniku kapaliny do ventilů, aby nedošlo k jejich poškození.
+    link_wiki: https://cs.wikipedia.org/wiki/Pipeta
+    connectors:
+      - id: A
+        number: 1
+        x: 142
+        y: 422
+  - id: teplomer
+    z_index: 100
+    name: Rtuťový teploměr
+    type: measurement
+    scale: 0.35
+    component_source: internal
+    note_short: Skleněný teploměr využívající roztažnost rtuti pro měření teploty.
+    note_long: |
+      Rtuťový teploměr je klasický měřicí přístroj fungující na principu teplotní roztažnosti kapalné rtuti uzavřené v úzké skleněné kapiláře. Poskytuje vysokou přesnost měření ve velkém teplotním rozsahu, typicky od bodu tuhnutí rtuti (-39 °C) až po bod varu (+357 °C), případně výše u speciálních typů. Kvůli vysoké toxicitě rtuťových par při rozbití se v běžné praxi nahrazuje lihovými nebo digitálními variantami, ale v laboratořích se pro svou přesnost a stabilitu stále využívá pro kalibraci a přesná měření.
+    link_wiki: https://cs.wikipedia.org/wiki/Teplom%C4%9Br
+    connectors:
+      - id: A
+        number: 2
+        x: 52
+        y: 500
+      - id: B
+        number: 1
+        x: 52
+        y: 662
+  - id: odsavaci_zkumavka
+    z_index: 100
+    name: Odsávací zkumavka
+    type: assembly
+    scale: 0.5
+    component_source: external
+    note_short: Zkumavka s postranním tubusem pro filtraci nebo odvod plynů.
+    note_long: |
+      Odsávací zkumavka, často označovaná jako frakční, je skleněná nádoba vybavená postranním tubusem pro připojení hadice. Tento prvek umožňuje vytvoření podtlaku pomocí vývěvy nebo bezpečný odvod vyvíjených plynů mimo reakční prostor. Využívá se především v mikropreparativní chemii pro filtraci za sníženého tlaku přes Büchnerovu nálevku nebo při jednoduchých destilacích v malém měřítku. Je vyrobena z tepelně odolného borosilikátového skla, což dovoluje přímý ohřev vzorku. Postranní vývod je navržen tak, aby na něj bylo možné těsně nasunout standardní laboratorní hadice.
+    link_wiki: https://cs.wikipedia.org/wiki/Zkumavka
+    connectors:
+      - id: A
+        number: 1
+        x: 87
+        y: 0
+      - id: B
+        number: 1
+        x: 87
+        y: 400
+      - id: C
+        number: 1
+        x: 230
+        y: 115
+  - id: stojan
+    z_index: 100
+    name: Laboratorní stojan
+    type: assembly
+    scale: 0.5
+    component_source: internal
+    note_short: Kovová konstrukce pro upevnění a stabilizaci laboratorních aparatur.
+    note_long: |
+      Laboratorní stojan je základní montážní prvek tvořený těžkou litinovou nebo ocelovou základnou a svislou kovovou tyčí. Slouží jako nosná konstrukce pro sestavování složitějších aparatur, kde je nutné fixovat různé nádoby a přístroje ve zvolené výšce a poloze. Na tyč stojanu se pomocí křížových svorek připevňují držáky, kruhy nebo byrety. Díky robustní základně zajišťuje stabilitu celé sestavy a brání jejímu převržení při experimentech. Je nezbytný při destilaci, filtraci i titraci. Povrch tyče bývá upraven tak, aby odolával korozi a chemickým výparům.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_stojan
+    connectors:
+      - id: B  
+        number: 1
+        x: 154
+        y: 205
+      - id: A  
+        number: 1
+        x: 154
+        y: 135
+      - id: C  
+        number: 1
+        x: 154
+        y: 588
+      - id: D  
+        number: 1
+        x: 154
+        y: 820
+      - id: E  
+        number: 1
+        x: 154
+        y: 975
+      - id: F
+        number: 1
+        x: 154
+        y: 1040
+      - id: G
+        number: 1
+        x: 154
+        y: 1150
+      - id: H
+        number: 1
+        x: 154
+        y: 1250
+  - id: prasnice
+    z_index: 100
+    name: Prachovnice (Reagenční láhev)
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Širokohrdlá skleněná nádoba se zábrusem pro uchovávání pevných látek.
+    note_long: |
+      Prachovnice je specifický typ reagenční lahve s velmi širokým hrdlem, které umožňuje snadnou manipulaci s pevnými či sypkými látkami pomocí lžičky nebo špachtle. Je opatřena normalizovaným skleněným zábrusem a odpovídající zabroušenou zátkou, což zajišťuje prachotěsné a bezpečné uzavření obsahu. Vyrábí se z čirého nebo tmavého skla, které chrání citlivé chemikálie před účinky světla. V laboratoři se využívá k dlouhodobému skladování zásobních chemikálií, jako jsou soli, granuláty nebo práškové látky typu škrobu. Díky své stabilitě a chemické odolnosti skla je vhodná pro většinu laboratorních a technických provozů.
+    link_wiki: https://cs.wikipedia.org/wiki/Reagen%C4%8Dn%C3%AD_l%C3%A1hev
+    connectors:
+      - id: A
+        number: 1
+        x: 136
+        y: 60
+      - id: B
+        number: 1
+        x: 136
+        y: 415
+  - id: ph_indikator_kruh
+    z_index: 100
+    name: pH indikátor (barevná škála)
+    type: measurement
+    scale: 0.5
+    component_source: internal
+    note_short: Barevná srovnávací stupnice pro vizuální stanovení hodnoty pH.
+    note_long: |
+      Barevná škála pH indikátoru slouží jako referenční standard pro rychlé určení kyselosti nebo zásaditosti roztoků. Každý barevný segment na kruhovém schématu odpovídá specifické hodnotě na stupnici pH, obvykle v rozsahu od 0 do 14. Používá se v kombinaci s univerzálními indikátorovými papírky, které po kontaktu se vzorkem změní barvu v závislosti na koncentraci oxoniových iontů. Porovnáním barvy namočeného papírku s touto tištěnou škálou lze snadno a bez použití elektronických přístrojů odečíst přibližnou hodnotu pH testované látky. Je to nezbytná pomůcka pro rychlou orientaci při laboratorní práci i v terénu.
+    link_wiki: https://cs.wikipedia.org/wiki/PH_indik%C3%A1tor
+    connectors:
+      - id: A
+        number: 1
+        x: 130
+        y: 130
+  - id: lakmusovy_papirek
+    z_index: 100
+    name: Lakmusový papírek
+    type: measurement
+    scale: 0.5
+    component_source: internal
+    note_short: Diagnostický proužek impregnovaného papíru pro detekci pH roztoků.
+    note_long: |
+      Lakmusový papírek je jedním z nejstarších acidobazických indikátorů používaných k určení chemické povahy látek. Jedná se o proužek papíru impregnovaný směsí přírodních barviv, která mění barvu v závislosti na pH prostředí. Klasický modrý lakmus v kyselém roztoku zčervená, zatímco červený lakmus v zásaditém prostředí zmodrá. Univerzální indikátorové papírky (často žluté) pak poskytují širší barevné spektrum pro odhad konkrétní hodnoty pH. Jde o jednorázový spotřební materiál, který po namočení do vzorku poskytuje okamžitou vizuální odezvu o kyselosti či zásaditosti, což je klíčové pro bezpečnost a kontrolu reakcí.
+    link_wiki: https://cs.wikipedia.org/wiki/Lakmus
+    connectors:
+      - id: A
+        number: 1
+        x: 57
+        y: 130
+  - id: wurtzova_banka
+    z_index: 100
+    name: Wurtzova baňka
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Destilační baňka s kulatým dnem a postranním tubusem pro odvod par.
+    note_long: |
+      Wurtzova baňka je speciální typ destilační nádoby s kulatým dnem, která je vybavena pevně zataveným postranním tubusem. Tento tubus je obvykle skloněn dolů a slouží k přímému odvádění par do chladiče bez nutnosti použití dalších destilačních nástavců. Kulatý tvar baňky umožňuje rovnoměrný ohřev celého objemu kapaliny, čímž se minimalizuje riziko lokálního přehřátí vzorku. Je vyrobena z vysoce odolného borosilikátového skla. Používá se zejména při jednoduchých destilacích za atmosférického tlaku, kde tubus zajišťuje bezpečné a těsné propojení s navazujícím chladicím systémem.
+    link_wiki: https://cs.wikipedia.org/wiki/Ba%C5%88ka_(chemie)
+    connectors:
+      - id: A
+        number: 1
+        x: 151
+        y: 0
+      - id: B
+        number: 1
+        x: 150
+        y: 280
+      - id: C
+        number: 1
+        x: 460
+        y: 274
+      - id: D
+        number: 1
+        x: 150
+        y: 515
+  - id: promyvacka
+    z_index: 100
+    name: Plynová promývačka
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Nádoba pro čištění, sušení nebo pohlcování plynů v kapalině.
+    note_long: |
+      Plynová promývačka, známá také jako Drechselova láhev, slouží k efektivnímu kontaktu plynu s kapalinou za účelem jeho vyčištění nebo sušení. Konstrukce se skládá ze skleněné válcové nádoby a hlavice se dvěma trubicemi. Vstupní trubice sahá až téměř ke dnu nádoby, což nutí plyn probublávat celým sloupcem kapalného média, zatímco výstupní trubice odvádí upravený plyn dále do aparatury. Využívá se například k odstraňování vlhkosti pomocí kyseliny sírové nebo k pohlcování nežádoucích plynných příměsí do vhodných absorpčních roztoků. Slouží také k vizuální kontrole rychlosti toku plynů systémem.
+    link_wiki: https://cs.wikipedia.org/wiki/Prom%C3%BDva%C4%8Dka
+    connectors:
+      - id: A
+        number: 1
+        x: 25
+        y: 25
+      - id: B
+        number: 1
+        x: 355
+        y: 55
+  - id: laboratorni_lzicka
+    z_index: 100
+    name: Laboratorní lžička
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Pomůcka pro odběr a manipulaci s pevnými chemikáliemi.
+    note_long: |
+      Laboratorní lžička je univerzální nástroj určený k bezpečnému odběru, přenášení a dávkování pevných sypkých látek nebo krystalických chemikálií. Nejčastěji se vyrábí z nerezové oceli, která zajišťuje vysokou chemickou odolnost a snadnou sterilizaci, ale existují i varianty z plastu nebo porcelánu. Často bývá kombinována se špachtlí na druhém konci rukojeti, což umožňuje přesnější manipulaci s malým množstvím vzorku. Využívá se při navažování látek na vahách, plnění zkumavek nebo při přípravě směsí. Díky svému tvaru umožňuje snadný přístup i do hlubších reagenčních lahví a prachovnic. Je nezbytné ji po každém použití důkladně očistit, aby nedošlo ke křížové kontaminaci vzorků.
+    link_wiki: https://cs.wikipedia.org/wiki/L%C5%BEi%C4%8Dka_(n%C3%A1stroj)
+    connectors:
+      - id: A
+        number: 1
+        x: 36
+        y: 0
+      - id: B
+        number: 1
+        x: 36
+        y: 780
+  - id: laboratorni_svorka
+    z_index: 100
+    name: Laboratorní držák
+    type: assembly
+    scale: 0.5
+    component_source: internal
+    note_short: Nastavitelný držák pro bezpečné uchopení baněk, chladičů a jiného skla.
+    note_long: |
+      Laboratorní svorka, často nazývaná držák, je mechanický nástroj určený k pevnému uchopení skleněného nádobí v rámci aparatury. Čelisti jsou obvykle potaženy korkem nebo gumou, což chrání sklo před poškrábáním a zajišťuje lepší přilnavost. Pomocí regulačního šroubu lze přesně nastavit sílu sevření, aby nádoba držela stabilně, ale nedošlo k jejímu prasknutí. Svorka je zakončena kovovou tyčí, která se upevňuje do křížové svorky na stojanu. Je nepostradatelná při sestavování destilačních kolon nebo fixaci baněk nad kahanem.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_stojan
+    connectors:
+      - id: A
+        number: 1
+        x: 765
+        y: 45
+      - id: B
+        number: 1
+        x: 430
+        y: 45
+      - id: C
+        number: 1
+        x: 150
+        y: 45
+  - id: krizova_svorka
+    z_index: 100
+    name: Křížová svorka
+    type: assembly
+    scale: 0.5
+    component_source: internal
+    note_short: Spojovací prvek pro kolmé propojení tyče stojanu a držáku.
+    note_long: |
+      Křížová svorka je základní montážní prvek, který slouží k pevnému spojení dvou kovových tyčí pod úhlem 90 stupňů. Typicky se používá k připevnění držáků, kruhů nebo byret k tyči laboratorního stojanu. Obsahuje dva nezávislé přítlačné šrouby, které umožňují snadnou a rychlou změnu výšky nebo orientace upevněných prvků. Vyrábí se z odolné slitiny kovů, aby odolala mechanickému tlaku i agresivnímu laboratornímu prostředí. Díky své konstrukci zajišťuje stabilitu celé chemické aparatury a brání nechtěnému pohybu jejích součástí.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_stojan
+    connectors:
+      - id: A
+        number: 1
+        x: 54
+        y: 65
+      - id: B
+        number: 1
+        x: 221
+        y: 65
+  - id: trojnozka
+    z_index: 100
+    name: Trojnožka
+    type: assembly
+    scale: 0.5
+    component_source: internal
+    note_short: Kovový podstavec se třemi nohami pro bezpečný ohřev nádob nad kahanem.
+    note_long: |
+      Trojnožka je stabilní tříramenný kovový podstavec určený k bezpečnému umístění chemického skla nad laboratorním kahanem. Skládá se z horního nosného kruhu a tří šikmo postavených nohou, které zajišťují stabilitu aparatury a zabraňují jejímu převržení. Na kruhovou základnu se zpravidla pokládá keramická síťka, která zajišťuje rovnoměrný rozptyl tepla a chrání dno kádinek či baněk před prasknutím vlivem přímého žáru plamene. Je nezbytná při provádění operací jako je vaření, odpařování nebo rozpouštění látek za tepla. Výška trojnožky je standardizována tak, aby pod ni bylo možné snadno umístit a regulovat Bunsenův kahan.
+    link_wiki: https://cs.wikipedia.org/wiki/Trojno%C5%BEka
+    connectors:
+      - id: A
+        number: 4
+        x: 248
+        y: -80
+  - id: prikapavaci_nalevka
+    z_index: 100
+    name: Dělicí nálevka (válcovitá)
+    type: containers
+    scale: 0.35
+    component_source: internal
+    note_short: Válcovitá nádoba s kohoutem pro přesné dávkování kapalin do reakce.
+    note_long: |
+      Přikapávací nálevka je specializovaná laboratorní nádoba válcovitého tvaru vybavená v dolní části kohoutem pro přesnou regulaci přítoku kapaliny do reakční směsi. Na rozdíl od běžné dělicí nálevky bývá často opatřena orientační stupnicí pro sledování objemu a někdy i trubicí pro vyrovnávání tlaku, což umožňuje plynulé dávkování i v uzavřených systémech. V horní části má normalizovaný zábrus pro zátku a v dolní části výtokovou trubici pro napojení na baňku. Je nepostradatelná při syntézách, kde je nutné udržovat nízkou koncentraci jednoho z reaktantů nebo řídit exotermní průběh reakce.
+    link_wiki: https://cs.wikipedia.org/wiki/D%C4%9Blic%C3%AD_n%C3%A1levka
+    connectors:
+      - id: A
+        number: 1
+        x: 100
+        y: 0
+      - id: B
+        number: 1
+        x: 100
+        y: 370
+      - id: C
+        number: 1
+        x: 100
+        y: 910      
+
+  - id: soxhletuv_extraktor
+    z_index: 100
+    name: Soxhletův extraktor
+    type: devices
+    scale: 0.5
+    component_source: external
+    note_short: Zařízení pro automatickou kontinuální extrakci látek z pevných vzorků.
+    note_long: |
+      Soxhletův extraktor je sofistikované skleněné zařízení určené pro kontinuální extrakci látek z pevných materiálů pomocí těkavých rozpouštědel. Skládá se z hlavní extrakční komory, postranní trubice pro přívod par a sifonového mechanismu, který periodicky odvádí nasycený extrakt zpět do varné baňky. Pevný vzorek se umísťuje do porézní papírové patrony. Systém pracuje automaticky a umožňuje vysoce efektivní vylohování i malého množství cílové látky při minimální spotřebě rozpouštědla díky neustálé recirkulaci čistého kondenzátu. Je klíčovým nástrojem v potravinářské chemii a analýze životního prostředí.
+    link_wiki: https://cs.wikipedia.org/wiki/Soxhlet%C5%AFv_extraktor
+    connectors:
+      - id: A
+        number: 2
+        x: 81 
+        y: 0
+      - id: B
+        number: 1
+        x: 81
+        y: 220
+      - id: C
+        number: 1
+        x: 81
+        y: 550
+      - id: D
+        number: 1
+        x: 81
+        y: 1000
+  - id: claisenuv_nastavec
+    z_index: 100
+    name: Claisenův nástavec
+    type: connections
+    scale: 0.5
+    component_source: internal
+    note_short: Vícehrdlý destilační nástavec pro rozšíření možností zapojení aparatury.
+    note_long: |
+      Claisenův nástavec je vícehrdlý skleněný prvek, který rozšiřuje možnosti zapojení do hrdla baňky. Typicky obsahuje jedno svislé hrdlo pro upevnění teploměru a druhé postranní hrdlo, které slouží pro připojení přikapávací nálevky nebo chladiče. Tato konstrukce je zásadní pro destilace, kde hrozí vzkypění směsi, protože prodloužená cesta par brání mechanickému přenosu kapek do destilátu. Všechny spoje jsou opatřeny normalizovanými zábrusy, což zaručuje dokonalou těsnost celé aparatury i za sníženého tlaku. Díky své variabilitě je nepostradatelný při složitějších organických syntézách vyžadujících současné měření a dávkování.
+    link_wiki: https://cs.wikipedia.org/wiki/Z%C3%A1brus
+    connectors:
+      - id: A
+        number: 1
+        x: 45
+        y: 60
+      - id: B
+        number: 1
+        x: 197
+        y: 0
+      - id: C
+        number: 1
+        x: 45
+        y: 430
+  - id: led
+    z_index: 100
+    name: Led
+    type: other
+    scale: 0.5
+    component_source: external
+    note_short: Pevné skupenství vody používané pro chlazení reakcí v lázních.
+    note_long: Led představuje pevné skupenství vody o teplotě nula stupňů Celsia nebo nižší. V laboratorní praxi se využívá především pro tvorbu chladicích lázní, které umožňují udržovat nízkou teplotu reakčních směsí a zpomalovat prudké exotermní děje. Často se používá ve formě ledové drti smíchané s vodou pro zajištění lepšího tepelného kontaktu s povrchem baňky. V kombinaci s vhodnými solemi lze připravit i chladicí směsi s teplotou hluboko pod bodem mrazu. Je nezbytný pro izolaci citlivých látek a při krystalizaci produktů z roztoků.
+    link_wiki: https://cs.wikipedia.org/wiki/Led
+    connectors:
+      - id: A
+        number: 1
+        x: 64
+        y: 64
+  - id: kapka_vody
+    z_index: 100
+    name: Kapka vody
+    type: other
+    scale: 0.5
+    component_source: internal
+    note_short: Kapalná fáze vody reprezentující rozpouštědlo nebo reakční médium.
+    note_long: Kapka vody je základní formou kapalného skupenství nejběžnějšího polárního rozpouštědla v chemii. V laboratoři se voda používá v různých stupních čistoty, od běžné užitkové vody pro chlazení až po destilovanou nebo ultračistou vodu pro analytické účely. Díky své schopnosti rozpouštět široké spektrum anorganických i organických látek slouží jako klíčové reakční médium. Kapka vody také demonstruje jev povrchového napětí, který je podstatný při mnoha fyzikálně-chemických měřeních a při precizní manipulaci s pipetami, byretami či jiným odměrným sklem.
+    link_wiki: https://cs.wikipedia.org/wiki/Voda
+  - id: para
+    z_index: 100
+    name: Vodní pára
+    type: other
+    scale: 0.5
+    component_source: external
+    note_short: Plynné skupenství vody vznikající při varu nebo odpařování.
+    note_long: Vodní pára je plynné skupenství vody, které vzniká při překročení bodu varu nebo pozvolným vypařováním z hladiny. V laboratorní technice se využívá především při destilaci s vodní párou, která umožňuje oddělování látek s vysokým bodem varu za nižších teplot, čímž se předchází jejich tepelnému rozkladu. Pára se také používá jako efektivní teplonosné médium v duplikátorových nádobách nebo pro sterilizaci v autoklávech. V aparaturách je nutné počítat s její následnou kondenzací v chladičích, kde se vrací do kapalného stavu a uvolňuje skupenské teplo.
+    link_wiki: https://cs.wikipedia.org/wiki/Vodn%C3%AD_p%C3%A1ra
+    connectors:
+  - id: vodovodni_kohout
+    z_index: 100
+    name: Vodovodní kohout
+    type: other
+    scale: 0.5
+    component_source: internal
+    note_short: Zdroj užitkové vody pro chlazení a mytí laboratorního skla.
+    note_long: Vodovodní kohout je technické zařízení sloužící jako primární zdroj vody pro laboratorní pracoviště. V chemické praxi se využívá hlavně pro napájení chladicích systémů, jako jsou Liebigovy nebo spirálové chladiče, kde zajišťuje kontinuální průtok a odvod tepla z aparatur. Dále slouží k hrubému mytí laboratorního skla a jako základní bezpečnostní prvek pro okamžitý oplach při zasažení pokožky chemikálií. Bývá vybaven olivkou pro bezpečné nasazení hadice. Regulace průtoku umožňuje nastavit optimální rychlost chlazení systému v závislosti na intenzitě prováděné destilace.
+    link_wiki: https://cs.wikipedia.org/wiki/Vodovodn%C3%AD_kohoutek
+    connectors:
+      - id: A
+        number: 1
+        x: 45
+        y: 750
+  - id: kapilara
+    z_index: 100
+    name: Kapilára
+    type: assembly
+    scale: 0.5
+    component_source: external
+    note_short: Velmi úzká skleněná trubička pro vzlínání kapalin nebo nanášení mikro-vzorků.
+    note_long: |
+      Kapilára je skleněná trubice s extrémně malým vnitřním průměrem, která využívá kapilární jevy pro samovolné vzlínání kapalin proti směru gravitace. V laboratoři se nejčastěji používá pro nanášení malých objemů vzorků při tenkovrstvé chromatografii nebo pro přesné stanovení bodu tání pevných látek. Díky své jemnosti umožňuje pracovat s mikrolitrovými objemy, což je klíčové v analytické chemii. Vyrábí se z borosilikátového skla, které je chemicky inertní a odolné vůči vysokým teplotám. Při práci vyžaduje tato křehká pomůcka velmi opatrnou manipulaci, aby nedošlo k jejímu zlomení.
+    link_wiki: https://cs.wikipedia.org/wiki/Kapil%C3%A1ra
+    connectors:
+      - id: A
+        number: 1
+        x: 50
+        y: 20
+      - id: B
+        number: 1
+        x: 50
+        y: 580
+  - id: sklenena_trubice_rovna
+    z_index: 100
+    name: Skleněná trubice (přímá)
+    type: assembly
+    scale: 0.5
+    component_source: external
+    note_short: Základní skleněný segment pro vedení médií a propojování součástí aparatury.
+    note_long: |
+      Skleněná trubice je fundamentálním prvkem pro konstrukci laboratorních aparatur. Slouží k bezpečnému vedení plynů a kapalin mezi jednotlivými nádobami. Vyrábí se z borosilikátového skla, které vyniká vysokou chemickou odolností a schopností snášet teplotní šoky. V plameni kahanu ji lze snadno tvarovat, ohýbat nebo tavit, což umožňuje vytváření spojů na míru konkrétnímu experimentu. V praxi se často kombinuje s pryžovými hadicemi nebo se vkládá do zátek, čímž zajišťuje hermetické propojení systému. Je nezbytná pro stavbu destilačních souprav i jednoduchých aparatur pro vývoj plynů.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_sklo
+    connectors:
+      - id: A
+        number: 1
+        x: 0
+        y: 36
+      - id: B
+        number: 1
+        x: 382
+        y: 36
+  - id: sklenena_trubice_zahnuta
+    z_index: 100
+    name: Skleněná trubice (zahnutá)
+    type: assembly
+    scale: 0.5
+    component_source: external
+    note_short: Zahnutý skleněný segment pro změnu směru vedení médií v aparatuře.
+    note_long: Zahnutá skleněná trubice, často nazývaná laboratorní koleno, je nezbytným prvkem pro propojování součástí aparatur, které nejsou v přímé linii. Umožňuje plynulou změnu směru toku plynů nebo kapalin, nejčastěji pod úhlem devadesáti stupňů. Vyrábí se z borosilikátového skla, což zaručuje vysokou tepelnou a chemickou odolnost. Využívá se při sestavování destilačních souprav, aparatur pro vývoj plynů nebo k propojení baněk přes zátky. Díky hladkému vnitřnímu povrchu minimalizuje odpor proudění a snadno se čistí.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_sklo
+    connectors:
+      - id: A
+        number: 1
+        x: 0
+        y: 196
+      - id: B
+        number: 1
+        x: 245
+        y: 10
+  - id: skleneny_adapter_redukce
+    z_index: 100
+    name: Skleněný adaptér (redukce)
+    type: connections
+    scale: 0.5
+    component_source: internal
+    note_short: Skleněný přechodový prvek pro spojování součástí různých průměrů.
+    note_long: Skleněný adaptér, známý také jako redukce nebo přechodka, slouží k těsnému propojení laboratorních komponent s odlišnými rozměry trubic či hrdel. Tento prvek zajišťuje plynulý přechod a integritu cesty médií v rámci aparatury, což je klíčové pro udržení tlaku nebo vakua. Vyrábí se z borosilikátového skla a může disponovat normalizovanými zábrusy nebo kónickými konci pro fixaci hadicemi. Je nepostradatelný při montáži komplexních destilačních sestav, kde je vyžadována vysoká modularita a přesné lícování jednotlivých skleněných dílů.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_sklo
+    connectors:
+      - id: A
+        number: 1
+        x: 0
+        y: 36
+      - id: B
+        number: 1
+        x: 230
+        y: 36
+  - id: susici_trubice
+    z_index: 100
+    name: Sušicí trubice
+    type: assembly
+    scale: 0.5
+    component_source: external
+    note_short: Skleněná trubice plněná desikantem pro ochranu aparatury před vlhkostí.
+    note_long: Sušicí trubice, známá také jako chloridová trubka, slouží k ochraně citlivých chemických reakcí před vzdušnou vlhkostí. Do jejího baňkovitého rozšíření se vkládá zrnitý hygroskopický materiál, typicky chlorid vápenatý nebo silikagel, který selektivně pohlcuje vodní páry. Trubice se nejčastěji umisťuje na vrchol destilační kolony nebo zpětného chladiče, aby vzduch nasávaný do systému při změnách teploty prošel přes sušicí náplň. Je vyrobena z chemicky odolného borosilikátového skla a představuje základní prvek pro práci s látkami reagujícími s vodou.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_sklo
+    connectors:
+      - id: A
+        number: 1
+        x: 46
+        y: 340
+      - id: B
+        number: 1
+        x: 520
+        y: 134
+  - id: frakcni_kolona
+    z_index: 100
+    name: Frakční kolona
+    type: assembly
+    scale: 0.5
+    component_source: external
+    note_short: Skleněná kolona s vnitřním povrchem pro účinné oddělování složek směsí při destilaci.
+    note_long: |
+      Frakční kolona je klíčovou součástí rektifikačních aparatur, která umožňuje separaci kapalin s blízkými body varu. Díky vnitřním hrotům nebo výplni dochází uvnitř k opakované kondenzaci a následnému odpařování, čímž se stoupající páry postupně obohacují o těkavější složku. Tento proces dramaticky zvyšuje čistotu získaného destilátu ve srovnání s jednoduchou destilací. Kolona je vyrobena z borosilikátového skla a vybavena normalizovanými zábrusy pro hermetické napojení na varnou baňku a chladicí systém.
+    link_wiki: https://cs.wikipedia.org/wiki/Rektifikace_(chemie)
+    connectors:
+      - id: A
+        number: 1
+        x: 74
+        y: 0
+      - id: B
+        number: 1
+        x: 270
+        y: 190
+      - id: C
+        number: 1
+        x: 74
+        y: 1140
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+
+  - id: lapac_kapek_splash_head
+    z_index: 100
+    name: Splash head (Lapač kapek)
+    type: connections
+    scale: 0.5
+    component_source: external
+    note_short: Bezpečnostní destilační nástavec zabraňující přenosu kapek kapaliny do chladiče.
+    note_long: Destilační nástavec s lapačem kapek, známý také pod anglickým názvem splash head, představuje klíčový bezpečnostní prvek v laboratorních destilačních aparaturách. Je navržen tak, aby fyzicky oddělil kapalnou fázi od plynné v případech, kdy dochází k náhlému vzkypění nebo intenzivnímu pění reakční směsi ve varné baňce. Rozšířená skleněná baňka uprostřed nástavce způsobuje expanzi par a pokles jejich rychlosti, díky čemuž stržené kapky kapaliny dopadají na stěny a stékají zpět do nádoby. Tímto mechanismem se efektivně předchází kontaminaci destilátu a chrání se chladicí soustava před znečištěním. Je vyroben z vysoce odolného borosilikátového skla a standardně vybaven zábrusy pro snadné začlenění do sestavy.
+    link_wiki: https://cs.wikipedia.org/wiki/Destilace
+    connectors:
+      - id: A
+        number: 1
+        x: 102
+        y: 0
+      - id: B
+        number: 1
+        x: 102
+        y: 445
+  - id: alonz_receiver_adaptor
+    z_index: 100
+    name: Alonž
+    type: connections
+    scale: 0.5
+    component_source: internal
+    note_short: Zahnutý skleněný nástavec pro bezpečný odvod kondenzátu do jímací baňky.
+    note_long: Alonž, známá také pod anglickým názvem receiver adaptor, představuje koncový prvek destilační sestavy, který propojuje výstup chladiče s jímací nádobou. Její hlavní funkcí je usměrnit proud zkondenzované kapaliny tak, aby plynule stékala do baňky bez zbytečného rozstřiku nebo nežádoucího odpařování. Často bývá vybavena postranním odvětrávacím vývodem (olivkou), který umožňuje vyrovnávání tlaku s okolní atmosférou nebo připojení k vakuovému systému při destilaci za sníženého tlaku. Tato konstrukce je klíčová pro bezpečné provádění laboratorních operací, zejména u hořlavých látek. Je vyrobena z chemicky odolného borosilikátového skla a opatřena normalizovanými zábrusy pro dokonalé a těsné lícování s ostatními díly aparatury.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_sklo
+    connectors:
+      - id: A
+        number: 1
+        x: 50
+        y: 58
+      - id: B
+        number: 1
+        x: 274
+        y: 362
+  - id: dean_stark_nastavec
+    z_index: 100
+    name: Dean-Starkův nástavec
+    type: connections
+    scale: 0.5
+    component_source: external
+    note_short: Nástavec pro kontinuální odstraňování vody z reakční směsi pomocí azeotropické destilace.
+    note_long: Dean-Starkův nástavec je specializovaný skleněný prvek používaný v organické syntéze k odstraňování vody vznikající během chemických reakcí. Funguje na principu azeotropické destilace, kdy se voda odpařuje společně s vhodným rozpouštědlem, zkondenzuje v chladiči a stéká do odměrné části nástavce. Protože je voda obvykle těžší než organické rozpouštědlo, klesá ke dnu, zatímco rozpouštědlo přetéká postranním ramenem zpět do reakční baňky. Tento proces posouvá chemickou rovnováhu směrem k produktům. Přístroj je vybaven kohoutem pro vypouštění nashromážděné vody a měrnou stupnicí pro sledování průběhu reakce.
+    link_wiki: https://cs.wikipedia.org/wiki/Dean-Starkův_přístroj
+    connectors:
+      - id: A
+        number: 1
+        x: 400
+        y: 0
+      - id: B
+        number: 1
+        x: 44
+        y: 635
+      - id: C
+        number: 1
+        x: 400
+        y: 750
+  - id: magneticke_michadelko_vcelicka
+    z_index: 100
+    name: Magnetické míchadélko (včelička)
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Malý magnet potažený plastem pro míchání kapalin pomocí magnetické míchačky.
+    note_long: Magnetické míchadélko, v laboratorním slangu běžně označované jako včelička, je drobný permanentní magnet zapouzdřený v chemicky inertním materiálu, nejčastěji v PTFE (teflonu). Používá se v kombinaci s magnetickou míchačkou k zajištění dokonalé homogenity roztoků bez nutnosti mechanického hřídele zasahujícího do nádoby. Po vložení do kádinky či baňky se míchadélko roztočí působením rotujícího magnetického pole v základně míchačky. Díky svému pouzdru odolává i velmi agresivním chemikáliím a vysokým teplotám. Je ideální pro dlouhotrvající míchání v uzavřených systémech, kde by mechanické ucpávky mohly být zdrojem netěsností.
+    link_wiki: https://cs.wikipedia.org/wiki/Magnetick%C3%A1_m%C3%ADcha%C4%8Dka
+    connectors:
+      - id: A
+        number: 1
+        x: 112
+        y: 75
+  - id: laboratorni_stul
+    z_index: 100
+    name: Laboratorní stůl
+    type: other
+    scale: 0.7
+    component_source: internal
+    note_short: Stabilní pracovní plocha s chemicky odolným povrchem pro provádění experimentů.
+    note_long: Laboratorní stůl tvoří základní fundament každého pracoviště, na kterém se sestavují aparatury a provádějí chemické operace. Je navržen s ohledem na maximální stabilitu a nosnost, aby bezpečně udržel i těžší přístroje nebo složité skleněné soustavy upevněné na stojanech. Pracovní deska je vyrobena z materiálů vysoce odolných vůči rozlitým kyselinám, zásadám i organickým rozpouštědlům, což usnadňuje údržbu a zajišťuje dlouhou životnost. Výška stolu je ergonomicky přizpůsobena pro pohodlnou práci vestoje i vsedě. Stůl často slouží jako místo pro integraci dalších rozvodů plynů, elektřiny a vody, které jsou nezbytné pro plynulý chod laboratorních procesů.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratoř
+    connectors:
+        - id: A
+          number: 1
+          x: 250
+          y: 1000
+
+  - id: sklenena_zatka
+    z_index: 100
+    name: Skleněná zátka
+    type: connections
+    scale: 0.5
+    component_source: internal
+    note_short: Zabroušený skleněný prvek pro hermetické uzavírání laboratorního nádobí.
+    note_long: Skleněná zátka je nepostradatelným doplňkem laboratorního skla vybaveného normalizovanými zábrusy. Slouží k bezpečnému a hermetickému uzavření baněk, reagenčních lahví nebo dělicích nálevek, čímž zabraňuje vypařování těkavých látek, úniku plynů nebo kontaminaci vzorku vzdušnou vlhkostí a nečistotami. Vyrábí se z kvalitního borosilikátového skla a její povrch je precizně zabroušen tak, aby přesně lícoval s hrdlem nádoby. Pro zajištění dokonalé těsnosti a snadné manipulace se zábrusy často mažou speciálním tukem, což zároveň předchází nebezpečnému zadření zátky. Existují v různých velikostech odpovídajících standardizovaným rozměrům zábrusů.
+    link_wiki: https://cs.wikipedia.org/wiki/Z%C3%A1brus
+    connectors:
+      - id: A
+        number: 1
+        x: 88
+        y: 140
+  - id: uv_lampa
+    z_index: 100
+    name: UV lampa
+    type: devices
+    scale: 0.5
+    component_source: external
+    note_short: Laboratorní zdroj ultrafialového záření pro vizualizaci látek a fotochemické reakce.
+    note_long: UV lampa je laboratorní zařízení emitující záření v ultrafialové oblasti spektra. V chemii se využívá především pro vizualizaci látek na deskách tenkovrstvé chromatografie (TLC), které fluoreskují pod UV světlem. Dále slouží k iniciaci fotochemických reakcí nebo ke sterilizaci pracovních ploch v mikrobiologii. Přístroj je obvykle vybaven filtry pro volbu vlnové délky, nejčastěji 254 nm pro krátkovlnné a 365 nm pro dlouhovlnné UV záření. Při práci je nezbytné používat ochranné brýle a vyvarovat se přímého kontaktu s pokožkou, aby nedošlo k poškození zraku nebo popáleninám. Konstrukce lampy umožňuje její stabilní umístění na pracovní stůl nebo upevnění do stojanu pomocí svorek pro přesné osvícení konkrétní části aparatury.
+    link_wiki: https://cs.wikipedia.org/wiki/Ultrafialov%C3%A9_z%C3%A1%C5%99en%C3%AD
+    connectors:
+
+  - id: balonek_obycejny
+    z_index: 100
+    name: Obyčejný balónek
+    type: other
+    scale: 0.5
+    component_source: external
+    note_short: Pružná gumová nádoba pro sběr a uchovávání plynů v laboratorní praxi.
+    note_long: Obyčejný balónek představuje v laboratorní praxi jednoduchý, ale efektivní nástroj pro krátkodobý sběr a uchovávání plynů nebo pro vytváření inertní atmosféry nad reakční směsí. Vyrábí se z pružného latexu nebo gumy, což umožňuje sledovat změny tlaku a objemu uvnitř systému pouhým pohledem. Často se nasazuje na hrdlo baňky nebo postranní tubus, aby zachytil vyvíjející se plyny, které by jinak unikly do prostředí. V pokročilejších experimentech se plní inertním plynem, jako je dusík nebo argon, pro ochranu látek citlivých na vzdušnou vlhkost a kyslík. Přestože jde o spotřební materiál, jeho role při demonstraci fyzikálních zákonů nebo při jednoduchých syntézách je nezastupitelná díky snadné manipulaci a nízké ceně.
+    link_wiki: https://cs.wikipedia.org/wiki/Balonek
+    connectors:
+      - id: A
+        number: 1
+        x: 202
+        y: 592
+  - id: lupa
+    z_index: 100
+    name: Lupa
+    type: tools
+    scale: 0.5
+    component_source: external
+    note_short: Jednoduchý optický nástroj pro zvětšení detailů pozorovaných objektů.
+    note_long: |
+      Lupa je spojná čočka s krátkou ohniskovou vzdáleností, která umožňuje pozorování drobných předmětů pod větším zorným úhlem. V laboratoři se využívá k detailnímu zkoumání krystalických struktur, povrchů materiálů nebo k odečítání hodnot z velmi jemných stupnic. Skládá se ze skleněné nebo plastové čočky zasazené v rámu s rukojetí. Při správném použití se lupa umisťuje tak, aby se pozorovaný předmět nacházel mezi čočkou a jejím ohniskem, čímž vzniká neskutečný, vzpřímený a zvětšený obraz. Je to základní pomůcka pro vizuální inspekci v biologii, mineralogii i technických oborech.
+    link_wiki: https://cs.wikipedia.org/wiki/Lupa
+    connectors:
+  - id: svicka
+    z_index: 100
+    name: Svíčka
+    type: tools
+    scale: 0.5
+    component_source: external
+    note_short: Tradiční zdroj světla a tepla pro jednoduché pokusy a demonstrační experimenty.
+    note_long: |
+      Svíčka slouží v laboratoři jako pohotovostní zdroj tepla pro jednoduché operace, jako je tavení vosku, nahřívání kapilár nebo demonstrace hoření a proudění vzduchu. Skládá se z těla tvořeného palivem (parafínem, včelím voskem či stearinem) a textilního knotu. Při hoření dochází k postupnému odpařování paliva a jeho oxidaci, což doprovází uvolňování světelné a tepelné energie. V chemii se často využívá k důkazům kyslíku (podporuje hoření) nebo oxidu uhličitého (zháší plamen). Je nezbytnou pomůckou pro klasické demonstrační pokusy z oblasti termodynamiky a optiky.
+    link_wiki: https://cs.wikipedia.org/wiki/Sv%C3%AD%C4%8Dka
+    connectors:
+  - id: nuzky
+    z_index: 100
+    name: Nůžky
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Dvouramenný nástroj k řezání papíru, hadic, filtrů a dalších měkkých materiálů.
+    note_long: |
+      Laboratorní nůžky jsou univerzálním nástrojem určeným k úpravě spotřebního materiálu. Využívají se k řezání filtračních papírů, gumových či silikonových hadic, hliníkových fólií nebo k úpravě plastových sáčků pro odběr vzorků. Jsou vyrobeny z nerezové oceli, aby odolávaly korozi při kontaktu s běžnými laboratorními výpary a vlhkostí. Jejich konstrukce se dvěma čepelemi pracujícími na principu páky umožňuje přesný střih s vynaložením minimální síly. Patří k základnímu vybavení každého laboratorního stolu pro pomocné preparační práce.
+    link_wiki: https://cs.wikipedia.org/wiki/N%C5%AF%C5%BEky
+    connectors:
+  - id: korek_s_otvorem
+    z_index: 100
+    name: Korek s otvorem
+    type: connections
+    scale: 0.5
+    component_source: internal
+    note_short: Přírodní uzávěr s otvorem pro protažení skleněných trubic nebo teploměrů.
+    note_long: |
+      Korková zátka s vyvrtaným otvorem slouží k hermetickému uzavření hrdla nádob při současném propojení vnitřního prostoru s vnějším okolím přes doplňkovou komponentu. Je vyrobena z pružného a chemicky relativně odolného materiálu, který dobře těsní i nerovné skleněné povrchy. Otvorem se nejčastěji protahují skleněné trubice pro odvod plynů nebo teploměry pro měření teploty uvnitř aparatury. Před použitím se doporučuje korek mírně zmáčknout, aby byl poddajnější a lépe lícoval. Je ideální pro sestavování jednoduchých školních aparatur, kde není vyžadováno vysoké vakuum.
+    link_wiki: https://cs.wikipedia.org/wiki/Korek
+    connectors:
+      - id: A
+        number: 3
+        x: 52
+        y: 50
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+ 
+  - id: prepadova_kadinka
+    z_index: 100
+    name: Přepadová kádinka
+    type: containers
+    scale: 0.5
+    component_source: external
+    note_short: Speciální kádinka s bočním tubusem pro měření objemu vytlačené kapaliny.
+    note_long: |
+      Přepadová kádinka (displacement beaker) je modifikovaná laboratorní nádoba vybavená šikmým postranním vývodem v horní části. Používá se především ve fyzice pro demonstraci Archimédova zákona a stanovení objemu těles nepravidelného tvaru. Nádoba se naplní kapalinou až po úroveň přepadu; po vnoření tělesa vyteče postranním tubusem přesně takový objem kapaliny, který odpovídá objemu ponořené části tělesa. Tento objem se následně zachytí do odměrného válce. Je nezbytnou pomůckou pro pochopení vztlaku a vlastností kapalin.
+    link_wiki: https://cs.wikipedia.org/wiki/Vztlak
+    connectors:
+      - id: A
+        number: 2
+        x: 62
+        y: 0
+      - id: B
+        number: 2
+        x: 62
+        y: 150
+      - id: C
+        number: 2
+        x: 62
+        y: 300 
+      - id: D
+        number: 1
+        x: 370
+        y: 90
+  - id: erlenmeyerova_banka
+    z_index: 100
+    name: Erlenmeyerova baňka
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Kuželovitá nádoba s úzkým hrdlem, ideální pro míchání a titraci.
+    note_long: |
+      Erlenmeyerova baňka se vyznačuje kónickým tělem a plochým dnem, které přechází do úzkého válcovitého hrdla. Její tvar je navržen tak, aby umožňoval intenzivní míchání krouživým pohybem bez rizika vystříknutí obsahu. Úzké hrdlo také minimalizuje odpařování kapalin a usnadňuje nasazení zátky nebo nálevky. Je neocenitelná při titracích, kultivaci mikroorganismů nebo krystalizaci látek. Vyrábí se z tepelně odolného skla, takže v ní lze roztoky přímo zahřívat. Díky stabilitě a univerzálnosti je základním prvkem každé chemické aparatury.
+    link_wiki: https://cs.wikipedia.org/wiki/Erlenmeyerova_ba%C5%88ka
+    connectors:
+      - id: A
+        number: 2
+        x: 160
+        y: 0
+      - id: B
+        number: 1
+        x: 160
+        y: 200
+      - id: C
+        number: 1
+        x: 160
+        y: 400
+  - id: odsavaci_banka
+    z_index: 100
+    name: Odsávací baňka
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Silnostěnná kuželovitá baňka s bočním vývodem pro filtraci za sníženého tlaku.
+    note_long: |
+      Odsávací baňka, konstrukčně vycházející z Erlenmeyerova tvaru, je vyrobena z mnohem silnějšího skla, aby odolala podtlaku. Je vybavena postranním tubusem (olivkou), na který se připojuje hadice vedoucí k vývěvě. Na hrdlo se nasazuje Büchnerova nálevka přes gumové těsnění. Používá se pro rychlou separaci pevných látek od kapalin (filtraci za sníženého tlaku), kdy podtlak v baňce "nasává" kapalinu přes filtrační materiál mnohem rychleji než gravitace. Kvůli riziku imploze při práci pod vakuem se musí vždy používat pouze nepoškozené baňky bez škrábanců.
+    link_wiki: https://cs.wikipedia.org/wiki/Ba%C5%88ka_(chemie)
+    connectors:
+      - id: A
+        number: 2
+        x: 160
+        y: 0
+      - id: B
+        number: 1
+        x: 160
+        y: 200
+      - id: C
+        number: 1
+        x: 160
+        y: 400
+      - id: D
+        number: 1
+        x: 290
+        y: 73
+  - id: odmerna_banka
+    z_index: 100
+    name: Odměrná baňka
+    type: measurement
+    scale: 0.5
+    component_source: internal
+    note_short: Přesná skleněná nádoba pro přípravu roztoků o přesné koncentraci.
+    note_long: |
+      Odměrná baňka je nepostradatelným nástrojem v analytické chemii pro přípravu standardních roztoků. Má hruškovitý tvar s dlouhým úzkým hrdlem, na kterém je vybroušena jedna ryska označující jmenovitý objem. Baňka je kalibrována "na dolití" (In) při standardní teplotě 20 °C. Díky úzkému hrdlu je odečítání menisku velmi přesné. Vyrábí se z borosilikátového skla a obvykle je vybavena zábrusovou zátkou. Při práci se nikdy nesmí zahřívat, aby nedošlo k trvalé deformaci skla a tím ke ztrátě přesnosti kalibrace.
+    link_wiki: https://cs.wikipedia.org/wiki/Odm%C4%9Brn%C3%A1_ba%C5%88ka
+    connectors:
+      - id: A
+        number: 1
+        x: 210
+        y: 0
+      - id: B
+        number: 2
+        x: 210
+        y: 880
+  - id: hodinove_sklo
+    z_index: 100
+    name: Hodinové sklo
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Mírně prohnuté sklo pro odpařování, vážení nebo zakrývání kádinek.
+    note_long: |
+      Hodinové sklo je jednoduchá, ale víceúčelová laboratorní pomůcka ve tvaru mírně vypouklého kruhového segmentu. Název je odvozen od jeho podobnosti s krycími skly historických kapesních hodinek. Slouží k odpařování malých objemů kapalin, jako podložka pro vážení pevných látek nebo k zakrývání kádinek, kde zabraňuje vnikání prachu a zároveň umožňuje únik par. Díky průhlednosti lze skrze něj sledovat probíhající reakce. Je vyrobeno z chemicky odolného skla, které snese mírný ohřev.
+    link_wiki: https://cs.wikipedia.org/wiki/Hodinov%C3%A9_sklo
+    connectors:
+      - id: A
+        number: 5
+        x: 165
+        y: 20
+  - id: valec_na_plyn
+    z_index: 100
+    name: Válec na plyn
+    type: containers
+    scale: 0.5
+    component_source: external
+    note_short: Robustní skleněný válec pro sběr a uchovávání plynných vzorků.
+    note_long: |
+      Válec na plyn (Gas jar) je vysoká, silnostěnná nádoba s broušeným horním okrajem, který umožňuje hermetické uzavření pomocí namazané skleněné destičky. Používá se především pro sběr plynů vyvíjených během reakcí, často metodou vytěsňování vody v pneumatické vaně. Díky své stabilitě a objemu je ideální pro demonstrační pokusy, jako je spalování látek v čistém kyslíku nebo reakce plynů s různou hustotou. Široké dno zajišťuje bezpečnou manipulaci na pracovním stole.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_v%C3%A1lec
+    connectors:
+      - id: A
+        number: 1
+        x: 125
+        y: 25
+      - id: B
+        number: 1
+        x: 125
+        y: 790
+  - id: nadrz_akvarium
+    z_index: 100
+    name: Skleněná vana
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Obdélníková skleněná nádoba pro lázně nebo sběr plynů pod vodou.
+    note_long: |
+      Skleněná vana je univerzální nádoba s velkým objemem. V chemii slouží nejčastěji jako pneumatická vana pro sběr plynů do válců nebo zkumavek obrácených dnem vzhůru a naplněných vodou. Může být využita také jako temperační lázeň pro chlazení či ohřev více reakčních nádob současně. Stěny jsou vyrobeny ze silného tabulového skla, což zajišťuje dobrou vizuální kontrolu experimentu ze všech stran. Je nezbytná pro pokusy vyžadující stabilní vodní prostředí.
+    link_wiki: https://cs.wikipedia.org/wiki/Akv%C4%11rium
+    connectors:
+      - id: A
+        number: 1
+        x: 62
+        y: 0
+      - id: B
+        number: 1
+        x: 62
+        y: 150
+      - id: C
+        number: 1
+        x: 62
+        y: 300
+      - id: D
+        number: 1
+        x: 62
+        y: 450
+      - id: E
+        number: 1
+        x: 62
+        y: 600
+      - id: F
+        number: 1
+        x: 62
+        y: 750
+      - id: G
+        number: 2
+        x: 732
+        y: 730
+  - id: ledova_lazen
+    z_index: 100
+    name: Ledová lázeň
+    type: other
+    scale: 0.5
+    component_source: external
+    note_short: Nádoba s ledovou drtí pro udržování nízké teploty reakční směsi.
+    note_long: |
+      Ledová lázeň je nezbytná pro řízení exotermických reakcí a stabilizaci látek citlivých na teplo. Skládá se z vnější nádoby naplněné směsí drceného ledu a malého množství vody, což zajišťuje optimální tepelný kontakt s vloženou reakční nádobou. Teplota takové lázně se udržuje na stabilních 0 °C. Pro dosažení ještě nižších teplot (až -21 °C) se do ledu přidává chlorid sodný (chladicí směs). V chemii se používá k pomalé krystalizaci, při diazotačních reakcích nebo k bezpečnému srážení produktů.
+    link_wiki: https://cs.wikipedia.org/wiki/Chlazen%C3%AD
+    connectors:
+      - id: A
+        number: 1
+        x: 200
+        y: 500
+      - id: B
+        number: 1
+        x: 400
+        y: 500
+      - id: C
+        number: 2
+        x: 550
+        y: 600
+      - id: D
+        number: 1
+        x: 700
+        y: 500
+      - id: E
+        number: 1
+        x: 900
+        y: 500
+  - id: varna_zkumavka
+    z_index: 100
+    name: Varná zkumavka
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Zvětšená, silnostěnná zkumavka určená pro intenzivní zahřívání.
+    note_long: |
+      Varná zkumavka (Boiling tube) je robustnější variantou standardní zkumavky. Je širší a vyrobena ze silnějšího borosilikátového skla, což jí dodává vysokou odolnost proti prasknutí při přímém zahřívání v plameni kahanu. Její větší objem umožňuje provádění reakcí, u kterých hrozí vzkypění nebo intenzivní vývoj plynů. Často se používá pro tepelný rozklad pevných látek nebo pro vaření malých objemů kapalin. Díky své odolnosti je základním prvkem pro náročnější semimikroanalytické postupy v laboratoři.
+    link_wiki: https://cs.wikipedia.org/wiki/Zkumavka
+    connectors:
+      - id: A
+        number: 1
+        x: 90
+        y: 0
+      - id: B
+        number: 1
+        x: 90
+        y: 300
+      - id: C
+        number: 1
+        x: 90
+        y: 600
+  - id: navazovaci_lodicka
+    z_index: 100
+    name: Navažovací lodička
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Malá plastová nebo skleněná nádobka pro přesné odvažování sypkých látek.
+    note_long: |
+      Navažovací lodička je specializovaná pomůcka určená k odběru a přesnému odvažování pevných chemikálií na analytických vahách. Má specifický tvar s nálevkovitým zúžením na jednom konci, který usnadňuje kvantitativní převedení navážené látky do baňky nebo kádinky bez rizika rozsypání. Plastové lodičky jsou obvykle antistatické, což zabraňuje ulpívání jemných prášků na stěnách. Je to základní nástroj pro zajištění čistoty vah a přesnosti při přípravě analytických vzorků a roztoků.
+    link_wiki: https://cs.wikipedia.org/wiki/V%C3%A1hy
+    connectors:
+      - id: A
+        number: 1
+        x: 144
+        y: 62
+  - id: stricka
+    z_index: 100
+    name: Střička
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Pružná láhev pro ostřikování laboratorního skla destilovanou vodou.
+    note_long: |
+      Střička je nepostradatelná pomůcka pro kvantitativní práci v laboratoři. Skládá se z pružné polyethylenové láhve a šikmo zahnuté trubičky s úzkou tryskou. Stisknutím láhve se vytvoří proud kapaliny (nejčastěji destilované vody nebo ethanolu), který slouží k oplachování zbytků sraženin z filtračních papírů, stěn kádinek nebo k doplňování odměrných nádob po rysku. Je symbolem laboratorní čistoty a preciznosti, protože umožňuje přesné cílení proudu kapaliny tam, kde je to v danou chvíli potřeba.
+    link_wiki: https://cs.wikipedia.org/wiki/St%C5%99i%C4%8Dka
+    connectors:
+      - id: A
+        number: 1
+        x: 10
+        y: 200
+  - id: filtracni_nalevka
+    z_index: 100
+    name: Filtrační nálevka
+    type: assembly
+    scale: 0.5
+    component_source: internal
+    note_short: Kuželovitá pomůcka pro filtraci kapalin přes filtrační papír.
+    note_long: |
+      Filtrační nálevka je klasický skleněný nástroj s úhlem stěn přesně 60°, což odpovídá tvaru složeného kruhového filtračního papíru. Slouží k oddělování pevných látek od kapalin (gravitační filtrace). Dlouhá stopka nálevky je na konci šikmo seříznutá, aby kapalina plynule stékala po stěně jímací nádoby a nedocházelo k rozstřiku. Kromě filtrace se používá i pro bezpečné přelévání kapalin do nádob s úzkým hrdlem. Je vyrobena z borosilikátového skla, odolného vůči agresivním filtrátům.
+    link_wiki: https://cs.wikipedia.org/wiki/N%C3%A1levka
+    connectors:
+      - id: B
+        number: 1
+        x: 186
+        y: 0
+      - id: A
+        number: 1
+        x: 186
+        y: -200
+      - id: C
+        number: 2
+        x: 186
+        y: 112
+      - id: D
+        number: 2
+        x: 186
+        y: 200
+      - id: E
+        number: 1
+        x: 186
+        y: 510
+  - id: dymkovy_nastavec_thistle
+    z_index: 100
+    name: Dýmkový nástavec (Thistle tube)
+    type: assembly
+    scale: 0.5
+    component_source: external
+    note_short: Dlouhá trubice s nálevkovitou hlavou pro přidávání kapalin do aparatur.
+    note_long: |
+      Dýmkový nástavec, známý jako Thistle tube, je tvořen velmi dlouhou úzkou trubičkou zakončenou malou nálevkou připomínající květ bodláku. Využívá se v aparaturách pro vývoj plynů, kde prochází zátkou až hluboko pod hladinu kapaliny v baňce. To umožňuje bezpečné doplňování kapalných reaktantů během reakce, aniž by docházelo k úniku vyvíjeného plynu ven z aparatury (kapalina v trubici funguje jako uzávěr). Je to historicky významný prvek, který se i dnes používá pro demonstrační pokusy v chemii plynů.
+    link_wiki: https://cs.wikipedia.org/wiki/N%C3%A1levka
+    connectors:
+      - id: A
+        number: 1
+        x: 93
+        y: 0
+      - id: B
+        number: 1
+        x: 93
+        y: 935
+  - id: buchnerova_nalevka
+    z_index: 100
+    name: Büchnerova nálevka
+    type: assembly
+    scale: 0.5
+    component_source: internal
+    note_short: Porcelánová nálevka se sítem pro filtraci za sníženého tlaku.
+    note_long: |
+      Büchnerova nálevka je klíčovým nástrojem pro rychlou separaci pevných látek od kapalin. Na rozdíl od běžných nálevek má ploché dno s mnoha malými otvory, na které se pokládá kruhový filtrační papír. Používá se téměř výhradně v kombinaci s odsávací baňkou a vývěvou. Podtlak vytvořený v baňce prosává kapalinu filtrem mnohem rychleji než gravitace, což výrazně urychluje práci a umožňuje dokonalé odsátí matečného louhu z krystalů. Vyrábí se z chemicky odolného porcelánu, který snese i agresivní kyseliny a zásady.
+    link_wiki: https://cs.wikipedia.org/wiki/B%C3%BCchnerova_n%C3%A1levka
+    connectors:
+      - id: A
+        number: 1
+        x: 175
+        y: -200
+      - id: B
+        number: 1
+        x: 175
+        y: 0
+      - id: C
+        number: 2
+        x: 175
+        y: 428
+  - id: delici_nalevka_hruska
+    z_index: 100
+    name: Dělicí nálevka
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Nádoba s kohoutem pro oddělování nemísitelných kapalin (extrakci).
+    note_long: |
+      Dělicí nálevka hruškovitého tvaru je základním nástrojem pro extrakci kapalina-kapalina. Umožňuje oddělit dvě vzájemně nemísitelné fáze (např. vodu a olej) na základě jejich rozdílné hustoty. Po protřepání a ustálení se v nálevce vytvoří ostré rozhraní; spodní, hustší vrstva se poté opatrně vypustí spodním kohoutem, zatímco lehčí vrstva zůstává v nálevce. Je vybavena horním zábrusem pro zátku a precizním výpustným kohoutem (skleněným nebo teflonovým).
+    link_wiki: https://cs.wikipedia.org/wiki/D%C4%9Blic%C3%AD_n%C3%A1levka
+    connectors:
+      - id: A
+        number: 1
+        x: 184
+        y: 0
+      - id: B
+        number: 1
+        x: 184
+        y: 280
+      - id: C
+        number: 1
+        x: 184
+        y: 440
+      - id: D
+        number: 1
+        x: 184
+        y: 810
+  - id: filtracni_papir_skladany
+    z_index: 100
+    name: Skládaný filtrační papír
+    type: other
+    scale: 0.5
+    component_source: internal
+    note_short: Harmonikově složený filtr pro výrazné urychlení gravitační filtrace.
+    note_long: |
+      Skládaný (nebo také "hvězdičkový") filtrační papír je upravená forma klasického filtru. Díky svému složení do mnoha faldů se zvětšuje celková efektivní plocha filtrace a zároveň se vytvářejí kanálky pro únik vzduchu mezi papírem a stěnou nálevky. To dramaticky urychluje průtok kapaliny ve srovnání s papírem složeným pouze na čtvrtiny. Používá se především pro filtraci za horka nebo v případech, kdy není nutné pevnou látku z filtru kvantitativně seškrabávat.
+    link_wiki: https://cs.wikipedia.org/wiki/Filtrace
+    connectors:
+      - id: A
+        number: 1
+        x: 137
+        y: 175
+  - id: odparovaci_miska
+    z_index: 100
+    name: Odpařovací miska
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Mělká porcelánová nádoba pro zahušťování roztoků a krystalizaci.
+    note_long: |
+      Odpařovací miska je navržena pro maximální odpar kapalin. Má široký otevřený tvar a je vyrobena z glazovaného porcelánu, který výborně odolává vysokým teplotám i agresivním chemikáliím. Používá se k odpaření rozpouštědla, čímž vzniká nasycený roztok vhodný pro krystalizaci, nebo k úplnému vysušení pevné látky. Díky své odolnosti ji lze zahřívat přímo nad plamenem kahanu nebo v písečné lázni. Malý zobáček na okraji usnadňuje přelévání koncentrovaných roztoků.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_n%C3%A1dob%C3%AD
+    connectors:
+      - id: A
+        number: 3
+        x: 130
+        y: 83
+  - id: strikackovy_filtr
+    z_index: 100
+    name: Stříkačkový filtr
+    type: tools
+    scale: 0.5
+    component_source: external
+    note_short: Jednorázová filtrační jednotka pro mikrofiltraci malých objemů vzorků.
+    note_long: |
+      Stříkačkový filtr je kompaktní plastové pouzdro obsahující membránu s velmi přesnou velikostí pórů (často 0,22 nebo 0,45 µm). Nasazuje se na injekční stříkačku naplněnou vzorkem. Tlakem pístu se kapalina protlačí přes membránu, čímž se zbaví i těch nejmenších nečistot a mikroorganismů. Je nepostradatelný v chromatografii (HPLC, GC) pro ochranu citlivých kolon před ucpáním a v mikrobiologii pro sterilní filtraci roztoků, které nelze sterilizovat teplem.
+    link_wiki: https://cs.wikipedia.org/wiki/Filtrace
+    connectors:
+      - id: A
+        number: 1
+        x: 77
+        y: 70
+  - id: spe_kolonka
+    z_index: 100
+    name: SPE kolonka
+    type: tools
+    scale: 0.5
+    component_source: external
+    note_short: Patronka pro extrakci na pevné fázi a přečištění vzorků.
+    note_long: |
+      SPE kolonka (Solid Phase Extraction) slouží k rychlé a selektivní přípravě vzorků před analýzou. Obsahuje sorbent, který specificky váže buď nečistoty, nebo samotnou sledovanou látku z protékajícího roztoku. Využívá se k zakoncentrování stopových množství látek nebo k odstranění rušivých složek z komplexních směsí (např. krve nebo odpadní vody). Průtok kapalin se obvykle urychluje pomocí podtlaku nebo centrifugace. Jde o moderní alternativu k pracné extrakci vytřepáváním v dělicích nálevkách.
+    link_wiki: https://en.wikipedia.org/wiki/Solid_phase_extraction
+    connectors:
+      - id: A
+        number: 1
+        x: 75
+        y: 20
+      - id: B
+        number: 1
+        x: 75
+        y: 340
+  - id: stojan_na_zkumavky
+    z_index: 100
+    name: Stojan na zkumavky
+    type: other
+    scale: 0.5
+    component_source: internal
+    note_short: Pomůcka pro bezpečné ukládání a organizaci zkumavek.
+    note_long: |
+      Stojan na zkumavky zajišťuje přehlednost a stabilitu při práci s mnoha vzorky najednou. Může být vyroben ze dřeva, kovu nebo chemicky odolného plastu (polypropylenu). Obsahuje otvory různých průměrů pro standardní i varné zkumavky a často je vybaven kolíky pro sušení umytého skla dnem vzhůru. Je nezbytný při provádění sériových analýz, kultivaci mikroorganismů v biologii nebo prostě pro bezpečné odkládání horkých zkumavek po zahřívání.
+    link_wiki: https://cs.wikipedia.org/wiki/Zkumavka
+    connectors:
+      - id: A
+        number: 1
+        x: 30
+        y: 300
+      - id: B
+        number: 1
+        x: 120
+        y: 180
+      - id: C
+        number: 1
+        x: 240
+        y: 180
+      - id: D
+        number: 1
+        x: 360
+        y: 180
+      - id: E
+        number: 1
+        x: 515
+        y: -349
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+  - id: spachtle_lzicka
+    z_index: 100
+    name: Špachtle se lžičkou
+    type: tools
+    scale: 0.5
+    component_source: external
+    note_short: Nerezový nástroj pro odběr a manipulaci s pevnými látkami.
+    note_long: |
+      Laboratorní špachtle je univerzální nástroj z nerezové oceli určený k navažování a drcení sypkých chemikálií. Typicky je oboustranná – na jednom konci má plochý list (špachtli) pro seškrabávání sraženin nebo míchání, a na druhém konci malou lžičku pro přesný odběr sypkých materiálů ze zásobních lahví. Díky nerezovému materiálu je sterilizovatelná plamenem a odolává většině běžných laboratorních činidel. Je základním nástrojem pro každého chemika při přípravě vzorků.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_p%C5%AFvod
+    connectors:
+      - id: A
+        number: 1
+        x: 45
+        y: 305
+  - id: zihaci_smycka_eza
+    z_index: 100
+    name: Žíhací smyčka (Eza)
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Drátěná smyčka z nichromu pro plamenové zkoušky a mikrobiologické očkování.
+    note_long: |
+      Žíhací smyčka, v mikrobiologii známá jako eza, se skládá z rukojeti a tenkého drátu vyrobeného z nichromu (slitina niklu a chromu), který vyniká vysokou žáruvzdorností a chemickou stálostí. V chemii se používá především pro plamenové zkoušky, kdy se na očku zachytí malé množství vzorku a vnáší se do plamene kahanu za účelem pozorování charakteristického zbarvení. V biologii slouží k přenosu mikrobiálních kultur. Před každým použitím se smyčka sterilizuje vyžíháním do ruda přímo v plameni, čímž se zajistí naprostá čistota experimentu.
+    link_wiki: https://cs.wikipedia.org/wiki/Eza
+    connectors:
+      - id: A
+        number: 1
+        x: 60
+        y: 0
+  - id: spalovaci_lzicka
+    z_index: 100
+    name: Spalovací lžička
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Kovový nástroj s dlouhou rukojetí pro bezpečné spalování látek v nádobách.
+    note_long: |
+      Spalovací lžička je určena pro pokusy, při kterých dochází k bouřlivým reakcím pevných látek s plyny (např. hoření síry v kyslíku). Je opatřena dlouhou drátěnou rukojetí a ochranným krytem (kotoučkem), který chrání ruku experimentátora a zároveň uzavírá hrdlo nádoby s plynem. Samotná lžička je vyrobena z nerezové oceli nebo mosazi, aby odolala vysokým teplotám. Je to nepostradatelný nástroj pro demonstrační pokusy, které ilustrují oxidační vlastnosti různých látek v uzavřeném prostředí válce na plyn.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_n%C3%A1stroj
+    connectors:
+      - id: A
+        number: 1
+        x: 61
+        y: 1410
+  - id: ocelova_vlna
+    z_index: 100
+    name: Ocelová vlna
+    type: other
+    scale: 0.5
+    component_source: external
+    note_short: Jemná vlákna oceli pro pokusy s oxidací nebo mechanické čištění.
+    note_long: |
+      Ocelová vlna se v laboratoři používá v několika kontextech. Díky obrovskému povrchu jemných ocelových vláken je ideální pro pokusy s rychlou oxidací (hořením železa). Stačí k ní přiložit baterii nebo ji zapálit a vlna začne intenzivně žhnout. Dále slouží k mechanickému čištění znečištěných kovových povrchů nebo elektrod před elektrochemickými experimenty. Je to levný a vysoce efektivní materiál, který se po použití obvykle likviduje.
+    link_wiki: https://cs.wikipedia.org/wiki/Ocelov%C3%A1_vlna
+    connectors:
+      - id: A
+        number: 1
+        x: 115
+        y: 130
+  - id: treci_miska
+    z_index: 100
+    name: Třecí miska (Hmoždíř)
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Silnostěnná porcelánová nádoba pro rozmělňování pevných vzorků.
+    note_long: |
+      Třecí miska je robustní nádoba s drsným vnitřním povrchem, určená k drcení a homogenizaci pevných látek. Vyrábí se z tvrdého porcelánu, achátu nebo kovu. Společně s tloučkem tvoří mechanický systém pro přeměnu krystalických či hrudkovitých látek na jemný prášek. Tento proces je klíčový pro urychlení následného rozpouštění nebo chemických reakcí, protože dramaticky zvětšuje povrch reaktantu. Po každém drcení je nutné misku důkladně vyčistit, aby nedošlo k meziproduktové kontaminaci.
+    link_wiki: https://cs.wikipedia.org/wiki/T%C5%99ec%C3%AD_miska
+    connectors:
+      - id: A
+        number: 3
+        x: 300
+        y: 140
+  - id: tloucek
+    z_index: 100
+    name: Tlouček (Pestle)
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Ruční nástroj pro drcení látek v třecí misce.
+    note_long: |
+      Tlouček je nerozlučným doplňkem třecí misky. Má ergonomický tvar pro snadné uchopení a rozšířenou, drsnou pracovní část, která slouží k samotnému drcení a tření látky. Při práci se tloučkem nevykonává jen tlak směrem dolů, ale především krouživý pohyb po stěnách misky. Stejně jako miska, i tlouček je vyroben z materiálu o vysoké tvrdosti (porcelán, sklo, achát), aby se minimalizoval otěr materiálu nástroje do vzorku.
+    link_wiki: https://cs.wikipedia.org/wiki/T%C5%99ec%C3%AD_miska
+    connectors:
+      - id: A
+        number: 1
+        x: 62
+        y: 260
+  - id: dukazni_desticka
+    z_index: 100
+    name: Vybarvovací (důkazní) destička
+    type: tools
+    scale: 0.5
+    component_source: external
+    note_short: Keramická nebo plastová deska s jamkami pro semimikroanalýzu a barevné testy.
+    note_long: |
+      Vybarvovací destička (Spotting tile) obsahuje řadu mělkých jamek, které slouží jako miniaturní reakční nádobky. Je ideální pro kvalitativní semimikroanalýzu, kdy sledujeme barevné změny, srážení nebo vývoj plynu po smíchání kapek činidel. Bílý porcelánový povrch poskytuje vynikající kontrast pro vizuální hodnocení barev (např. při důkazu škrobu jodem nebo testech pH). Šetří čas i spotřebu chemikálií, protože umožňuje provádět mnoho testů současně na malé ploše.
+    link_wiki: https://en.wikipedia.org/wiki/Spot_plate
+    connectors:
+      - id: A1
+        number: 1
+        x: 116
+        y: 116
+      - id: A2
+        number: 1
+        x: 252
+        y: 116
+      - id: A3
+        number: 1
+        x: 388
+        y: 116
+      - id: A4
+        number: 1
+        x: 524
+        y: 116
+      - id: B1
+        number: 1
+        x: 116
+        y: 252
+      - id: B2
+        number: 1 
+        x: 252
+        y: 252
+      - id: B3
+        number: 1
+        x: 388
+        y: 252
+      - id: B4
+        number: 1
+        x: 524
+        y: 252
+      - id: C1
+        number: 1
+        x: 116
+        y: 388
+      - id: C2
+        number: 1
+        x: 252
+        y: 388
+      - id: C3
+        number: 1
+        x: 388
+        y: 388
+      - id: C4
+        number: 1
+        x: 524
+        y: 388
+  - id: zihaci_kelimek
+    z_index: 100
+    name: Žíhací kelímek (Crucible)
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Vysoce žáruvzdorná nádoba pro zahřívání látek na extrémní teploty.
+    note_long: |
+      Žíhací kelímek je určen pro operace probíhající za velmi vysokých teplot, jako je tavení kovů, rozklad uhličitanů nebo gravimetrické stanovení látek. Je vyroben z nepolévaného porcelánu, křemenného skla nebo ušlechtilých kovů (platina). Kelímek se vkládá do triinglu (žíhacího trojúhelníku) nad plamen kahanu nebo do muflové pece. Musí snést prudké změny teploty bez prasknutí. Obvykle bývá opatřen víčkem, které zabraňuje úniku prskající látky, ale zároveň umožňuje odvod plynů.
+    link_wiki: https://cs.wikipedia.org/wiki/Kel%C3%ADmek
+    connectors:
+      - id: A
+        number: 2
+        x: 80
+        y: 0
+      - id: B
+        number: 1
+        x: 80
+        y: 80
+  - id: vakuova_vyveva
+    z_index: 100
+    name: Vakuová vývěva
+    type: devices
+    scale: 0.5
+    component_source: internal
+    note_short: Zařízení pro odčerpávání vzduchu a vytváření podtlaku v aparatuře.
+    note_long: |
+      Vakuová vývěva je mechanické nebo proudové zařízení určené k vytváření sníženého tlaku. V laboratoři se používá nejčastěji pro vakuovou filtraci (s odsávací baňkou), vakuovou destilaci (snížení bodu varu) nebo pro sušení vzorků v exsikátoru. Vodní vývěvy využívají Bernoulliho jevu, zatímco elektrické rotační vývěvy dosahují mnohem hlubšího vakua. Vývěva musí být vždy propojena přes pojistnou nádobu, aby nedošlo k nasátí kapalin do motoru nebo ke kontaminaci aparatury.
+    link_wiki: https://cs.wikipedia.org/wiki/V%C3%BDv%C4%1Bva
+    connectors:
+      - id: A
+        number: 1
+        x: 550
+        y: 0
+  - id: laboratorni_zvedak_nizky
+    z_index: 100
+    name: Laboratorní zvedák (snížený)
+    type: other
+    scale: 0.5
+    component_source: external
+    note_short: Nůžková plošina v základní poloze pro podepření součástí aparatury.
+    note_long: |
+      Laboratorní zvedák (Scissor Jack) slouží k přesnému vertikálnímu polohování těžších součástí aparatury, jako jsou topná hnízda, magnetické míchačky nebo lázně. V této snížené poloze zabírá minimum místa a slouží jako stabilní podstava. Pomocí otočného šroubu lze plynule měnit výšku bez nutnosti rozebírat sestavu, což je klíčové například při rychlém odstavení zdroje tepla od reakční baňky v případě vzkypění směsi. Je vyroben z nerezové oceli nebo hliníku.
+    link_wiki: https://en.wikipedia.org/wiki/Laboratory_jack
+    connectors:
+      - id: B
+        number: 1
+        x: 230
+        y: 210
+      - id: A
+        number: 1
+        x: 230 
+        y: -70
+  - id: laboratorni_zvedak_vysoky
+    z_index: 100
+    name: Laboratorní zvedák (zvýšený)
+    type: other
+    scale: 0.5
+    component_source: external
+    note_short: Vysunutá nůžková plošina pro vyrovnání výškových rozdílů v sestavě.
+    note_long: |
+      Vysunutá varianta laboratorního zvedáku umožňuje zdvihnout zařízení až o několik desítek centimetrů. Stabilní nůžkový mechanismus zajišťuje, že se plošina nenaklání ani při zatížení. Používá se k dosažení optimální výšky baňky v destilačních sestavách nebo k podepření chladičů. Schopnost plynulého a jemného zdvihu je nezbytná pro správné napojení skleněných zábrusů bez vyvolání mechanického pnutí, které by mohlo vést k prasknutí skla.
+    link_wiki: https://en.wikipedia.org/wiki/Laboratory_jack
+    connectors:
+      - id: B
+        number: 1
+        x: 230
+        y: 576
+      - id: A
+        number: 1
+        x: 230 
+        y: -70
+  - id: chromatograficky_papir
+    z_index: 100
+    name: Chromatografický papír
+    type: other
+    scale: 0.4
+    component_source: external
+    note_short: Speciální papír s vysokou čistotou pro rozdělování směsí látek.
+    note_long: |
+      Tento papír slouží jako stacionární fáze v papírové chromatografii. Má přesně definovanou texturu a tloušťku, což zaručuje reprodukovatelné vzlínání mobilní fáze (rozpouštědla). Směs látek se nanese na startovní čáru a rozpouštědlo ji unáší vzhůru; jednotlivé složky se oddělí na základě své různé afinity k papíru a rozpouštědlu. Papír je vyroben z vysoce čisté celulózy bez přísad, které by mohly ovlivnit analýzu nebo zkreslit barevné skvrny (detekci).
+    link_wiki: https://cs.wikipedia.org/wiki/Pap%C3%ADrov%C3%A1_chromatografie
+    connectors:
+      - id: A
+        number: 1
+        x: 200
+        y: 750
+  - id: chromatograficka_komora
+    z_index: 100
+    name: Chromatografická komora
+    type: containers
+    scale: 0.5
+    component_source: external
+    note_short: Skleněná nádoba s víkem pro vyvíjení chromatogramů v nasycené atmosféře.
+    note_long: |
+      Chromatografická komora je skleněná nádoba (často ve tvaru válce nebo hranolu), která se používá pro chromatografii na papíře nebo tenké vrstvě (TLC). Je vybavena těsně přiléhajícím víkem, aby se vnitřní prostor mohl nasytit parami rozpouštědla. To je klíčové pro zabránění odpařování mobilní fáze z povrchu chromatogramu během jeho vyvíjení. Do komory se nalije malé množství rozpouštědla a vloží se připravený papír nebo destička tak, aby se startovní čára nedotýkala hladiny.
+    link_wiki: https://cs.wikipedia.org/wiki/Chromatografie_na_tenk%C3%A9_vrstv%C4%9B
+    connectors:
+      - id: B
+        number: 1
+        x: 733
+        y: 1200
+      - id: A
+        number: 1
+        x: 338
+        y: 1200
+      - id: C
+        number: 1
+        x: 1128
+        y: 1200
+  - id: reagencni_lahev_obecna
+    z_index: 100
+    name: Reagenční láhev (univerzální)
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Nádoba pro bezpečné skladování a dávkování chemických činidel.
+    note_long: |
+      Reagenční láhev je základním obalem pro uchovávání pevných i kapalných chemikálií v laboratoři. Je navržena tak, aby chránila obsah před vnější kontaminací a zároveň usnadňovala bezpečnou manipulaci. Musí být vždy opatřena čitelným štítkem s názvem látky, její koncentrací a bezpečnostními symboly (GHS). Tvar láhve je optimalizován pro stabilitu a snadné uchopení. Uzávěr zajišťuje dokonalou těsnost, aby se zabránilo úniku par nebo absorpci vzdušné vlhkosti.
+    link_wiki: https://cs.wikipedia.org/wiki/Reagen%C4%8Dn%C3%AD_l%C3%A1hev
+    connectors:
+
+  - id: reagencni_lahev_plast
+    z_index: 100
+    name: Plastová reagenční láhev
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Odolná polyethylenová láhev pro roztoky, které reagují se sklem.
+    note_long: |
+      Plastové reagenční láhve, nejčastěji vyrobené z HDPE nebo LDPE, jsou nezbytné pro uchovávání látek, které by mohly leptat sklo (např. roztoky hydroxidů nebo kyselina fluorovodíková). Jsou lehké, téměř nerozbitné a chemicky inertní vůči většině vodných roztoků. Mají šroubovací uzávěr s těsnicím kroužkem. Nejsou však vhodné pro skladování mnoha organických rozpouštědel, která by mohla plast narušit nebo jím prostupovat. Jejich pružnost se využívá u střiček.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_n%C3%A1dob%C3%AD
+    connectors:
+      - id: A
+        number: 1
+        x: 98
+        y: 0
+  - id: reagencni_lahev_sklo
+    z_index: 100
+    name: Skleněná reagenční láhev
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Tradiční nádoba z borosilikátového skla pro dlouhodobé skladování čistých chemikálií.
+    note_long: |
+      Skleněná reagenční láhev poskytuje nejvyšší stupeň čistoty pro skladování činidel. Borosilikátové sklo je vysoce odolné vůči většině kyselin a organických rozpouštědel. Pro látky citlivé na světlo (např. dusičnan stříbrný nebo peroxid vodíku) se používají varianty z tmavého (hnědého) skla, které blokuje UV záření. Láhve mohou mít buď šroubovací uzávěr s vložkou, nebo zábrusové hrdlo se skleněnou zátkou pro absolutní hermetičnost. Jsou snadno sterilizovatelné a opakovaně použitelné.
+    link_wiki: https://cs.wikipedia.org/wiki/Reagen%C4%8Dn%C3%AD_l%C3%A1hev
+    connectors:
+      - id: A
+        number: 1
+        x: 81
+        y: 45
+  - id: exsikator
+    z_index: 100
+    name: Exsikátor
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Masivní skleněná nádoba pro sušení látek nebo jejich uchovávání v bezvodém prostředí.
+    note_long: |
+      Exsikátor je silnostěnná nádoba s těsně přiléhajícím zabroušeným víkem. Spodní část se plní desikantem (např. silikagelem nebo bezvodým chloridem vápenatým), který pohlcuje vlhkost z vnitřního prostoru. Nad desikantem je porcelánová vložka s otvory pro umístění kelímků nebo lodiček se vzorky. Vakuový exsikátor je navíc vybaven kohoutem pro odčerpání vzduchu, což sušení výrazně urychluje. Slouží k ochlazování vyžíhaných vzorků před vážením, aby neabsorbovaly vlhkost ze vzduchu, což by zkreslilo výsledky analýzy.
+    link_wiki: https://cs.wikipedia.org/wiki/Exsik%C3%A1tor
+    connectors:
+      - id: A
+        number: 1
+        x: 330
+        y: 477
+      - id: B
+        number: 1
+        x: 530
+        y: 477
+      - id: C
+        number: 1
+        x: 730
+        y: 477
+  - id: bunsenuv_kahan
+    z_index: 100
+    name: Bunsenův kahan
+    type: devices
+    scale: 0.5
+    component_source: internal
+    note_short: Standardní plynový hořák pro intenzivní a regulovatelný ohřev.
+    note_long: |
+      Bunsenův kahan je základní laboratorní tepelný zdroj spalující směs svítiplynu nebo zemního plynu se vzduchem. Pomocí otočné objímky na spodní části trubice lze regulovat přisávání vzduchu, čímž se mění teplota a charakter plamene od svítivého (chladnějšího) po nesvítivý (horký oxidační plamen). Dosahuje teplot až kolem 1500 °C. Je nepostradatelný pro žíhání, tavení, sterilizaci ez a ohřev roztoků v tepelně odolném skle. Konstrukce s masivní základnou zajišťuje stabilitu na pracovním stole.
+    link_wiki: https://cs.wikipedia.org/wiki/Bunsenův_kahan
+    connectors:
+      - id: A
+        number: 1
+        x: 142
+        y: 0
+      - id: B
+        number: 1
+        x: 142
+        y: -90
+      - id: C
+        number: 1
+        x: 142
+        y: -135
+      - id: D
+        number: 1
+        x: 142
+        y: -273
+  - id: rucni_horak_torch
+    z_index: 100
+    name: Ruční plynový hořák
+    type: devices
+    scale: 0.5
+    component_source: external
+    note_short: Kompaktní piezoelektrický hořák pro lokální ohřev a tavení.
+    note_long: |
+      Ruční plynový hořák (torch burner) je přenosný zdroj vysokoteplotního plamene s vlastní náplní plynu. Je vybaven integrovaným piezoelektrickým zapalováním a regulací intenzity plamene. V laboratoři se používá pro rychlé tavení látek v kelímcích, tvarování skleněných trubic nebo pro zapalování jiných hořáků. Díky své mobilitě a schopnosti pracovat v různých úhlech je ideální pro operace, kde je klasický fixní kahan nepraktický.
+    link_wiki: https://cs.wikipedia.org/wiki/Autogen
+    connectors:
+      - id: A
+        number: 1
+        x: 0
+        y: 0
+  - id: plamen
+    z_index: 100
+    name: Plamen
+    type: other
+    scale: 0.5
+    component_source: external
+    note_short: Vizuální reprezentace hoření a zdroj přímého tepla.
+    note_long: |
+      Plamen je viditelná část ohně, tvořená žhavými plyny a ionty. V laboratoři se využívá k přímému ohřevu reaktantů nebo ke zkoumání barevné emise prvků (plamenové zkoušky). Různé zóny plamene (redukční a oxidační) mají odlišné teploty a chemické vlastnosti. Plamen je klíčovým indikátorem správného nastavení kahanu a čistoty spalovaného plynu.
+    link_wiki: https://cs.wikipedia.org/wiki/Plamen
+    connectors:
+  - id: topna_plotynka
+    z_index: 100
+    name: Topná plotýnka
+    type: devices
+    scale: 0.5
+    component_source: internal
+    note_short: Elektrické zařízení pro rovnoměrný a bezpečný ohřev nádob s plochým dnem.
+    note_long: |
+      Laboratorní topná plotýnka (Hot plate) slouží k pozvolnému a kontrolovanému ohřevu kapalin v kádinkách nebo Erlenmeyerových baňkách. Moderní přístroje mají sklokeramický nebo hliníkový povrch s vysokou chemickou odolností a digitální regulaci teploty. Oproti kahanu poskytuje bezpečnější ohřev bez přítomnosti otevřeného ohně, což je kritické při práci s hořlavými organickými rozpouštědly. Často bývá integrována do jednoho těla s magnetickou míchačkou.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorní_původ
+    connectors:
+      - id: A
+        number: 1
+        x: 320
+        y: -70
+  - id: magneticka_michacka_s_ohrevem
+    z_index: 100
+    name: Magnetická míchačka s ohřevem
+    type: devices
+    scale: 0.5
+    component_source: external
+    note_short: Kombinovaný přístroj pro současné míchání a ohřev roztoků.
+    note_long: |
+      Magnetická míchačka s ohřevem je univerzální přístroj, který pomocí rotujícího magnetického pole uvnitř základny otáčí míchadélkem (včeličkou) vloženým do roztoku, zatímco horní deska zajišťuje ohřev. Umožňuje přesné nastavení otáček a teploty, což je nezbytné pro kineticky náročné syntézy a homogenizaci směsí. Je to jeden z nejvytíženějších přístrojů v syntetické chemii, zajišťující reprodukovatelné podmínky experimentu.
+    link_wiki: https://cs.wikipedia.org/wiki/Magnetická_míchačka
+    connectors:
+      - id: A
+        number: 2
+        x: 300
+        y: -70
+  - id: lihovy_kahan
+    z_index: 100
+    name: Lihový kahan
+    type: devices
+    scale: 0.5
+    component_source: internal
+    note_short: Jednoduchý přenosný zdroj tepla spalující ethanol.
+    note_long: |
+      Lihový kahan je tradiční laboratorní zdroj tepla tvořený skleněnou nebo kovovou nádobkou na líh a bavlněným knotem. Dosahuje nižších teplot než plynový kahan (cca 600–900 °C), což je výhodné pro mírnější ohřev nebo v terénních podmínkách bez přístupu k rozvodu plynu. Plamen se zháší přiklopením skleněným krytem, který zabrání přístupu kyslíku a zároveň brání odpařování lihu při nečinnosti.
+    link_wiki: https://cs.wikipedia.org/wiki/Kahan
+    connectors:
+      - id: A
+        number: 1
+        x: 152
+        y: -180
+      - id: B
+        number: 1
+        x: 152
+        y: 0
+  - id: rucni_zapalovac
+    z_index: 100
+    name: Ruční zapalovač (Stick lighter)
+    type: tools
+    scale: 0.5
+    component_source: external
+    note_short: Nástroj s prodlouženým hrdlem pro bezpečné zapalování kahanů.
+    note_long: |
+      Krbový nebo laboratorní zapalovač je určen k bezpečnému zažehnutí plamene kahanů. Prodloužená trubice umožňuje zapálit plyn z bezpečné vzdálenosti, čímž chrání ruku experimentátora před náhlým vyšlehnutím plamene (např. při špatně nastaveném poměru vzduchu). Funguje na principu piezoelektrického výboje, který zapálí malý proud plynu v hrdle zapalovače.
+    link_wiki: https://cs.wikipedia.org/wiki/Zapalovač
+    connectors:
+  - id: pisecna_lazen
+    z_index: 100
+    name: Písečná lázeň
+    type: other
+    scale: 0.5
+    component_source: external
+    note_short: Kovová nádoba s jemným pískem pro rovnoměrnou distribuci tepla.
+    note_long: |
+      Písečná lázeň slouží k nepřímému ohřevu laboratorního skla. Písek (obvykle čistý křemičitý) obklopuje nádobu a zajišťuje velmi rovnoměrný přenos tepla z plotýnky, čímž eliminuje riziko prasknutí skla vlivem lokálního přehřátí (tzv. hot spots). Umožňuje dosažení vyšších teplot než vodní lázeň a udržuje teplo stabilní i po vypnutí zdroje. Je ideální pro pozvolné odpařování nebo dlouhodobé zahřívání.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorní_původ
+    connectors:
+      - id: A
+        number: 1
+        x: 100
+        y: 150
+      - id: B
+        number: 1
+        x: 370
+        y: 150
+      - id: C
+        number: 1
+        x: 640
+        y: 150
+  - id: topne_hnizdo_pevne
+    z_index: 100
+    name: Topné hnízdo (pevné)
+    type: devices
+    scale: 0.5
+    component_source: internal
+    note_short: Elektrický ohřívač tvarovaný pro baňky s kulatým dnem.
+    note_long: |
+      Topné hnízdo je určeno výhradně pro ohřev baněk s kulatým dnem. Topné odpory jsou uloženy v izolované kovové nebo plastové vaně vystlané tkaninou ze skleněných vláken. Tento tvar zajišťuje maximální kontaktní plochu a tím i extrémně efektivní přenos tepla. Je nezbytné pro destilace a syntézy za refluxu. Pevná konstrukce chrání okolí před sálavým teplem a snižuje riziko požáru při náhodném rozbití baňky.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorní_původ
+    connectors:
+      - id: A
+        number: 1
+        x: 320
+        y: 45
+  - id: topne_hnizdo_textilni
+    z_index: 100
+    name: Topné hnízdo (pružné)
+    type: devices
+    scale: 0.5
+    component_source: external
+    note_short: Textilní topný plášť pro flexibilní ohřev baněk.
+    note_long: |
+      Pružné (soft) topné hnízdo se skládá z pletené sítě skleněných vláken s integrovanými topnými dráty. Díky své poddajnosti se lépe přizpůsobí mírným odchylkám ve velikosti skleněných baněk a zajišťuje tak ještě těsnější kontakt. Často se používá u větších objemů baněk nebo v sestavách, kde je vyžadována úspora místa. Regulace probíhá externím nebo integrovaným regulátorem napětí.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorní_původ
+    connectors:
+      - id: A
+        number: 1
+        x: 272
+        y: 45
+  - id: laboratorni_pec_susarna
+    z_index: 100
+    name: Laboratorní sušárna / pec
+    type: devices
+    scale: 0.5
+    component_source: internal
+    note_short: Uzavřený prostor pro sušení skla nebo vypalování vzorků.
+    note_long: |
+      Laboratorní sušárna je skříň s nucenou nebo přirozenou cirkulací vzduchu, sloužící k sušení umytého skla, sterilizaci nebo odpařování vlhkosti ze vzorků při teplotách do cca 300 °C. Pro vyšší teploty (nad 1000 °C) se používají muflové pece s masivní keramickou izolací. Digitální termostat umožňuje udržovat nastavenou teplotu s vysokou přesností, což je klíčové pro gravimetrii a materiálový výzkum.
+    link_wiki: https://cs.wikipedia.org/wiki/Pec
+    connectors:
+  - id: odmerny_valec
+    z_index: 100
+    name: Odměrný válec
+    type: measurement
+    scale: 0.5
+    component_source: internal
+    note_short: Skleněná nádoba s dělenou stupnicí pro měření objemu kapalin.
+    note_long: |
+      Odměrný válec je základní odměrná nádoba kalibrovaná na dolití. Slouží k odměřování přibližných objemů kapalin, které nevyžadují extrémní přesnost odměrných baněk. Široká patka zajišťuje stabilitu a výlevka usnadňuje manipulaci. Při odečítání objemu je nutné sledovat spodní okraj menisku kapaliny v úrovni očí.
+    link_wiki: https://cs.wikipedia.org/wiki/Odm%C4%9Brn%C3%BD_v%C3%A1lec
+    connectors:
+      - id: A
+        number: 1
+        x: 135
+        y: 0
+      - id: B
+        number: 1
+        x: 135
+        y: 600
+  - id: pipeta_nedelena
+    z_index: 100
+    name: Pipeta (nedělená)
+    type: measurement
+    scale: 0.5
+    component_source: internal
+    note_short: Skleněná trubice s rozšířením pro přesné odměření fixního objemu.
+    note_long: |
+      Nedělená (vylévací) pipeta je určena k přesnému přenosu definovaného objemu kapaliny. Má jednu rysku v horní části a středové rozšíření (baňku), které zvětšuje její kapacitu. Je kalibrována na vylití, což znamená, že zbytek kapaliny v špičce se nevyfukuje. Pro práci se používá v kombinaci s pipetovacím nástavcem (balónkem).
+    link_wiki: https://cs.wikipedia.org/wiki/Pipeta
+    connectors:
+      - id: A
+        number: 1
+        x: 52
+        y: 100
+      - id: B
+        number: 1
+        x: 52
+        y: 1200
+  - id: mohrova_pipeta
+    z_index: 100
+    name: Mohrova pipeta (dělená)
+    type: measurement
+    scale: 0.5
+    component_source: internal
+    note_short: Odměrná trubice se stupnicí pro variabilní dávkování kapalin.
+    note_long: |
+      Dělená pipeta, často nazývaná Mohrova, umožňuje odměřovat libovolné objemy kapalin až do její celkové kapacity. Je opatřena stupnicí s dílky po celé délce trubice. I když je méně přesná než nedělená pipeta, nabízí vysokou flexibilitu při přípravě roztoků nebo při titracích v menším měřítku.
+    link_wiki: https://cs.wikipedia.org/wiki/Pipeta
+    connectors:
+      - id: A
+        number: 1
+        x: 76
+        y: 130
+      - id: B
+        number: 1
+        x: 76
+        y: 1335
+  - id: byreta
+    z_index: 100
+    name: Byreta
+    type: measurement
+    scale: 0.5
+    component_source: internal
+    note_short: Dlouhá kalibrovaná trubice s kohoutem pro přesnou titraci.
+    note_long: |
+      Byreta je nepostradatelný nástroj pro odměrnou analýzu (titraci). Umožňuje přesné dávkování titračního činidla do reakční směsi pomocí jemně regulovatelného kohoutu (skleněného nebo teflonového). Upevňuje se svisle do stojanu pomocí speciálního držáku. Stupnice se odečítá odshora dolů, čímž přímo udává spotřebovaný objem.
+    link_wiki: https://cs.wikipedia.org/wiki/Byreta
+    connectors:
+      - id: A
+        number: 1
+        x: 63
+        y: 0
+      - id: B
+        number: 2
+        x: 63
+        y: 375
+      - id: C
+        number: 1
+        x: 63
+        y: 1175
+  - id: eudiometr
+    z_index: 100
+    name: Eudiometr
+    type: measurement
+    scale: 0.5
+    component_source: external
+    note_short: Skleněná trubice pro měření změn objemu plynů při reakcích.
+    note_long: |
+      Eudiometr slouží k měření objemu plynů vznikajících nebo zanikajících při chemické reakci, často vyvolané elektrickým výbojem. Trubice je v horní části uzavřená a opatřená elektrodami, spodní konec je ponořen v kapalině (rtuti nebo vodě). Změna hladiny kapaliny v trubici přímo odpovídá objemu zreagovaného plynu.
+    link_wiki: https://en.wikipedia.org/wiki/Eudiometer
+    connectors:
+      - id: A
+        number: 1
+        x: 75
+        y: 300
+      - id: B
+        number: 1
+        x: 75
+        y: 825
+      - id: C
+        number: 1
+        x: 75
+        y: 1350
+  - id: vahy_dvouramenne
+    z_index: 100
+    name: Rovnoramenné váhy
+    type: measurement
+    scale: 0.5
+    component_source: external
+    note_short: Tradiční váhy pracující na principu porovnávání hmotnosti se závažím.
+    note_long: |
+      Rovnoramenné váhy (Beam balance) představují klasický nástroj pro určování hmotnosti. Využívají rovnováhu sil působících na dvě misky zavěšené na rameni. Hmotnost vzorku se určuje přidáváním kalibrovaných závaží na druhou misku, dokud není ukazatel v nulové poloze. Jsou symbolem preciznosti a vyžadují bezvětrné prostředí.
+    link_wiki: https://cs.wikipedia.org/wiki/V%C3%A1hy
+    connectors:
+      - id: A
+        number: 1
+        x: 195
+        y: 650
+        compatibility: []
+      - id: B
+        number: 1
+        x: 960
+        y: 650
+        compatibility: []
+
+  - id: silomer_dynamometer
+    z_index: 100
+    name: Siloměr (Dynamometr)
+    type: measurement
+    scale: 0.5
+    component_source: external
+    note_short: Přístroj pro měření velikosti síly pomocí deformace pružiny.
+    note_long: |
+      Siloměr měří velikost působící síly (v Newtonech) na základě Hookova zákona – prodloužení pružiny je přímo úměrné síle. V laboratoři se používá k měření třecích sil, tíhové síly nebo vztlaku. Skládá se z průhledného pouzdra se stupnicí a háčku pro zavěšení tělesa.
+    link_wiki: https://cs.wikipedia.org/wiki/Silom%C4%9Br
+    connectors:
+
+  - id: manometr_u_trubice
+    z_index: 100
+    name: Manometr (U-trubice)
+    type: Měření
+    scale: 0.5
+    component_source: external
+    note_short: Kapalinový měřič tlaku plynů v uzavřených systémech.
+    note_long: |
+      Manometr ve tvaru písmene U je klasický laboratorní přístroj pro měření rozdílu tlaku mezi uzavřeným systémem a okolní atmosférou. Trubice je částečně naplněna měrnou kapalinou (vodou nebo rtutí). Rozdíl výšek hladin v obou ramenech přímo indikuje velikost přetlaku či podtlaku. Je nepostradatelný při sledování vývoje plynů během reakcí nebo při kalibraci vakuových aparatur. Díky své jednoduchosti je vysoce spolehlivý a nevyžaduje elektrické napájení.
+    link_wiki: https://cs.wikipedia.org/wiki/Manometr
+    connectors:
+      - id: A
+        number: 1
+        x: 10
+        y: 10
+        compatibility: []
+      - id: B
+        number: 1
+        x: 110
+        y: 10
+        compatibility: []
+
+  - id: pravitko_ocelove
+    z_index: 100
+    name: Pravítko
+    type: Měření
+    scale: 0.5
+    component_source: external
+    note_short: Základní délkové měřidlo pro přesné odečítání rozměrů.
+    note_long: |
+      Laboratorní pravítko, nejčastěji vyrobené z nerezové oceli, slouží k měření délek, výšek hladin v nádobách nebo k přesnému nastavování vzdáleností součástí v aparatuře. Je opatřeno milimetrovou stupnicí, která začíná přímo u hrany měřidla, což umožňuje měření v rozích a zářezech. Je chemicky odolné a snadno omyvatelné, což je v laboratorním prostředí klíčové pro prevenci kontaminace.
+    link_wiki: https://cs.wikipedia.org/wiki/Prav%C3%ADtko
+    connectors:
+      - id: base
+        number: 1
+        x: 50
+        y: 50
+        compatibility: []
+
+  - id: posuvne_meritko_suplera
+    z_index: 100
+    name: Posuvné měřítko (Šuplera)
+    type: Měření
+    scale: 0.5
+    component_source: external
+    note_short: Přesné měřidlo pro vnější a vnitřní rozměry a hloubku.
+    note_long: |
+      Posuvné měřítko umožňuje měření s přesností na desetiny až setiny milimetru díky pomocné stupnici (noniu) nebo digitálnímu displeji. V laboratoři se využívá k měření průměrů trubic, tloušťky materiálů nebo hloubky zářezů v konstrukčních prvcích. Skládá se z pevného a posuvného ramene, která jsou vybavena čelistmi pro různé typy měření a hloubkoměrem na konci těla měřidla.
+    link_wiki: https://cs.wikipedia.org/wiki/Posuvn%C3%A9_m%C4%9B%C5%99%C3%ADtko
+    connectors:
+      - id: jaws
+        number: 1
+        x: 30
+        y: 50
+        compatibility: []
+
+  - id: ph_sonda_elektroda
+    z_index: 100
+    name: pH sonda
+    type: Měření
+    scale: 0.5
+    component_source: internal
+    note_short: Elektrochemický senzor pro přesné digitální stanovení pH.
+    note_long: |
+      pH sonda (skleněná elektroda) je citlivý měřicí prvek, který reaguje na koncentraci vodíkových iontů v roztoku generováním elektrického napětí. Oproti papírkům poskytuje vysokou přesnost a umožňuje sledovat dynamické změny pH během reakce. Vyžaduje pravidelnou kalibraci v pufrech a uchovávání v ochranném roztoku (KCl), aby citlivá membrána nevyschla. Je základním kamenem moderní analytické chemie.
+    link_wiki: https://cs.wikipedia.org/wiki/PH_metr
+    connectors:
+      - id: tip
+        number: 1
+        x: 62
+        y: 280
+        compatibility: []
+      - id: cable
+        number: 1
+        x: 62
+        y: -20
+        compatibility: []
+
+  - id: konduktometr_prenosny
+    z_index: 100
+    name: Konduktometr
+    type: Měření
+    scale: 0.5
+    component_source: external
+    note_short: Přístroj pro měření elektrické vodivosti kapalin.
+    note_long: |
+      Konduktometr určuje schopnost roztoku vést elektrický proud, což je přímo úměrné koncentraci rozpuštěných iontů. Používá se k ověření čistoty destilované vody, kontrole zasolení nebo při sledování průběhu srážecích titrací. Skládá se z měřicí cely (elektrod) a vyhodnocovací jednotky. Je nezbytný pro kontrolu kvality vody v průmyslu i laboratorní analytice.
+    link_wiki: https://cs.wikipedia.org/wiki/Konduktometrie
+    connectors:
+      - id: sensor
+        number: 1
+        x: 62
+        y: 200
+        compatibility: []
+
+  - id: spektrofotometr_lab
+    z_index: 100
+    name: Spektrofotometr
+    type: Přístroje
+    scale: 0.5
+    component_source: internal
+    note_short: Optický přístroj pro kvantitativní analýzu na základě absorpce světla.
+    note_long: |
+      Spektrofotometr měří absorpci světla vzorkem při konkrétní vlnové délce. Využívá se ke stanovení koncentrace látek v roztocích podle Lambert-Beerova zákona. Přístroj obsahuje zdroj světla, monochromátor pro výběr vlnové délky a detektor. Je nepostradatelný v biochemii (stanovení proteinů, DNA) a analytické chemii pro sledování koncentrací barviv a kovových komplexů. Vyžaduje použití speciálních kyvet (skleněných nebo plastových).
+    link_wiki: https://cs.wikipedia.org/wiki/Spektrofotometrie
+    connectors:
+      - id: cuvette_slot
+        number: 1
+        x: 100
+        y: 80
+        compatibility: []
+      - id: power
+        number: 1
+        x: 250
+        y: 150
+        compatibility: []
+
+  - id: trojramenne_vahy_beam
+    z_index: 100
+    name: Trojramenné váhy (Triple Beam Balance)
+    type: Měření
+    scale: 0.5
+    component_source: external
+    note_short: Mechanické váhy s vysokou odolností pro vážení do jednotek kilogramů.
+    note_long: |
+      Trojramenné váhy jsou klasickým typem mechanických vah používaných pro navažování surovin s přesností na desetiny gramu. Hmotnost se určuje posouváním tří různě těžkých závaží po ramenech se stupnicemi, dokud nedojde k vyvážení a ukazatel není v nulové poloze. Jsou velmi robustní, nevyžadují elektřinu a jsou ideální pro školní laboratoře a provozy, kde digitální váhy trpí vlivem agresivního prostředí.
+    link_wiki: https://cs.wikipedia.org/wiki/V%C3%A1hy
+    connectors:
+      - id: pan
+        number: 1
+        x: 30
+        y: 100
+        compatibility: []
+
+  - id: digitalni_teplomer_sonda
+    z_index: 100
+    name: Digitální teploměr
+    type: Měření
+    scale: 0.5
+    component_source: external
+    note_short: Elektronické měřidlo teploty s rychlou odezvou a displejem.
+    note_long: |
+      Digitální teploměr využívá odporové nebo termoelektrické čidlo pro okamžité zjištění teploty. Oproti skleněným teploměrům je odolnější vůči mechanickému poškození a umožňuje odečítání hodnot mimo měřené prostředí (např. uvnitř uzavřeného termostatu). Sonda z nerezové oceli je chemicky odolná a snadno se čistí. Je ideální pro monitorování teploty při syntézách, kde je vyžadována vysoká stabilita podmínek.
+    link_wiki: https://cs.wikipedia.org/wiki/Teplom%C4%9Br
+    connectors:
+      - id: probe
+        number: 1
+        x: 62
+        y: 200
+        compatibility: []
+
+  - id: digitalni_vahy_stolní
+    z_index: 100
+    name: Digitální váhy
+    type: Měření
+    scale: 0.5
+    component_source: internal
+    note_short: Elektronický přístroj pro rychlé a přesné zjišťování hmotnosti.
+    note_long: |
+      Digitální váhy jsou standardním vybavením moderní laboratoře, které nahradilo starší mechanické systémy. Pracují na principu tenzometrického snímače, který převádí mechanickou sílu na elektrický signál. Jsou vybaveny funkcí "TARE" pro odečtení hmotnosti navažovací nádobky a LCD displejem pro okamžitý odečet výsledku. Vyznačují se vysokou opakovatelností a jednoduchou obsluhou. Pro správnou funkci vyžadují stabilní vodorovný povrch a pravidelnou kalibraci pomocí certifikovaných závaží.
+    link_wiki: https://cs.wikipedia.org/wiki/V%C3%A1hy
+    connectors:
+      - id: platform
+        number: 1
+        x: 50
+        y: 10
+  - id: svinovaci_metr
+    z_index: 100
+    name: Svinovací metr
+    type: Měření
+    scale: 0.5
+    component_source: external
+    note_short: Flexibilní délkové měřidlo pro měření větších vzdáleností a obvodů.
+    note_long: |
+      Svinovací metr je tvořen ocelovou nebo plastovou páskou s tištěnou stupnicí, která se automaticky navíjí do pouzdra. V laboratoři se používá pro měření rozměrů velkých aparatur, výšky hladin v nádržích nebo k vyměřování prostoru pro instalaci nových přístrojů. Díky své ohebnosti umožňuje měřit i obvody válcových nádob. Koncový háček je konstruován s mírnou vůlí, aby kompenzoval vlastní tloušťku při měření vnějších i vnitřních rozměrů (tzv. nulový bod).
+    link_wiki: https://cs.wikipedia.org/wiki/Svinovac%C3%AD_metr
+    connectors:
+      - id: tip
+        number: 1
+        x: 0
+        y: 50
+        compatibility: []
+
+  - id: uhloměr_zakladni
+    z_index: 100
+    name: Úhloměr
+    type: Měření
+    scale: 0.5
+    component_source: external
+    note_short: Měřidlo pro určování velikosti úhlů mezi součástmi aparatury.
+    note_long: |
+      Laboratorní úhloměr se používá k přesnému nastavení sklonu destilačních ramen, chladičů nebo k měření optických úhlů při pokusech s odrazem a lomem světla. Obvykle má tvar půlkruhu s úhlovou stupnicí od 0 do 180 stupňů. Je vyroben z průhledného plastu nebo nerezové oceli, aby nebránil ve výhledu na měřený objekt. Správné nastavení úhlů v aparaturách je klíčové pro plynulý odtok kondenzátu a celkovou stabilitu skleněných sestav.
+    link_wiki: https://cs.wikipedia.org/wiki/%C3%9Ahlom%C4%9Br
+    connectors:
+      - id: center
+        number: 1
+        x: 50
+        y: 100
+        compatibility: []
+
+  - id: lakmusovy_papirek_modry_cerveny
+    z_index: 100
+    name: Lakmusový papírek
+    type: Měření
+    scale: 0.5
+    component_source: external
+    note_short: Klasický indikátor pro jednoduché rozlišení kyselého a zásaditého prostředí.
+    note_long: |
+      Lakmusový papírek je historicky nejstarším typem acidobazického indikátoru. Lakmus, získaný z některých druhů lišejníků, mění barvu na červenou v kyselém prostředí (pH < 4,5) a na modrou v zásaditém prostředí (pH > 8,3). Na rozdíl od univerzálních pH papírků neslouží k přesnému měření hodnoty pH, ale k rychlému binárnímu určení povahy látky. Je nepostradatelný pro základní kvalitativní testy v anorganické chemii.
+    link_wiki: https://cs.wikipedia.org/wiki/Lakmus
+    connectors:
+      - id: tip
+        number: 1
+        x: 50
+        y: 100
+        compatibility: []
+
+  - id: sonda_kyslikova_ozp
+    z_index: 100
+    name: Sonda rozpuštěného kyslíku
+    type: Měření
+    scale: 0.5
+    component_source: external
+    note_short: Senzor pro stanovení koncentrace O2 v kapalinách (elektrochemicky).
+    note_long: |
+      Sonda pro měření rozpuštěného kyslíku (často Clarkovo čidlo) pracuje na polarografickém nebo luminiscenčním principu. Kyslík difunduje přes selektivní membránu k elektrodě, kde dochází k jeho redukci, což generuje měřitelný elektrický proud. V laboratoři se používá k monitorování biologických procesů (respirace), kontrole kvality vody nebo sledování oxidací. Vyžaduje pečlivou údržbu membrány a elektrolytu uvnitř sondy.
+    link_wiki: https://cs.wikipedia.org/wiki/Stanoven%C3%AD_rozpu%C5%A1t%C4%9Bn%C3%A9ho_kysl%C3%ADku
+    connectors:
+      - id: probe
+        number: 1
+        x: 62
+        y: 280
+        compatibility: []
+
+  - id: spektrofotometr_schema
+    z_index: 100
+    name: Spektrofotometr (schéma)
+    type: Přístroje
+    scale: 0.5
+    component_source: external
+    note_short: Didaktické schéma znázorňující vnitřní optickou cestu přístroje.
+    note_long: |
+      Tato komponenta představuje schematické znázornění spektrofotometru, které odhaluje jeho vnitřní uspořádání: zdroj světla, kolimátor, monochromátor (hranol nebo mřížku), štěrbinu, kyvetu se vzorkem a detektor. Slouží k pochopení principu absorpční spektroskopie a interakce elektromagnetického záření s hmotou. Je ideální pro výukové účely, kde pomáhá vizualizovat, jak se bílé světlo rozkládá na spektrum a jak je selektivně pohlcováno analyzovaným vzorkem.
+    link_wiki: https://cs.wikipedia.org/wiki/Spektrofotometrie
+    connectors:
+      - id: input
+        number: 1
+        x: 0
+        y: 50
+        compatibility: []
+
+  - id: pistova_pumpa_manualni
+    z_index: 100
+    name: Pístová pumpa (Dávkovač)
+    type: devices
+    scale: 0.5
+    component_source: external
+    note_short: Ručně ovládaná pístová pumpa pro přesné nasávání a výtlak kapalin.
+    note_long: |
+      Toto zařízení, odpovídající pístovému mechanismu, slouží k preciznímu mechanickému dávkování kapalin. Na rozdíl od běžných pump umožňuje jemnou kontrolu objemu díky posuvnému pístu a ozubenému převodu (nebo závitu). Je ideální pro titrace nebo plnění sérií nádob, kde je vyžadována vyšší přesnost než u standardních kapátek, ale není vyžadována elektronika mikropipet.
+    link_wiki: https://cs.wikipedia.org/wiki/P%C3%ADstov%C3%A9_%C4%8Derpadlo
+    connectors:
+      - id: A
+        number: 1
+        x: 55
+        y: 600
+        compatibility: []
+
+  - id: sklenene_kapatko
+    z_index: 100
+    name: Dropper pipette (Skleněné kapátko)
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Klasická skleněná pipeta s gumovým balónkem pro dávkování po kapkách.
+    note_long: |
+      Skleněné kapátko se skládá z úzké trubičky a odnímatelného pryžového dudlíku. Používá se pro přenos malých objemů kapalin, kde není kritická absolutní objemová přesnost (např. přidávání indikátorů). Díky skleněnému tělu je odolné vůči většině organických rozpouštědel, na která by plast mohl reagovat.
+    link_wiki: https://cs.wikipedia.org/wiki/Kap%C3%A1tko
+    connectors:
+      - id: A
+        number: 1
+        x: 43
+        y: 390
+        compatibility: []
+
+  - id: plastova_pasteurova_pipeta
+    z_index: 100
+    name: Plastová pipeta (Pasteurova)
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Jednorázová LDPE pipeta pro rychlý a sterilní přenos kapalin.
+    note_long: |
+      Plastová Pasteurova pipeta s integrovaným balónkem je nepostradatelná pro jednorázové odběry vzorků, kde je nutné zamezit křížové kontaminaci. Je vyrobena z pružného polyethylenu, je nerozbitná a umožňuje snadné odměřování orientačních objemů díky vylisované stupnici.
+    link_wiki: https://cs.wikipedia.org/wiki/Pipeta
+    connectors:
+      - id: A
+        number: 1 
+        x: 37
+        y: 620
+        compatibility: []
+
+  - id: automaticka_mikropipeta
+    z_index: 100
+    name: Micropipette (Mikropipeta)
+    type: measurement
+    scale: 0.5
+    component_source: internal
+    note_short: Vysoce přesný pístový dávkovač pro objemy v řádech mikrolitrů.
+    note_long: |
+      Automatická mikropipeta je standardem v molekulární biologii a analytické chemii. Umožňuje nastavení objemu (např. $10\ \mu l$ až $1000\ \mu l$) s extrémní přesností. Kapalina se nasává do vyměnitelné plastové špičky, čímž je chráněn vnitřní mechanismus přístroje i samotný vzorek.
+    link_wiki: https://cs.wikipedia.org/wiki/Mikropipeta
+    connectors:
+      - id: A
+        number: 1
+        x: 104
+        y: 1070
+        compatibility: []
+
+  - id: mikrodesticka_96_well
+    z_index: 100
+    name: Microplate (Mikrodestička)
+    type: containers
+    scale: 0.5
+    component_source: external
+    note_short: Destička s jamkami pro paralelní testování mnoha vzorků najednou.
+    note_long: |
+      Mikrodestička (často s 96 jamkami) se používá pro analytické metody, jako je ELISA nebo screening léčiv. Umožňuje pracovat s velmi malými objemy vzorků v rámci jednoho experimentálního celku. Jamky mohou mít různé tvary dna (ploché, kulaté) podle typu prováděné analýzy.
+    link_wiki: https://en.wikipedia.org/wiki/Microplate
+    connectors:
+      - id: 
+        number: 
+        x: 
+        y: 
+        compatibility: []
+
+  - id: injekcni_strikacka
+    z_index: 100
+    name: Syringe (Injekční stříkačka)
+    type: tools
+    scale: 0.5
+    component_source: external
+    note_short: Pístový nástroj pro nasávání, přenos a aplikaci kapalin a plynů.
+    note_long: |
+      V laboratoři se stříkačka používá nejen pro odběry, ale i pro přesné vstřikování vzorků do chromatografů nebo pro nanášení látek přes septa baněk bez přístupu vzduchu. Může být vyrobena z plastu pro jednorázové použití nebo ze skla pro vysoce čisté operace.
+    link_wiki: https://cs.wikipedia.org/wiki/Injek%C4%8Dn%C3%AD_st%C5%99%C3%ADka%C4%8Dka
+    connectors: 
+        compatibility: []
+
+  - id: injekcni_jehla
+    z_index: 100
+    name: Needle (Injekční jehla)
+    type: tools
+    scale: 0.5
+    component_source: external
+    note_short: Dutá kovová jehla pro propichování sept a jemné dávkování.
+    note_long: |
+      Jehla se nasazuje na stříkačku pomocí Luer-lock konektoru. Je vyrobena z nerezové oceli a zakončena šikmým hrotem. V chemii je klíčová pro práci v inertní atmosféře, kdy umožní přidávat reaktanty do baňky přes gumovou zátku bez jejího otevření.
+    link_wiki: https://cs.wikipedia.org/wiki/Injek%C4%8Dn%C3%AD_jehla
+    connectors:
+      - id: 
+        number: 
+        x: 
+        y: 
+        compatibility: []
+
+ 
+
+  - id: liebiguv_chladic
+    z_index: 100
+    name: Liebigův chladič
+    type: assembly
+    scale: 0.5
+    component_source: internal
+    note_short: Základní rovný chladič pro sestupné destilace.
+    note_long: |
+      Liebigův chladič je nejjednodušší typ laboratorního chladiče. Skládá se z rovné vnitřní trubice, kterou proudí horké páry, a vnějšího pláště, kterým protéká chladicí médium (nejčastěji voda). Používá se především pro sestupné destilace, kde kondenzát plynule odtéká do jímací baňky. Není příliš vhodný pro refluxní (zpětné) zahřívání, protože rovná trubice má relativně malou chladicí plochu a páry by mohly unikat.
+    link_wiki: https://cs.wikipedia.org/wiki/Chladi%C4%8D_(chemie)
+    connectors:
+      - id: A
+        number: 1
+        x: 74
+        y: 0
+      - id: B
+        number: 1
+        x: 270
+        y: 189
+      - id: C
+        number: 1
+        x: 270
+        y: 844
+      - id: D
+        number: 1
+        x: 74
+        y: 1035
+
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+
+  - id: banka_s_plochym_dnem
+    z_index: 100
+    name: Baňka s plochým dnem
+    type: containers
+    scale: 0.5
+    component_source: internal
+    note_short: Varná a zásobní baňka uzpůsobená pro stání na rovné ploše.
+    note_long: |
+      Baňka s plochým dnem kombinuje výhody kulatého těla s praktickou plochou základnou. Díky tomu může stabilně stát na laboratorním stole nebo klasické topné plotýnce bez použití trojnožky či korkového podstavce. Běžně slouží k uchovávání roztoků, mírnému ohřevu (bez vakua) nebo jako jímací baňka. Není vhodná pro práce za sníženého tlaku, protože ploché dno představuje strukturální slabinu, která by mohla při podtlaku implodovat.
+    link_wiki: https://cs.wikipedia.org/wiki/Ba%C5%88ka
+    connectors:
+      - id: A
+        number: 1
+        x: 226
+        y: 0
+      - id: B
+        number: 1
+        x: 226
+        y: 150
+      - id: C
+        number: 2
+        x: 226
+        y: 574
+  
+  - id: gumovy_medvidek
+    z_index: 100
+    name: Gumový medvídek
+    type: other
+    scale: 0.3
+    component_source: internal
+    note_short: Cukrovinka využívaná pro efektní chemické demonstrace.
+    note_long: |
+      Gumový medvídek se skládá primárně ze sacharózy a želatiny. V chemické laboratoři neslouží k jídlu, ale jako populární rekvizita pro demonstrační pokus zvaný „Pekelný medvídek“ (Screaming Gummy Bear). Při vhození do zkumavky s roztaveným silným oxidačním činidlem (např. chlorečnanem draselným) dochází k bouřlivé exotermické reakci. Cukr prudce hoří za vzniku velkého množství plynů a oslnivého světla, což je doprovázeno charakteristickým kvílivým zvukem.
+    link_wiki: https://cs.wikipedia.org/wiki/Gumov%C3%AD_medv%C3%ADdci
+    connectors: []
+
+  - id: zihaci_triangl
+    z_index: 100
+    name: Žíhací triangl
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Drátěný trojúhelník s keramickými trubičkami pro podepření kelímků při žíhání.
+    note_long: |
+      Žíhací triangl (často nazývaný žíhací trojúhelník) je laboratorní pomůcka tvořená třemi dráty spletenými do tvaru trojúhelníku, na kterých jsou navlečeny trubičky z ohnivzdorné hlíny nebo porcelánu. Pokládá se na kovový kruh laboratorního stojanu nebo na trojnožku a slouží jako stabilní a žáruvzdorná podložka pro žíhací kelímky při jejich zahřívání plamenem kahanu na extrémně vysoké teploty. Keramický materiál chrání kelímek před přímým kontaktem s chladnějším kovem a výborně snáší žár.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_n%C3%A1dob%C3%AD
+    connectors:
+      - id: A  
+        number: 1
+        x: 255
+        y: -62
+
+  - id: keramicka_sitka
+    z_index: 100
+    name: Keramická síťka (dříve azbestová)
+    type: tools
+    scale: 0.5
+    component_source: internal
+    note_short: Kovová síťka s keramickým středem pro rovnoměrný rozptyl tepla při ohřevu.
+    note_long: |
+      Laboratorní síťka se vkládá na trojnožku nebo varný kruh pod kádinky a baňky s plochým dnem během zahřívání kahanem. Její hlavní funkcí je rovnoměrně rozptýlit žár z plamene po celé ploše dna nádoby, čímž se účinně zabraňuje lokálnímu přehřátí a následnému prasknutí skla. Historicky se střed síťky vyráběl z azbestu pro jeho skvělé izolační vlastnosti. Dnes je však azbest kvůli své prokázané karcinogenitě přísně zakázán a nahrazen bezpečnými keramickými vlákny, ačkoliv starý slangový název "azbestová síťka" v laboratořích stále přežívá.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_pom%C5%AFcky
+    connectors:
+      - id: A  
+        number: 1
+        x: 200
+        y: -55
+
+ 
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+
+  - id: korek_maly
+    z_index: 100
+    name: Malá korková zátka
+    type: connections
+    scale: 0.55
+    component_source: external
+    note_short: Přírodní uzávěr pro zkumavky a nádoby s úzkým hrdlem.
+    note_long: |
+      Malá korková zátka je tradiční a ekologický uzávěr vyrobený z kůry dubu korkového. Používá se k dočasnému uzavírání zkumavek nebo menších baněk. Korek je pružný, poměrně chemicky odolný a dobře tepelně izoluje. Pro protažení skleněných trubiček do něj lze snadno vyvrtat otvor pomocí korkovrtu.
+    link_wiki: https://cs.wikipedia.org/wiki/Korek
+    connectors:
+      - id: A
+        number: 3
+        x: 47
+        y: 50
+        compatibility: []
+
+  - id: korek_velky
+    z_index: 100
+    name: Velká korková zátka
+    type: connections
+    scale: 0.55
+    component_source: external
+    note_short: Masivní přírodní uzávěr pro širokohrdlé baňky a lahve.
+    note_long: |
+      Velká varianta korkové zátky určená pro utěsnění Erlenmeyerových baněk, odsávacích baněk nebo širokohrdlých reagenčních lahví. Slouží k hermetickému uzavření systému (často po provrtání a protažení trubice), aby nedocházelo k úniku plynů do okolí. Před použitím se doporučuje korek mírně zmáčknout, aby byl poddajnější a lépe lícoval se stěnami skla.
+    link_wiki: https://cs.wikipedia.org/wiki/Korek
+    connectors:
+      - id: A
+        number: 3
+        x: 72
+        y: 45
+        compatibility: []
+
+  - id: korkove_vicko
+    z_index: 100
+    name: Korkové víčko / podložka
+    type: other
+    scale: 0.5
+    component_source: external
+    note_short: Plochý korkový díl sloužící jako uzávěr nebo izolační podložka.
+    note_long: |
+      Tento plochý korkový prvek může sloužit buď jako široké víčko pro specifické typy nádob, nebo velmi často jako měkká a tepelně izolující podložka pod baňky s kulatým dnem (aby se nekutálely po stole a nepraskly o tvrdý povrch). Skvěle izoluje horké sklo od chladné pracovní desky.
+    link_wiki: https://cs.wikipedia.org/wiki/Korek
+    connectors:
+      - id: 
+        number: 
+        x: 
+        y: 
+        compatibility: []
+
+  - id: kruh
+    z_index: 100
+    name: Kovový kruh (Varný kruh)
+    type: assembly
+    scale: 0.5
+    component_source: external
+    note_short: Kovový kruh se svorkou pro upevnění na laboratorní stojan.
+    note_long: |
+      Kovový (varný nebo filtrační) kruh je základní montážní prvek, který se upíná k tyči laboratorního stojanu. Slouží jako nosná platforma pro kádinky a baňky (často v kombinaci s keramickou síťkou při zahřívání kahanem), nebo jako držák pro velké filtrační či dělicí nálevky. Integrovaná křížová svorka umožňuje snadné nastavení požadované výšky.
+    link_wiki: https://cs.wikipedia.org/wiki/Laboratorn%C3%AD_stojan
+    connectors:
+      - id: A
+        number: 1
+        x: 720
+        y: 42
+      - id: B
+        number: 1
+        x: 500
+        y: 42
+      - id: C
+        number: 1
+        x: 131
+        y: 42
+        compatibility: []
+
+  - id: sito
+    z_index: 100
+    name: Laboratorní filtr (síto)
+    type: tools
+    scale: 0.6
+    component_source: external
+    note_short: Děrovaná přepážka pro separaci částic nebo podporu filtračních vrstev.
+    note_long: |
+      Laboratorní filtr (síto) slouží k mechanické separaci pevných látek na základě velikosti částic, nebo jako podpůrná vrstva v některých typech filtračních kolon a nálevek. Propouští kapalinu a drobnější frakce, zatímco větší krystaly nebo nečistoty bezpečně zadržuje na svém povrchu.
+    link_wiki: https://cs.wikipedia.org/wiki/S%C3%ADto
+    connectors:
+      - id: A
+        number: 1
+        x: 179
+        y: 295
+        compatibility: []
+
+  - id: kadinka_prazdna
+    z_index: 100
+    name: Kádinka (prázdná)
+    type: containers
+    scale: 0.57
+    component_source: external
+    note_short: Čistá skleněná nádoba s výlevkou připravená k použití.
+    note_long: |
+      Kádinka je jednou z nejzákladnějších laboratorních nádob válcovitého tvaru s plochým dnem. Tato konkrétní vizualizace představuje prázdnou nádobu bez obsahu, připravenou na míchání, přípravu roztoků, zachytávání filtrátu nebo jako vnější obal pro vodní lázeň. Výlevka usnadňuje čisté přelévání kapalin.
+    link_wiki: https://cs.wikipedia.org/wiki/K%C3%A1dinka
+    connectors:
+      - id: A
+        number: 2
+        x: 40
+        y: 80
+      - id: B
+        number: 2
+        x: 40
+        y: 135    
+      - id: C
+        number: 2
+        x: 52
+        y: 260
+      - id: D
+        number: 1
+        x: 144
+        y: 260
+      - id: E
+        number: 1
+        x: 144
+        y: -15
+        compatibility: []
+
+  - id: solny_mustek
+    z_index: 100
+    name: Solný můstek
+    type: connections
+    scale: 0.5
+    component_source: external
+    note_short: Skleněná U-trubice pro vodivé propojení poločlánků v elektrochemii.
+    note_long: |
+      Solný můstek je klíčovou součástí galvanických článků. Jedná se o trubici naplněnou inertním elektrolytem (např. roztokem KCl nebo KNO3, často zahuštěným agarem), která propojuje dva oddělené roztoky (poločlánky). Umožňuje migraci iontů a tím uzavírá elektrický obvod, aniž by došlo k nežádoucímu fyzickému smíchání roztoků, což je nezbytné pro udržení elektroneutrality a měření elektromotorického napětí.
+    link_wiki: https://cs.wikipedia.org/wiki/Soln%C3%BD_m%C5%AFstek
+    connectors:
+      - id: A
+        number: 1 
+        x: 36
+        y: 390
+      - id: B
+        number: 1 
+        x: 484
+        y: 390
+        compatibility: []

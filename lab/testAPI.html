@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamická SVG Kádinka s Pevnými Ryskami</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        label {
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 80px;
+            padding: 5px;
+        }
+        #beaker-container {
+            border: 1px dashed #ccc;
+            padding: 10px;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Dynamická kádinka s pevnými ryskami</h1>
+
+    <div class="controls">
+        <label for="width-input">Šířka:</label>
+        <input type="number" id="width-input" value="200">
+        <label for="height-input">Výška:</label>
+        <input type="number" id="height-input" value="250">
+    </div>
+
+    <div id="beaker-container">
+        </div>
+
+    <script>
+        
+
+
+
+
+
+        function generateBeakerSVG(width, height) {
+
+             
+            const strokeWidth = 3; 
+            const padding = 10; 
+            const cornerRadius = 15;
+            const liquidLevelRatio = 0.5;
+             
+            const fixedLineSpacing = 8; 
+
+             
+            const innerWidth = width - 2 * padding;
+            const innerHeight = height - 2 * padding;
+
+            const leftX = padding;
+            const rightX = width - padding;
+            const topY = padding;
+            const bottomY = height - padding;
+            const liquidY = topY + innerHeight * (1 - liquidLevelRatio);
+
+             
+            const scaleTopMargin = innerHeight * 0.15;
+            const scaleBottomMargin = cornerRadius * 1.5;
+            
+             
+            const scaleEndY = bottomY - scaleBottomMargin;
+             
+            const scaleAreaHeight = innerHeight - scaleTopMargin - scaleBottomMargin;
+
+            let linesSVG = '';
+             
+            if (scaleAreaHeight > 0) {
+                const maxLines = Math.floor(scaleAreaHeight / fixedLineSpacing);
+
+                for (let i = 1; i <= maxLines; i++) {
+                    const isLongLine = i % 5 === 0;
+                    const lineLength = isLongLine ? 15 : 8;
+                    
+                    const lineXStart = rightX - strokeWidth - lineLength;
+                    const lineXEnd = rightX - strokeWidth;
+                    
+                     
+                    const lineY = scaleEndY - (i * fixedLineSpacing);
+
+                    linesSVG += `<line x1="${lineXStart}" y1="${lineY}" x2="${lineXEnd}" y2="${lineY}" />\n`;
+                }
+            }
+
+             
+            const svgString = `
+<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrace kádinky">
+    
+    <path d="
+        M ${leftX + strokeWidth}, ${liquidY}
+        L ${leftX + strokeWidth}, ${bottomY - cornerRadius}
+        Q ${leftX + strokeWidth}, ${bottomY}, ${leftX + cornerRadius}, ${bottomY}
+        L ${rightX - cornerRadius}, ${bottomY}
+        Q ${rightX - strokeWidth}, ${bottomY}, ${rightX - strokeWidth}, ${bottomY - cornerRadius}
+        L ${rightX - strokeWidth}, ${liquidY} Z"
+        fill="#D4EFFF" />
+
+    <path d="
+        M ${leftX}, ${topY}
+        L ${leftX}, ${bottomY - cornerRadius}
+        Q ${leftX}, ${bottomY}, ${leftX + cornerRadius}, ${bottomY}
+        L ${rightX - cornerRadius}, ${bottomY}
+        Q ${rightX}, ${bottomY}, ${rightX}, ${bottomY - cornerRadius}
+        L ${rightX}, ${topY}"
+        fill="none"
+        stroke="#4D4D4D"
+        stroke-width="${strokeWidth}"
+        stroke-linecap="round"
+        stroke-linejoin="round" />
+
+    <g stroke="#8C8C8C" stroke-width="1.5" stroke-linecap="round">
+        ${linesSVG}
+    </g>
+</svg>`;
+
+            return svgString;
+        }
+
+         
+        const widthInput = document.getElementById('width-input');
+        const heightInput = document.getElementById('height-input');
+        const container = document.getElementById('beaker-container');
+
+        function updateBeaker() {
+            const width = parseInt(widthInput.value, 10);
+            const height = parseInt(heightInput.value, 10);
+            
+            if (width > 50 && height > 50) {
+                container.innerHTML = generateBeakerSVG(width, height);
+            }
+        }
+
+        widthInput.addEventListener('input', updateBeaker);
+        heightInput.addEventListener('input', updateBeaker);
+
+        updateBeaker();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,329 @@
+tutorials:
+   
+   
+   
+  - page: "index"
+    steps:
+      - title: "Vítejte v PRELABu! 👋"
+        text: "Zde vstoupíte do virtuální chemické laboratoře. Na úvodní stránce najdete dvě verze — stabilní a testovací. Vyberte si a začněte stavět aparatury."
+        icon: "science"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:6px 14px;border-radius:10px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;box-shadow:0 2px 8px rgba(99,102,241,0.3);"><span style="background:rgba(255,255,255,.15);color:#fff;padding:1px 6px;border-radius:4px;font-size:9px;text-transform:uppercase;letter-spacing:1px;">Stabilní</span> v2.3.2 LT</span>'
+      - title: "Stabilní vs. Testovací verze"
+        text: 'Velké fialové tlačítko <strong>v2.3.2 LT</strong> vede na stabilní verzi na bp.tomeklab.cz. Druhé tlačítko <strong>v2.3.3 Beta</strong> s animovaným okrajem vede sem do testovacího systému — obsahuje nejnovější funkce, ale mohou být chyby.'
+        icon: "compare"
+        btnPreview: '<span style="display:inline-flex;gap:8px;align-items:center;"><span style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:5px 10px;border-radius:8px;font-size:10px;font-weight:700;font-family:Inter,sans-serif;">v2.3.2 LT</span><span style="display:inline-flex;align-items:center;gap:4px;background:rgba(99,102,241,0.06);color:#c4b5fd;padding:5px 10px;border-radius:8px;font-size:10px;font-weight:700;font-family:Inter,sans-serif;border:1px solid rgba(99,102,241,.25);">v2.3.3 Beta</span></span>'
+      - title: "Stránka se seká? 🔧"
+        text: 'Zapněte <strong>Lite mód</strong> pomocí ikony vpravo dole — vypne animace pozadí, částice a efekty a zrychlí načítání. Lite mód je <strong>šedý</strong>, Fancy mód je <strong>fialový</strong>.'
+        icon: "settings"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:8px;"><span style="display:inline-flex;align-items:center;gap:6px;background:#e2e8f0;color:#475569;padding:6px 14px;border-radius:20px 0 0 20px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;"><span class="material-symbols-rounded" style="font-size:16px;">auto_awesome</span> Lite</span><span style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:6px 14px;border-radius:20px 0 0 20px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;"><span class="material-symbols-rounded" style="font-size:16px;">auto_awesome</span> Fancy</span></span>'
+      - title: "Potřebujete pomoc?"
+        text: 'Klikněte na fialovou „kazetu" s otazníkem <strong>?</strong> vpravo dole — vyjede tlačítko Nápověda, které vede na stránku s FAQ, video tutoriály a kontaktem na podporu.'
+        icon: "help"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:6px 14px;border-radius:20px 0 0 20px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;"><span style="font-size:16px;font-weight:800;">?</span> Nápověda</span>'
+      - title: "Prozkoumejte stránku 🚀"
+        text: "Scrollujte dolů a zjistěte více o funkcích PRELABu — aparaturách, výzvách, EduLABu a dalších modulech. Pod tlačítky najdete milníky verzí a aktuality. Přejeme příjemné experimentování!"
+        icon: "explore"
+
+   
+   
+   
+  - page: "dashboard"
+    steps:
+      - title: "Vítejte v PRELAB! 🎉"
+        text: 'Na každé stránce vám ukážeme <strong>krátký průvodce</strong>, který vás provede nejdůležitějšími funkcemi. Pokud průvodce nepotřebujete, zavřete okno nebo klikněte na odkaz níže.'
+        icon: "waving_hand"
+        showTutorialToggle: true
+      - title: "Vaše první aparatura"
+        text: 'Aparatura je virtuální sestava laboratorního vybavení. Svou první aparaturu vytvoříte v <strong>Laboratoři</strong> — klikněte na modré tlačítko v horním menu.'
+        icon: "science"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;padding:6px 14px;border-radius:10px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;box-shadow:0 2px 8px rgba(59,130,246,0.3);"><span class="material-symbols-rounded" style="font-size:14px;">science</span> Laboratoř</span>'
+      - title: "Aparatury a ukládání 📁"
+        text: 'Všechny vaše aparatury najdete v sekci <strong>Aparatury</strong>. Tam je můžete organizovat do složek, přejmenovávat a sdílet s ostatními.'
+        icon: "folder"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;color:#475569;padding:6px 14px;border:1px solid #e2e8f0;border-radius:10px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;"><span class="material-symbols-rounded" style="font-size:14px;">folder</span> Aparatury</span>'
+      - title: "Třídy a výzvy 🎓"
+        text: 'Váš učitel vás může zapsat do <strong>třídy</strong> a zadat vám úkoly. Plňte <strong>výzvy</strong>, sbírejte body a sledujte svůj pokrok v <strong>Lize</strong>!'
+        icon: "school"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;color:#475569;padding:6px 14px;border:1px solid #e2e8f0;border-radius:10px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;"><span class="material-symbols-rounded" style="font-size:14px;">school</span> Třídy</span>'
+      - title: "EduLAB – vzdělávací moduly"
+        text: 'Klikněte na fialové tlačítko <strong>EduLAB</strong> a prozkoumejte interaktivní výukové aplikace — periodickou tabulku, kvízy a další.'
+        icon: "quiz"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:6px 14px;border-radius:10px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;box-shadow:0 2px 8px rgba(99,102,241,0.3);"><span class="material-symbols-rounded" style="font-size:14px;">quiz</span> EduLAB</span>'
+      - title: "Potřebujete pomoc? 💡"
+        text: 'V horním menu najdete tlačítko <strong>Nápověda</strong> — tam jsou FAQ, video tutoriály a kontakt na podporu. Přejeme příjemné experimentování!'
+        icon: "help"
+
+   
+   
+   
+  - page: "workspace"
+    steps:
+      - title: "Vítejte v laboratoři! 🔬"
+        text: 'Toto je vaše <strong>pracovní plocha</strong> — zde sestavujete virtuální chemické aparatury přetahováním komponent.'
+        icon: "science"
+      - title: "Katalog komponent 📦"
+        text: 'V panelu <strong>Komponenty</strong> vlevo najdete 120+ laboratorních komponent rozdělených do kategorií. Kliknutím na kategorii rozbalíte nabídku a kliknutím na komponentu ji přidáte na plochu. Pomocí <strong>vyhledávacího pole</strong> nahoře můžete rychle najít komponentu podle názvu.'
+        icon: "inventory_2"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:#1e293b;color:#e2e8f0;padding:6px 14px;border:1px solid rgba(255,255,255,0.1);border-radius:10px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;"><span class="material-symbols-rounded" style="font-size:14px;">inventory_2</span> Komponenty</span>'
+      - title: "Přetahování a spojování 🔗"
+        text: 'Komponenty <strong>přetahujte myší</strong> po pracovní ploše. Když přiblížíte dva kompatibilní konektory k sobě, automaticky se <strong>spojí</strong> (docking engine). Nově přidané komponenty se umísťují blízko středu plochy a nepřekrývají se.'
+        icon: "drag_indicator"
+      - title: "Konektory a porty"
+        text: 'Každá komponenta má <strong>konektory</strong> — malé body na okrajích. Přiblížíte-li dva kompatibilní konektory, spojí se automaticky. Kompatibilitu si zobrazíte na stránce s detailem komponenty.'
+        icon: "settings_ethernet"
+      - title: "Otáčení komponent"
+        text: 'Některé komponenty můžete <strong>otáčet</strong> — klikněte pravým tlačítkem myši na komponentu a zvolte „Otočit". U některých komponent to změní polohu konektorů.'
+        icon: "rotate_right"
+      - title: "Parametry komponent ⚙️"
+        text: 'Klikněte na komponentu a v pravém panelu <strong>Parametry</strong> uvidíte její vlastnosti — typ, objem, materiál a další. Některé parametry můžete upravit.'
+        icon: "tune"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:#1e293b;color:#e2e8f0;padding:6px 14px;border:1px solid rgba(255,255,255,0.1);border-radius:10px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;"><span class="material-symbols-rounded" style="font-size:14px;">tune</span> Parametry</span>'
+      - title: "Zpět, Vpřed a Vycentrovat"
+        text: 'V nástrojové liště najdete tlačítka <strong>Zpět</strong> (Ctrl+Z) a <strong>Vpřed</strong> (Ctrl+Y) pro vrácení akcí. Vedle nich je tlačítko <strong>Vycentrovat</strong>, které oddálí pohled tak, aby byly vidět všechny komponenty naráz.'
+        icon: "center_focus_strong"
+      - title: "Validace aparatury ✅"
+        text: 'Klikněte na tlačítko <strong>Validovat</strong> v nástrojové liště pro kontrolu správnosti zapojení. Systém analyzuje vaši aparaturu a zobrazí případné chyby.'
+        icon: "verified"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:#1e293b;color:#e2e8f0;padding:6px 14px;border:1px solid rgba(255,255,255,0.1);border-radius:10px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Validovat</span>'
+      - title: "Výzvy (challenges) 🏆"
+        text: 'V pravém panelu najdete sekci <strong>Výzvy</strong>. Vyberte si úlohu — musíte sestavit aparaturu podle zadání v časovém limitu. Za splnění získáte body!'
+        icon: "emoji_events"
+      - title: "Uložení aparatury"
+        text: 'Svou aparaturu <strong>uložíte</strong> tlačítkem <strong>Uložit</strong> v nástrojové liště. Uložené aparatury najdete v sekci <strong>Aparatury</strong> na dashboardu.'
+        icon: "save"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:#1e293b;color:#e2e8f0;padding:6px 14px;border:1px solid rgba(255,255,255,0.1);border-radius:10px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;">Uložit</span>'
+      - title: "Export a sdílení"
+        text: 'Svou aparaturu můžete <strong>exportovat jako obrázek</strong> (PNG) nebo ji <strong>sdílet</strong> s ostatními uživateli — najdou ji pak v sekci „Sdíleno se mnou".'
+        icon: "share"
+      - title: "Panely a nápověda"
+        text: 'Vlevo a vpravo najdete <strong>přesouvatelné panely</strong> — komponenty, parametry, ovládání, výzvy. Panely můžete minimalizovat kliknutím na záhlaví. Hodně štěstí!'
+        icon: "view_sidebar"
+
+   
+   
+   
+  - page: "db-edit"
+    steps:
+      - title: "Správce challenge úloh"
+        text: "Vítejte ve správci úloh! Zde vytváříte, upravujete a spravujete challenge úlohy pro své studenty. Úlohy se zobrazí v laboratoři jako výzvy k sestavení správné aparatury."
+        icon: "assignment"
+      - title: "Vytvoření nové úlohy"
+        text: 'Klikněte na černé tlačítko „Nová úloha" v pravém horním rohu. Vyplňte název, popis, obtížnost a další parametry. Můžete také vybrat emoji ikonu pro snadnější orientaci.'
+        icon: "add_circle"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:#111827;color:#fff;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:600;"><span class="material-symbols-rounded" style="font-size:16px;">add</span> Nová úloha</span>'
+      - title: "WYSIWYG editor zadání"
+        text: 'Pole „Obsah zadání (HTML)" má vizuální nástrojovou lištu — můžete formátovat text pomocí tlačítek (tučné, kurzíva, nadpisy, seznamy, odkaz), nebo přímo psát HTML kód. Editor podporuje oba přístupy.'
+        icon: "edit_note"
+      - title: "Referenční aparatura"
+        text: "Ke každé úloze můžete přiřadit referenční aparaturu – vyberte ji z vašich uložených sestav. Tato aparatura slouží jako vzorové řešení, podle kterého se validuje studentova práce."
+        icon: "science"
+      - title: "Validace a hodnocení"
+        text: "Zvolte typ validace (přesná shoda, pouze spojení, pouze komponenty) a nastavte penalizaci za špatné pokusy v sekundách. Studenti pak v laboratoři dostanou automatickou zpětnou vazbu."
+        icon: "verified"
+      - title: "Veřejná vs. soukromá úloha"
+        text: 'Zaškrtnutím „Challenge úloha" se úloha stane veřejnou — zobrazí se všem uživatelům jako náhodná výzva ve workspace. Pokud to nezaškrtnete, úloha bude soukromá a zobrazí se jen v rámci vašich tříd.'
+        icon: "public"
+      - title: "Aktivní a neaktivní úloha"
+        text: 'Přepínačem „Aktivní" určíte, zda je úloha viditelná a dostupná. Neaktivní úlohy se studentům nezobrazí, ale zůstanou uloženy pro pozdější použití.'
+        icon: "toggle_on"
+      - title: "Tlačítka formuláře"
+        text: 'V dolní části formuláře najdete tlačítko „Vytvořit úlohu" (nebo „Uložit změny" u editace) a tlačítko „Zrušit" pro uzavření formuláře bez uložení.'
+        icon: "check_circle"
+      - title: "Úpravy a statistiky"
+        text: "Kliknutím na kartu úlohy otevřete editor. Uvidíte i statistiky – počet pokusů, úspěšnost a průměrný čas řešení. Hodnocení od studentů si zobrazíte kliknutím na hvězdičky."
+        icon: "edit_note"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;"><span style="display:inline-flex;align-items:center;gap:3px;background:#f3f4f6;color:#6b7280;padding:5px 10px;border-radius:6px;font-size:12px;"><span class="material-symbols-rounded" style="font-size:14px;">edit</span> Upravit</span><span style="display:inline-flex;align-items:center;gap:3px;background:#fef2f2;color:#ef4444;padding:5px 10px;border-radius:6px;font-size:12px;"><span class="material-symbols-rounded" style="font-size:14px;">delete</span> Smazat</span></span>'
+      - title: "Řazení úloh"
+        text: 'Pomocí rozbalovací nabídky si můžete seřadit úlohy podle data, názvu nebo obtížnosti. Statistické karty nahoře vám poskytnou rychlý přehled o vašich úlohách.'
+        icon: "sort"
+
+   
+   
+   
+  - page: "projects"
+    steps:
+      - title: "Vaše aparatury 📁"
+        text: "Toto je přehled všech vašich uložených aparatur. Každá aparatura obsahuje sestavenou soustavu, kterou jste vytvořili v laboratoři."
+        icon: "folder"
+      - title: "Nová aparatura"
+        text: 'Klikněte na tlačítko <strong>Nová aparatura</strong> pro přechod do laboratoře, kde sestavíte a uložíte novou aparaturu.'
+        icon: "add_circle"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:6px 14px;border-radius:10px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;"><span style="font-size:14px;">+</span> Nová aparatura</span>'
+      - title: "Složky a organizace 🗂️"
+        text: 'Vytvářejte <strong>složky</strong> pro lepší organizaci — klikněte na ikonku složky. Aparatury můžete přesouvat mezi složkami drag &amp; drop.'
+        icon: "create_new_folder"
+      - title: "Sdílení s ostatními"
+        text: 'U každé aparatury najdete tlačítko <strong>sdílení</strong>. Zadejte ID uživatele a ten bude moci vaši aparaturu zobrazit (pouze pro čtení).'
+        icon: "share"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;color:#475569;padding:6px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:11px;font-weight:600;font-family:Inter,sans-serif;"><span class="material-symbols-rounded" style="font-size:14px;">share</span> Sdílet</span>'
+      - title: "Vyhledávání a filtrování"
+        text: "Použijte vyhledávací pole pro rychlé nalezení aparatury podle názvu. Můžete také filtrovat podle složky nebo řadit podle data."
+        icon: "search"
+      - title: "Akce s aparaturou ⚙️"
+        text: 'Klikněte na tři tečky u aparatury pro další možnosti — <strong>přejmenovat</strong>, <strong>duplikovat</strong>, <strong>přesunout</strong> do složky nebo <strong>smazat</strong>.'
+        icon: "more_vert"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;color:#475569;padding:6px 10px;border:1px solid #e2e8f0;border-radius:8px;font-size:18px;font-weight:600;font-family:Inter,sans-serif;">⋮</span>'
+
+   
+   
+   
+  - page: "classes"
+    steps:
+      - title: "Vaše třídy 🎓"
+        text: "Třídy spojují studenty a učitele. Učitel může zadávat úkoly, sdílet materiály a sledovat pokrok studentů."
+        icon: "school"
+      - title: "Připojení ke třídě"
+        text: 'Klikněte na <strong>Připojit se</strong> a zadejte kód třídy, který vám dal učitel. Ihned se zobrazí zadané úkoly a materiály.'
+        icon: "login"
+        btnPreview: '<span style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:6px 14px;border-radius:10px;font-size:11px;font-weight:700;font-family:Inter,sans-serif;"><span class="material-symbols-rounded" style="font-size:14px;">login</span> Připojit se</span>'
+      - title: "Vytvoření třídy (učitelé)"
+        text: "Jako učitel můžete vytvořit novou třídu — pojmenujte ji, nastavte předmět a získáte unikátní kód pro studenty."
+        icon: "add_circle"
+      - title: "Úkoly a hodnocení"
+        text: 'V každé třídě najdete seznam <strong>úkolů</strong>. Učitel přiřazuje challenge úlohy z laboratoře. Studenti plní úkoly a výsledky se automaticky zaznamenávají.'
+        icon: "assignment"
+      - title: "Žebříček třídy 🏅"
+        text: "Každá třída má svůj žebříček — studenti jsou řazeni podle bodů získaných za splněné úkoly. Motivujte se navzájem!"
+        icon: "leaderboard"
+      - title: "Materiály"
+        text: "Učitel může ke třídě přidat studijní materiály — dokumenty, odkazy nebo poznámky, které pomohou studentům při řešení úkolů."
+        icon: "description"
+
+   
+   
+   
+  - page: "groups"
+    steps:
+      - title: "Skupiny 👥"
+        text: "Skupiny slouží ke spolupráci s přáteli. Vytvořte si skupinu nebo se přidejte k existující pomocí párovacího ID."
+        icon: "groups"
+      - title: "Vytvoření skupiny"
+        text: 'Klikněte na tlačítko <strong>+</strong> v levém panelu a zadejte název a barvu skupiny. Poté pozvěte členy.'
+        icon: "group_add"
+        btnPreview: '<span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border-radius:8px;font-size:18px;font-weight:700;">+</span>'
+      - title: "Zvání členů"
+        text: "Přidejte členy z přátel nebo zadejte jejich párovací ID. Skupiny slouží učiteli k organizaci žáků — <strong>nejsou</strong> určeny ke sdílení aparatur ani spolupráci v reálném čase."
+        icon: "person_add"
+      - title: "Skupinový chat 💬"
+        text: "V každé skupině můžete komunikovat se členy. Sdílejte tipy, řešení a podporujte se navzájem."
+        icon: "chat"
+
+   
+   
+   
+  - page: "profile"
+    steps:
+      - title: "Váš profil 👤"
+        text: "Zde najdete informace o svém účtu — jméno, e-mail, roli a statistiky vaší aktivity v PRELABu."
+        icon: "person"
+      - title: "Přátelé a párovací ID 🤝"
+        text: 'Každý uživatel má unikátní <strong>párovací ID</strong>. Sdílejte ho s přáteli, aby vás mohli přidat do svého seznamu kontaktů.'
+        icon: "badge"
+      - title: "Statistiky aktivity"
+        text: "V profilu vidíte přehled svých aparatur, splněných výzev a bodů. Sledujte svůj pokrok v čase."
+        icon: "insights"
+      - title: "Nastavení účtu ⚙️"
+        text: "Můžete změnit své jméno, heslo nebo profilový obrázek. Některá nastavení může měnit pouze administrátor."
+        icon: "settings"
+
+   
+   
+   
+  - page: "league"
+    steps:
+      - title: "Liga – žebříček 🏆"
+        text: "Liga zobrazuje celkový žebříček všech uživatelů seřazený podle bodů získaných za splněné challenge úlohy."
+        icon: "leaderboard"
+      - title: "Jak získat body?"
+        text: "Body získáváte za splnění challenge úloh v laboratoři. Čím těžší úloha a čím rychleji ji splníte, tím více bodů dostanete."
+        icon: "emoji_events"
+      - title: "Vaše pozice 📈"
+        text: "Vaše pozice v žebříčku je zvýrazněna. Sledujte svůj postup a snažte se dostat na první místo!"
+        icon: "trending_up"
+
+   
+   
+   
+  - page: "helpdesk"
+    steps:
+      - title: "Nápověda a podpora 📖"
+        text: "Zde najdete odpovědi na nejčastější otázky, video tutoriály a kontakt na technickou podporu."
+        icon: "help"
+      - title: "FAQ sekce"
+        text: "Procházejte často kladené otázky podle kategorií. Klikněte na otázku pro zobrazení odpovědi."
+        icon: "quiz"
+      - title: "Video tutoriály 🎬"
+        text: "Podívejte se na krátká instruktážní videa, která vás provedou hlavními funkcemi PRELABu."
+        icon: "play_circle"
+      - title: "Vyhledávání"
+        text: "Použijte vyhledávací pole pro rychlé nalezení odpovědi. Hledáme v názvech i textech odpovědí."
+        icon: "search"
+
+   
+   
+   
+  - page: "edulab"
+    steps:
+      - title: "EduLAB – vzdělávací moduly"
+        text: "EduLAB nabízí interaktivní vzdělávací aplikace pro podporu výuky chemie — kvízy, periodickou tabulku a další nástroje."
+        icon: "school"
+      - title: "Výběr modulu"
+        text: "Procházejte dostupné moduly a klikněte na ten, který vás zajímá. Každý modul má popis a ikonu."
+        icon: "apps"
+      - title: "Filtrování a vyhledávání 🔍"
+        text: "Moduly můžete filtrovat podle kategorie nebo vyhledat přímo podle názvu."
+        icon: "filter_list"
+
+   
+   
+   
+  - page: "library"
+    steps:
+      - title: "Knihovna komponent"
+        text: "Kompletní katalog všech laboratorních komponent dostupných v PRELABu — od zkumavek po komplexní destilační přístroje."
+        icon: "inventory_2"
+      - title: "Vyhledávání komponent 🔍"
+        text: "Použijte vyhledávací pole pro rychlé nalezení komponent podle názvu, kategorie nebo popisu."
+        icon: "search"
+      - title: "Detail komponenty"
+        text: "Klikněte na komponentu pro zobrazení detailu — SVG vizuál, parametry, konektory a kompatibilita."
+        icon: "info"
+
+   
+   
+   
+  - page: "notifications"
+    steps:
+      - title: "Oznámení 🔔"
+        text: "Zde najdete všechna vaše oznámení — žádosti o přátelství, pozvánky do skupin, zprávy od učitelů a systémová upozornění."
+        icon: "notifications"
+      - title: "Správa oznámení"
+        text: "Oznámení můžete označit jako přečtená nebo smazat. Důležitá oznámení jsou zvýrazněna."
+        icon: "mark_email_read"
+
+   
+   
+   
+  - page: "map"
+    steps:
+      - title: "Mapa systému 🗺️"
+        text: "Interaktivní mapa zobrazuje strukturu PRELABu — všechny stránky, moduly a jejich propojení."
+        icon: "map"
+      - title: "Navigace"
+        text: "Klikněte na libovolný uzel pro přechod na danou stránku. Mapa vám pomůže se zorientovat v celém systému."
+        icon: "near_me"
+
+   
+   
+   
+  - page: "admin"
+    steps:
+      - title: "Administrace 🔧"
+        text: "Administrátorský panel pro správu uživatelů, tříd a systémových nastavení."
+        icon: "admin_panel_settings"
+      - title: "Správa uživatelů"
+        text: "Prohlížejte, upravujte a spravujte uživatelské účty. Můžete měnit role, resetovat hesla a blokovat účty."
+        icon: "manage_accounts"
+      - title: "Troubleshooting reporty"
+        text: "Zobrazujte a řešte hlášení problémů od uživatelů."
+        icon: "bug_report"

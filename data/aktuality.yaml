@@ -1,0 +1,190 @@
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+aktuality:
+  - version: "2.4"
+    badge: "Připravujeme"
+    date: null
+    color:
+      bg: "#fdf2f8"
+      border: "#ec4899"
+      badge_bg: "#fce7f3"
+      badge_text: "#be185d"
+    changes:
+      - "Rozšířený systém EduLAB mini-her (Speedrun, Pravda/Lež) s žebříčky"
+      - "Sdílení layoutů mezi třídami a skupinami s oprávněními"
+      - "Vylepšený systém notifikací a push upozornění"
+      - "Pokročilé statistiky a analýzy výkonu studentů"
+      - "Nový systém exportu aparatur do PDF a obrázků"
+
+  - version: "2.3.2"
+    badge: "Aktuální"
+    date: "02. 03. 2026"
+    color:
+      bg: "#f5f3ff"
+      border: "#8b5cf6"
+      badge_bg: "#ede9fe"
+      badge_text: "#7c3aed"
+    changes:
+      - "Nový tutoriálový systém – interaktivní průvodce s blur pozadím na všech stránkách"
+      - "Plovoucí tlačítko Nápověda (vyjíždějící z pravé strany) na sign-in i sign-up"
+      - "Sdílené aparatury – oprava chyby 404, nový režim pouze pro čtení"
+      - "Dashboard zobrazuje všechny třídy (vlastní i zapsané) na jednom místě"
+      - "Lite mód – bílý nápis autora, opraveno přeskakování obrázků"
+      - "Helpdesk – video náhledy v poměru 21:9 místo 16:9"
+      - "Intuitivnější prázdné stavy s průvodci pro nové uživatele"
+      - "Průvodce na stránce správy úloh (db-edit.php)"
+      - "Aktuální a podrobný changelog s verzemi 2.3.0 – 2.3.2"
+
+  - version: "2.3.1"
+    badge: null
+    date: "25. 02. 2026"
+    color:
+      bg: "#f0fdf4"
+      border: "#22c55e"
+      badge_bg: "#dcfce7"
+      badge_text: "#16a34a"
+    changes:
+      - "Oprava nesplněných úkolů – zobrazují se i úkoly s 0 body (classroom_tasks)"
+      - "Vylepšená responsivita dashboardu – flexibilní grid pro atypická rozlišení"
+      - "EduLAB – nová kompletní patička (footer) shodná s dashboardem"
+      - "Stabilizace bočního navigačního menu – odstraněno nežádoucí poskakování"
+      - "Podpora WebP obrázků u komponent (vedle SVG) v katalogu"
+      - "Skrytý scrollbar na EduLAB stránce pro čistší vzhled"
+
+  - version: "2.3.0"
+    badge: null
+    date: "21. 02. 2026"
+    color:
+      bg: "#eff6ff"
+      border: "#3b82f6"
+      badge_bg: "#dbeafe"
+      badge_text: "#2563eb"
+    changes:
+      - "ChemCaptcha – nový systém ověření pomocí chemických komponent při přihlášení"
+      - "Konfety animace a zelená hlavička při úspěšném ověření captchy"
+      - "Přepracované statistiky na dashboardu (celkem aparatur, komponent, umístění v lize)"
+      - "Upravený vizuál stránky správy úloh (db-edit.php) s moderním designem"
+      - "Nová landing page (index.php) s animacemi, marquee a počítadly živých dat"
+
+  - version: "2.2.1"
+    badge: null
+    date: "21. 02. 2026"
+    color:
+      bg: "#eff6ff"
+      border: "#3b82f6"
+      badge_bg: "#dbeafe"
+      badge_text: "#2563eb"
+    changes:
+      - "Přidán přehled aktualit na dashboard (načítán z YAML)"
+      - "Plovoucí panely v laboratoři – drag & minimize"
+      - "Černá hlavička workspace jako v EduLAB"
+      - "Minimalizace panelů na plovoucí tlačítka na síti"
+      - "Skupiny a třídy prokliknutelné z dashboardu"
+      - "EduLAB tlačítko fialové, Lab modré"
+
+  - version: "2.2"
+    badge: null
+    date: "15. 02. 2026"
+    color:
+      bg: "#f0fdf4"
+      border: "#22c55e"
+    changes:
+      - "Redesign EduLAB s vyhledáváním a filtry"
+      - "Animace karet, hover glow, myší tracking"
+      - "Podmínky užití jako popup modal"
+      - "Oprava chyby 500 na dashboardu"
+
+  - version: "2.1"
+    badge: null
+    date: "08. 02. 2026"
+    color:
+      bg: "#fefce8"
+      border: "#eab308"
+    changes:
+      - "Systém classroom tasks – zadávání úloh ve třídách"
+      - "Vylepšené validace aparatur (Python backend)"
+      - "Nové challenge úlohy pro workspace"
+      - "Knowledge panel s encyklopedickými kartami"
+
+  - version: "2.0"
+    badge: null
+    date: "01. 02. 2026"
+    color:
+      bg: "#fff7ed"
+      border: "#f97316"
+    changes:
+      - "Kompletní redesign dashboardu (CSS Grid 12-sloupcový)"
+      - "Systém kompatibility prohlížeče"
+      - "Skupiny a třídy s barvami a ikonami"
+      - "Ligový systém bodování"
+      - "Přechod z gridové strategie workspace na plovoucí panely"
+
+  - version: "1.5"
+    badge: null
+    date: "15. 01. 2026"
+    color:
+      bg: "#fdf2f8"
+      border: "#ec4899"
+    changes:
+      - "Přidán EduLAB hub s kartami aplikací"
+      - "Poznávačka (test.php) – první mini-hra"
+      - "Systém presetů pro workspace"
+      - "API validace zapojení přes Python"
+
+  - version: "1.2"
+    badge: null
+    date: "20. 12. 2025"
+    color:
+      bg: "#f0f9ff"
+      border: "#0ea5e9"
+    changes:
+      - "Vylepšený SVG canvas – zoom, pan, grid snapping"
+      - "Aparatury s konektory a kompatibilitou"
+      - "YAML schéma pro definici komponent"
+      - "Docking engine pro přichytávání komponent"
+
+  - version: "1.1"
+    badge: null
+    date: "01. 12. 2025"
+    color:
+      bg: "#ecfdf5"
+      border: "#10b981"
+    changes:
+      - "Dashboard se statistikami a přehledem aparatur"
+      - "Ukládání a načítání layoutů (save-layout API)"
+      - "Uživatelské účty a přihlášení"
+      - "Více komponent – kádinky, baňky, hořáky"
+
+  - version: "1.0"
+    badge: null
+    date: "01. 10. 2025"
+    color:
+      bg: "#faf5ff"
+      border: "#a855f7"
+    changes:
+      - "První verze PRELAB – virtuální chemická laboratoř"
+      - "SVG workspace s mřížkou (grid strategy – přichytávání na síť)"
+      - "Základní sada aparatur (zkumavka, kádinka, stojan)"
+      - "Drag & drop komponent na pracovní plochu"
+
+  - version: "0.1"
+    badge: null
+    date: "01. 02. 2025"
+    color:
+      bg: "#f8fafc"
+      border: "#64748b"
+    changes:
+      - "Prototyp – proof of concept"
+      - "Gridová strategie workspace (síť s přichytáváním)"
+      - "Statické SVG komponenty bez interakce"
+      - "Původní koncept PRELAB pro výuku chemie"

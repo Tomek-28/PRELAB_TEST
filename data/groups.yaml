@@ -1,0 +1,128 @@
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+groups:
+   
+   
+   
+   
+  sklenene_nadoby:
+    name: Skleněné nádoby
+    description: Běžné laboratorní skleněné nádoby pro práci s kapalinami
+    components:
+      - kadinka_beaker
+      - kadinka_beaker_400ml
+      - erlenmeyerova_banka
+      - varna_zkumavka
+      - zkumavka
+      - odsavaci_zkumavka
+
+   
+   
+   
+  pripojeni_hadice:
+    name: Připojení pomocí hadice
+    description: Komponenty s olivkou nebo tubusem pro připojení laboratorní hadice
+    components:
+      - promyvacka
+      - odsavaci_banka
+      - vodovodni_kohout
+      - grahamuv_chladič
+      - dimrothuv_chladic
+
+   
+   
+   
+  chladice:
+    name: Laboratorní chladiče
+    description: Různé typy kondenzátorů/chladičů pro destilaci
+    components:
+      - grahamuv_chladič
+      - dimrothuv_chladic
+      - prstovy_chladic
+
+   
+   
+   
+  destilacni_nadoby:
+    name: Nádoby pro destilaci
+    description: Baňky a nádoby typicky používané při destilaci
+    components:
+      - wurtzova_banka
+      - erlenmeyerova_banka
+      - odsavaci_banka
+      - odmerna_banka
+
+   
+   
+   
+  nastroje_odber:
+    name: Nástroje pro odběr vzorků
+    description: Pipety, lžičky a další nástroje pro manipulaci se vzorky
+    components:
+      - laboratorni_lzicka
+      - pipetovaci_balonek
+      - pipeta_nedelena
+      - mohrova_pipeta
+
+   
+   
+   
+  montaz_stojan:
+    name: Montáž na stojan
+    description: Prvky pro uchycení aparatury ke stojanu
+    components:
+      - laboratorni_svorka
+      - krizova_svorka
+      - stojan
+      - drzak_byrety
+
+   
+   
+   
+  pripojeni_zabrus:
+    name: Připojení přes zábrus
+    description: Komponenty s normalizovaným zábrusem
+    components:
+      - claisenuv_nastavec
+      - sklenena_zatka
+      - alonz_receiver_adaptor
+      - dean_stark_nastavec
+      - frakcni_kolona
+
+   
+   
+   
+  zdroje_tepla:
+    name: Zdroje tepla
+    description: Kahany, plotýnky a další topné prvky
+    components:
+      - bunsenuv_kahan
+      - lihovy_kahan
+      - rucni_horak_torch
+      - topna_plotynka
+      - magneticka_michacka_s_ohrevem
+      - topne_hnizdo_pevne
+      - topne_hnizdo_textilni
+
+   
+   
+   
+   
+   
+   
+   
+   
+   

@@ -1,0 +1,1539 @@
+# PRELAB v2.3 — Kompletní technická dokumentace pro diplomovou práci
+# ==================================================================
+# Poslední aktualizace: Březen 2026
+# Autor: Štěpán Tomek
+# Instituce: Pedagogická fakulta Univerzity Karlovy
+#            Katedra chemie a didaktiky chemie / Katedra IT a technické výchovy
+# Verze systému: 2.3.2 (02. 03. 2026)
+# Doména: db.tomeklab.cz (SSL port 444)
+
+
+## 1. Úvod a filozofie projektu
+
+PRELAB ("Pre-Laboratory") je pokročilá webová platforma simulující chemickou
+a fyzikální laboratoř v prostředí prohlížeče. Cílem projektu je poskytnout
+studentům bezpečné virtuální prostředí, kde si mohou "nanečisto" sestavit
+experimentální aparatury, ověřit jejich funkčnost a pochopit principy správného
+zapojení ještě před vstupem do reálné laboratoře.
+
+Systém kombinuje prvky inženýrské simulace (rigorózní kontrola pravidel zapojení,
+kompatibilita konektorů, sémantická validace) s gamifikací (výzvy, bodování,
+nápovědy, liga). Není to pouhý grafický editor, ale nástroj, který rozumí
+kontextu — ví, že hadice na vodu nepatří na plynový ventil a že chladič musí mít
+přívod i odvod.
+
+### 1.1 Hlavní pilíře systému
+
+  1. Interaktivní Laboratoř (Workspace)
+     Drag-and-drop SVG prostředí s 220+ komponentami, konektorovým systémem
+     a real-time propojováním s vizuální zpětnou vazbou (snap, zvýraznění).
+
+  2. Inteligentní Validace
+     Dvouúrovňová validační pipeline: Python FastAPI backend analyzuje topologii
+     zapojení (kontrola konektorů, kompatibilita, referenční řešení) + PHP proxy
+     vrstva zajišťující integraci s databází.
+
+  3. Systém Výzev (Challenges)
+     Katalog úloh s 5 úrovněmi obtížnosti. Bodovací systém (100 bodů, penalizace
+     za čas / nápovědy / neúspěšné validace). Timer, 3 úrovně nápověd + speciální
+     nápověda. Persistování do DB s nejlepším skóre.
+
+  4. Správa Učebny (Classroom Mode)
+     Učitelé vytváří třídy s automaticky generovaným kódem, zadávají úlohy
+     s termínem a násobitelem bodů. Studenti plní úkoly v classroom režimu
+     workspace. Leaderboard per třída s body a časy.
+
+  5. EduLAB — Vzdělávací mini-aplikace
+     Hub pro interaktivní kvízy a výukové nástroje: Poznávačka chemického
+     nádobí (rozpoznávání komponent), sandbox režim, propojení na EBEDOX
+     (databáze experimentů), připravované moduly (kalkulačka, speedrun, pravda/lež).
+
+  6. Sociální funkce a gamifikace
+     Globální liga (žebříček skóre), přátelé (párovací ID), skupiny uživatelů,
+     sdílení aparatur (read-only režim), hodnocení výzev (1–5 hvězdiček).
+
+  7. Tutoriálový systém
+     Interaktivní krokový průvodce (YAML-řízený) na každé stránce s blur pozadím,
+     progress dots, button preview, "Nezobrazovat znovu" toggle s DB persistencí.
+
+  8. Helpdesk / Nápověda
+     13 video tutoriálů (YouTube embed), 21 FAQ položek, fulltextové vyhledávání,
+     sekční filtry, click-to-play embed (privacy-enhanced mode).
+
+  9. Lite Mode (výkonnostní režim)
+     Přepínatelný režim deaktivující animace, backdrop-blur, particles a GPU-
+     náročné efekty. ~40% zrychlení načítání. Přepínač URL param (?lite=1)
+     nebo localStorage, FAB floating button.
+
+  10. ChemCaptcha — Anti-bot ověření
+      Vlastní CAPTCHA systém s rozpoznáváním chemických komponent. 3×3 grid
+      z 9 náhodných komponent, uživatel vybírá cílovou podle názvu. Konfety
+      animace při úspěchu, 2 pokusy před reloadem.
+
+
+### 1.2 Technologický stack (přehled)
+
+  Frontend:
+    - Vanilla JavaScript (ES6+, žádný framework — záměrná volba pro nezávislost)
+    - SVG canvas pro interaktivní pracovní plochu (vektorová grafika, zoom bez ztráty)
+    - CSS3 s proměnnými, Grid, Flexbox, animace, glassmorphism (backdrop-blur)
+    - Google Fonts (Inter — primární), Material Symbols Rounded (ikony, 20px)
+
+  Backend:
+    - PHP 8.2-FPM (dashboard, API proxy, session management, YAML parsing)
+    - Python 3.11 + FastAPI/Uvicorn (validační engine, katalog API)
+    - MariaDB 10.11 (relační databáze, 27 tabulek + 2 SQL pohledy + 1 trigger)
+
+  Infrastruktura:
+    - Docker Compose (5 služeb na bridge síti prelab_network)
+    - Nginx Alpine (SSL terminator, reverzní proxy, statický cache 7 dní)
+    - Synology NAS (Kobyla_NAS — hardware hostování)
+    - SSL/TLS 1.2+ s vlastním certifikátem
+
+  Datový formát:
+    - YAML (komponenty, kompatibilita, úlohy, tutoriály, aktuality, helpdesk, EduLAB)
+    - JSON Schema Draft 2020-12 (validace YAML dat)
+    - JSON (layout data, connection graph, validation details — uloženo v DB)
+
+
+## 2. Architektura a kontejnerizace
+
+### 2.1 Docker Stack (docker-compose.yml)
+
+Celá aplikace je kontejnerizovaná. Soubor docker-compose.yml definuje 5 služeb
+na společné bridge síti prelab_network:
+
+┌──────────────────────────────────────────────────────────────────────┐
+│  prelab_api   │ Python 3.11-slim, FastAPI/Uvicorn, port 8080 vnitřně│
+│               │ Volume: ./app → /app, ./data → /data:ro,            │
+│               │         ./schema → /schema:ro                       │
+│               │ CMD: pip install + uvicorn main:app --host 0.0.0.0  │
+├──────────────────────────────────────────────────────────────────────┤
+│  prelab_db    │ MariaDB 10.11, port 3306                            │
+│               │ Volume: prelab_db_volume (named, persistent)        │
+│               │ ENV: MYSQL_ROOT_PASSWORD, MYSQL_DATABASE=prelab_db  │
+├──────────────────────────────────────────────────────────────────────┤
+│  phpmyadmin   │ phpMyAdmin :latest, port 8081                       │
+│               │ Připojení na prelab_db:3306                         │
+├──────────────────────────────────────────────────────────────────────┤
+│  nginx        │ nginx:alpine, SSL na portu 444→443                  │
+│               │ Volume: nginx.conf, ssl certifikáty, ./lab          │
+│               │ Reverse proxy pro PHP-FPM i FastAPI                 │
+├──────────────────────────────────────────────────────────────────────┤
+│  prelab_php   │ PHP 8.2-FPM Alpine, port 9000                      │
+│               │ Volume: ./lab → /var/www/html:ro                    │
+└──────────────────────────────────────────────────────────────────────┘
+
+### 2.2 Architektonický diagram
+
+  ┌─────────┐     HTTPS 444     ┌──────────────┐
+  │  Klient │ ◄──────────────── │    Nginx     │
+  │ (Prohl.)│                   │  SSL Termin. │
+  └─────────┘                   └──────┬───────┘
+                                       │
+                  ┌────────────────────►│◄───────────────────┐
+                  │                    │                     │
+           /api/*.php             /api/* (non-PHP)      *.php, statika
+                  │                    │                     │
+           ┌──────▼──────┐     ┌───────▼────────┐   ┌───────▼───────┐
+           │  PHP-FPM    │     │  Python API    │   │  PHP-FPM      │
+           │  (FastCGI)  │     │  (HTTP proxy)  │   │  (FastCGI)    │
+           │  port 9000  │     │  port 8080     │   │  port 9000    │
+           └──────┬──────┘     └───────┬────────┘   └───────┬───────┘
+                  │                    │                     │
+                  └────────────────────┼─────────────────────┘
+                                       │
+                                ┌──────▼───────┐
+                                │   MariaDB    │
+                                │  port 3306   │
+                                └──────────────┘
+
+### 2.3 Nginx konfigurace (nginx.conf)
+
+Nginx slouží jako SSL terminator a reverzní proxy:
+- SSL certifikáty: /etc/ssl/prelab/cert.pem, privkey.pem, chain.pem
+- Protokoly: TLSv1.2, TLSv1.3
+- Domain: tomekst123.synology.me (alias db.tomeklab.cz)
+
+Směrování požadavků:
+  /api/*.php    → PHP-FPM (prelab_php:9000) — PHP API endpointy s CORS hlavičkami
+  /api/*        → FastAPI (prelab_api:8080)  — Python validační API (HTTP proxy)
+  *.php         → PHP-FPM                    — Obecné PHP soubory
+  Statické      → z disku, cache 7 dní       — JPG, PNG, CSS, JS, SVG, WebP, …
+
+CORS hlavičky nastaveny na Nginx úrovni pro PHP API endpointy.
+
+### 2.4 Databázová konfigurace
+
+Existují dva konfigurační soubory (odlišné chování při chybě):
+  dashboard/db_config.php — pro dashboard stránky (chyba → die())
+  lab/api/db_config.php   — pro API endpointy laboratoře (chyba → throw Exception)
+
+Oba vytváří PDO instanci $pdo s parametry:
+  host=127.0.0.1, db=prelab_db, user=root, charset=utf8mb4, port=3306
+  PDO atributy: ERRMODE_EXCEPTION, FETCH_ASSOC, EMULATE_PREPARES=false
+
+Guard DB_CONFIG_INCLUDED (define/defined) zabraňuje duplicitnímu includování.
+PDO instance se vytvoří jedenkrát a předává se přes require_once.
+
+
+## 3. Databáze (MariaDB 10.11)
+
+### 3.1 Kompletní schéma (Database.sql — 1096 řádků)
+
+Databáze obsahuje 27 tabulek, 1 trigger, 2 SQL pohledy (views).
+Charset: utf8mb4, collation: utf8mb4_unicode_ci (většina tabulek).
+Engine: InnoDB (všechny tabulky).
+
+### 3.2 Kompletní seznam tabulek s detailními sloupci
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: users (Uživatelské účty)                                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id               │ int(11), PK, AUTO_INCREMENT                            │
+│ name             │ varchar(255), NOT NULL                                  │
+│ email            │ varchar(255), NOT NULL, UNIQUE                          │
+│ password_hash    │ varchar(255), NOT NULL (bcrypt hash PASSWORD_DEFAULT)   │
+│ role             │ varchar(50), DEFAULT 'student' (student/teacher/admin)  │
+│ wants_newsletter │ tinyint(1), DEFAULT 0                                   │
+│ created_at       │ timestamp, DEFAULT CURRENT_TIMESTAMP                    │
+│ used_registration_code_id │ int(11), FK → registration_codes              │
+│ bio              │ text (max 2000 znaků)                                   │
+│ phone            │ varchar(20)                                             │
+│ pairing_id       │ varchar(10), UNIQUE (formát @XXXXXX pro párování)       │
+│ total_usage_time │ int(11), DEFAULT 0 (celkový čas v sekundách)            │
+│ profile_photo    │ varchar(255), DEFAULT 'pozadi-obecny.jpg'               │
+│ tutorials_disabled│ (dynamicky přidáno tutoriálovým systémem)              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ INDEXY: PK(id), UNIQUE(email), UNIQUE(pairing_id),                        │
+│         FK(used_registration_code_id)                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: registration_codes (Registrační kódy)                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id               │ int(11), PK, AUTO_INCREMENT                            │
+│ code             │ varchar(100), NOT NULL, UNIQUE                          │
+│ role_granted     │ varchar(50), NOT NULL ('student'/'Učitel')              │
+│ max_uses         │ int(11), DEFAULT 1                                      │
+│ current_uses     │ int(11), DEFAULT 0                                      │
+│ created_by_user_id │ int(11), FK → users                                  │
+│ expires_at       │ timestamp, NULL (NULL = platí navždy)                   │
+│ created_at       │ timestamp, DEFAULT CURRENT_TIMESTAMP                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ INDEXY: PK(id), UNIQUE(code), FK(created_by_user_id)                      │
+│ VALIDACE: current_uses < max_uses AND (expires_at IS NULL OR > NOW())     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: activity_logs (Audit trail uživatelských akcí)                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, user_id(FK→users), action(varchar100), details(text),                 │
+│ ip_address(varchar45), user_agent(text), created_at(datetime)             │
+│ INDEXY: PK(id), KEY(user_id), KEY(created_at)                             │
+│ POZNÁMKA: logActivity() maže starý záznam pro stejný action/user          │
+│           než zapíše nový — zabraňuje nafukování DB                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: challenge_tasks (Katalog výzev/úloh)                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id               │ int(11), PK, AUTO_INCREMENT                            │
+│ name             │ varchar(255), NOT NULL                                  │
+│ description      │ text (krátký popis pro náhled)                          │
+│ short_description│ varchar(500)                                            │
+│ task_content     │ text, NOT NULL (HTML obsah zadání)                       │
+│ default_difficulty│ int(11), DEFAULT 2 (1–5)                               │
+│ estimated_duration│ int(11), DEFAULT 10 (minuty)                           │
+│ icon_type        │ enum('svg','emoji','image'), DEFAULT 'svg'              │
+│ icon_data        │ text (SVG cesta / emoji / URL)                          │
+│ icon_emoji       │ varchar(10), DEFAULT '?'                                │
+│ reference_layout_id │ int(11), FK → saved_layouts                         │
+│ reference_connection_graph │ longtext, JSON CHECK                          │
+│ reference_apparatus│ longtext, JSON CHECK                                  │
+│ category         │ varchar(100) (destilace, titrace, …)                    │
+│ tags             │ longtext, JSON CHECK (["začátečník","rychlá"])           │
+│ validation_type  │ varchar(50), DEFAULT 'connections_only'                 │
+│ time_penalty_interval │ int(11), DEFAULT 30 (sekundy mezi penalizací)      │
+│ hints            │ longtext, JSON CHECK (["hint1","hint2","hint3"])         │
+│ is_active        │ tinyint(1), DEFAULT 1                                   │
+│ is_featured      │ tinyint(1), DEFAULT 0 (doporučená úloha)                │
+│ is_challenge     │ tinyint(1), DEFAULT 1 (zobrazit v random poolu)         │
+│ created_by       │ int(11), FK → users                                     │
+│ total_attempts   │ int(11), DEFAULT 0 (aktualizováno triggerem)            │
+│ successful_attempts │ int(11), DEFAULT 0 (aktualizováno triggerem)         │
+│ avg_completion_time │ int(11) (sekundy, aktualizováno triggerem)           │
+│ created_at       │ datetime, DEFAULT CURRENT_TIMESTAMP                     │
+│ updated_at       │ datetime, ON UPDATE CURRENT_TIMESTAMP                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ INDEXY: PK(id), FK(reference_layout_id, created_by),                      │
+│   KEY(is_active), KEY(is_featured), KEY(category), KEY(default_difficulty) │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: challenge_attempts (Pokusy o splnění výzev)                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, challenge_id(FK), user_id(FK),                                        │
+│ status ENUM('in_progress','completed','abandoned','failed'),              │
+│ started_at, completed_at, duration_seconds,                               │
+│ final_score(0–100), is_correct(tinyint),                                  │
+│ validation_details(longtext JSON CHECK),                                  │
+│ user_layout_id(FK→saved_layouts),                                         │
+│ hints_used(DEFAULT 0), special_hint_used(DEFAULT 0),                      │
+│ wrong_validations(DEFAULT 0),                                             │
+│ user_comment(text), feedback_rating(tinyint 1–5)                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ INDEXY: PK(id), FK(user_layout_id),                                       │
+│   KEY(challenge_id), KEY(user_id), KEY(status), KEY(started_at),          │
+│   COMPOSITE KEY(challenge_id, status, is_correct, duration_seconds)       │
+│ TRIGGER: update_challenge_stats_after_attempt (viz 3.4)                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: challenge_ratings (Hodnocení výzev uživateli)                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, challenge_id(FK), user_id(FK nullable),                               │
+│ session_id(varchar255), difficulty_rating(1–5 NOT NULL),                   │
+│ duration_rating(1–5), overall_rating(1–5),                                │
+│ comment(text), rated_at(datetime)                                         │
+│ INDEXY: PK(id), UNIQUE(challenge_id, user_id)                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: user_challenge_scores (Nejlepší skóre uživatele za výzvu)        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, user_id(FK), challenge_id,                                            │
+│ best_score(DEFAULT 0), best_time_seconds,                                 │
+│ total_attempts(DEFAULT 1), successful_attempts(DEFAULT 0),                │
+│ best_score_at, first_attempt_at, last_attempt_at                          │
+│ INDEXY: PK(id), UNIQUE(user_id, challenge_id), KEY(best_score DESC)       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: classes (Třídy / učebny)                                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, class_code(varchar13 UNIQUE, formát CLASS-ID****),                    │
+│ class_name(varchar255), subject(varchar100),                              │
+│ description(text), teacher_id(FK→users),                                  │
+│ max_students(DEFAULT 30), background_image(DEFAULT 'class1.jpg'),         │
+│ gradient_colors(DEFAULT '#667eea,#764ba2'),                               │
+│ theme_color(DEFAULT '#111827'),                                           │
+│ created_at, updated_at                                                     │
+│ INDEXY: PK(id), UNIQUE(class_code), FK(teacher_id)                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: class_students (Vazba student ↔ třída, M:N)                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, class_id(FK), student_id(FK), enrolled_at, theme_color(DEFAULT)       │
+│ INDEXY: PK(id), UNIQUE(class_id, student_id)                              │
+│ POZNÁMKA: theme_color — individuální barevné téma studenta v rámci třídy  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: classroom_tasks (Přiřazené úlohy třídě)                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, classroom_id(FK→classes), task_id(FK→challenge_tasks),                │
+│ assigned_by(FK→users), due_date(date nullable),                           │
+│ is_required(DEFAULT 1), points_multiplier(decimal 3,2 DEFAULT 1.00),      │
+│ order_index(DEFAULT 0), created_at, updated_at                            │
+│ INDEXY: PK(id), UNIQUE(classroom_id, task_id)                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: classroom_scores (Výsledky studentů v třídních úlohách)          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, classroom_id(FK), user_id(FK), classroom_task_id(FK),                 │
+│ task_id(FK→challenge_tasks),                                              │
+│ score(DEFAULT 0), time_seconds, completed_at, attempt_id(FK),             │
+│ created_at, updated_at                                                     │
+│ INDEXY: PK(id), UNIQUE(classroom_id, user_id, task_id), KEY(score DESC)   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: class_assignments (Obecné úkoly zadané třídě)                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, class_id(FK), title(varchar255), description(text),                   │
+│ due_date(datetime), max_points(DEFAULT 100),                              │
+│ created_by(FK→users), created_at, updated_at                              │
+│ INDEXY: PK(id), FK(class_id), FK(created_by)                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: assignment_submissions (Odevzdání úkolů studenty)                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, assignment_id(FK), student_id(FK), submission_text,                   │
+│ points_awarded, feedback(text), submitted_at, graded_at                   │
+│ INDEXY: PK(id), UNIQUE(assignment_id, student_id)                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: saved_layouts (Uložené aparatury — hlavní tabulka)               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, name(varchar255), description(text),                                  │
+│ user_id(FK), author_name(varchar100),                                     │
+│ created_at, updated_at,                                                    │
+│ layout_data(longtext JSON CHECK — komponenty + souřadnice),               │
+│ connection_graph(longtext JSON CHECK — graf spojení),                      │
+│ folder_id(FK→layout_folders), is_favorite(DEFAULT 0),                     │
+│ thumbnail(text — base64 SVG preview),                                     │
+│ tags(varchar500), bg_color(varchar255)                                     │
+│ INDEXY: PK(id), KEY(user_id, created_at, name, folder_id, is_favorite)    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: layout_folders (Organizace aparatur do složek)                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, user_id(FK), name, color(DEFAULT '#6b7280'),                          │
+│ icon(DEFAULT 'folder'), parent_id(FK→self — vnořené složky),              │
+│ sort_order(DEFAULT 0), created_at, updated_at                             │
+│ INDEXY: PK(id), KEY(user_id), KEY(parent_id)                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: layout_shares (Sdílení aparatur mezi uživateli)                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, layout_id(FK→saved_layouts), owner_user_id(FK→users),                 │
+│ shared_with_user_id(FK→users), created_at                                 │
+│ INDEXY: PK(id), UNIQUE(layout_id, shared_with_user_id)                    │
+│ SDÍLENÍ: přes párovací ID (@XXXXXX) nebo skupinu (@GXXXXXX)               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: lab_templates (Šablony laboratorních úloh)                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, name, description, difficulty(1–5),                                   │
+│ category, created_by(FK), is_public(DEFAULT 1),                           │
+│ template_graph(longtext JSON NOT NULL — topologická definice),            │
+│ preview_image(longblob), preview_layout_data(JSON),                       │
+│ hints(JSON), scoring_criteria(JSON), created_at, updated_at               │
+│ INDEXY: PK(id), KEY(category, difficulty, is_public, created_by)          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: validation_results (Výsledky validace aparatur)                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, layout_id(FK), template_id(FK), user_id(FK),                          │
+│ is_valid(tinyint), score(0–100),                                          │
+│ validation_details(longtext JSON NOT NULL), validated_at                   │
+│ INDEXY: PK(id), KEY(layout_id, template_id, user_id, is_valid)            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: friends (Přátelství — obousměrná vazba)                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, user_id(FK), friend_user_id(FK), created_at                           │
+│ INDEXY: PK(id), UNIQUE(user_id, friend_user_id)                           │
+│ POZNÁMKA: Při přijetí žádosti INSERT 2 řádky (oba směry)                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: friend_requests (Žádosti o přátelství)                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, sender_id(FK), receiver_id(FK),                                       │
+│ status ENUM('pending','accepted','rejected'), created_at, updated_at       │
+│ INDEXY: PK(id), UNIQUE(sender_id, receiver_id), KEY(status)               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: user_groups (Uživatelské skupiny)                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, owner_user_id(FK), name(varchar100),                                  │
+│ pairing_id(varchar20 UNIQUE, formát @GXXXXXX),                            │
+│ color(DEFAULT '#6b7280'), created_at                                       │
+│ INDEXY: PK(id), UNIQUE(pairing_id), KEY(owner_user_id)                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: user_group_members (Členství ve skupinách)                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, group_id(FK), user_id(FK), added_at                                   │
+│ INDEXY: PK(id), UNIQUE(group_id, user_id)                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKA: troubleshooting_reports (Hlášení problémů)                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ id, user_id(FK),                                                          │
+│ category ENUM('bug','feature','ui','performance','data','other'),          │
+│ description(text NOT NULL), user_agent, ip_address, page_url,             │
+│ status ENUM('new','in_progress','resolved','closed','duplicate'),         │
+│ admin_note, resolved_by(FK), resolved_at, created_at, updated_at          │
+│ INDEXY: PK(id), FK(user_id), FK(resolved_by)                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TABULKY: apparatus, saved_apparatus (Legacy — starší formáty)             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Nahrazeny tabulkou saved_layouts, zachovány pro zpětnou kompatibilitu.    │
+│ apparatus: id, user_id, name, description, data(longtext JSON)            │
+│ saved_apparatus: id, user_id, name, description, apparatus_data(longtext) │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+### 3.3 SQL Pohledy (Views)
+
+  VIEW challenge_stats:
+    Agreguje challenge_tasks LEFT JOIN challenge_ratings
+    Sloupce: id, name, avg_difficulty, avg_duration_rating, avg_overall_rating,
+             rating_count, total_attempts, successful_attempts,
+             success_rate (= successful/total*100), avg_completion_time
+    Filtr: is_active = 1
+
+  VIEW user_total_scores:
+    Agreguje users LEFT JOIN user_challenge_scores
+    Sloupce: user_id, username, total_score (SUM), completed_challenges (COUNT),
+             attempted_challenges (COUNT)
+    Řazení: total_score DESC — použito pro globální žebříček
+
+### 3.4 Trigger
+
+  TRIGGER update_challenge_stats_after_attempt
+    AFTER UPDATE ON challenge_attempts
+    Podmínka: NEW.status IN ('completed','failed') AND OLD.status = 'in_progress'
+    Akce na challenge_tasks:
+      total_attempts += 1
+      successful_attempts += IF(is_correct, 1, 0)
+      avg_completion_time = AVG(duration_seconds) ze všech completed pokusů
+
+### 3.5 Migrace
+
+Migrační skripty v dashboard/migrations/:
+  005_challenge_tasks.sql — Challenge tabulky
+  006_classroom_tasks.sql — Classroom tabulky + sloupce v classes
+
+PHP runnery: run_migration.php, run_challenge_migration.php,
+run_classroom_migration.php — dělí SQL soubor po ';', provádějí statement po statementu.
+
+
+## 4. Backend – Python FastAPI
+
+### 4.1 Vstupní bod (app/main.py — 56 řádků)
+
+Framework FastAPI s Uvicorn ASGI serverem.
+CORS middleware povoluje: tomekst123.synology.me(:444), localhost:3000.
+
+Endpointy:
+  GET  /catalog   → Vrací obsah data/components.yaml (celý katalog komponent)
+  GET  /presets    → Vrací obsah data/presets.yaml (předdefinované aparatury)
+  POST /validate   → Spouští validační pipeline (JSON body)
+  GET  /validate   → Alternativní GET verze validace
+
+### 4.2 Validátor (app/validator.py — 134 řádků)
+
+Validační pipeline (run_all_validations):
+  1. load_yaml()              — Načte YAML (components, compatibility, presets)
+  2. validate_json_schema()   — Validuje proti JSON Schema Draft 2020-12
+  3. index_components()       — Vytvoří {componentId → definition} s indexem konektorů
+  4. build_compat_index()     — Načte pravidla kompatibility do pole
+  5. compatible(a, b, rules)  — Symetrická kontrola kompatibility (type + size)
+  6. validate_domain()        — Kontrola doménových pravidel (reference, aktuálnost)
+  7. Kontrola unikátnosti ID, konzistence konektorů
+
+### 4.3 Závislosti (requirements.txt)
+
+  fastapi==0.115.2, uvicorn[standard]==0.30.6, PyYAML==6.0.2,
+  jsonschema==4.23.0, pydantic==2.9.2
+
+
+## 5. Datové soubory (YAML)
+
+### 5.1 data/components.yaml (2292 řádků — 220+ komponent)
+
+Definice všech laboratorních komponent. Atributy:
+  id, z_index, name, type (assembly|connections|tools|measurement|containers),
+  scale (0.5–1.0), component_source, note_short, note_long (víceřádkový),
+  link_wiki, connectors[] (id, number, x, y, compatibility[{group}])
+
+Příklady: U-trubice, hadice, kádinky (100/250/400/600 ml), Erlenmeyerova baňka,
+Würtzova destilační baňka, kulatá baňka, chladiče (Graham, Dimroth, Friedrichs),
+odměrné válce, byretky, stojan, svorky, Bunsenův hořák, filtrační nálevka,
+Claisen adaptér, Dean-Stark aparatura, teploměr, pipeta, a 200+ dalších.
+
+Grafika: components/{id}.svg (vektor), {id}.png (raster 40×40px), {id}.webp (foto)
+
+### 5.2 data/compatibility.yaml
+
+Pravidla kompatibility konektorů:
+  ground_glass_joint ↔ ground_glass_joint, match: [size] (14/23, 29/32, …)
+  Rozšiřitelné — nový záznam = nové pravidlo.
+
+### 5.3 data/groups.yaml (8 skupin)
+
+  sklenene_nadoby, pripojeni_hadice, chladice, destilacni_nadoby,
+  nastroje_odber, montaz_stojan, pripojeni_zabrus, zdroje_tepla
+
+### 5.4 data/tasks.yaml (5 referenčních úloh)
+
+  simple_join(2/5), tri_join(3/5), filtration_setup(4/5),
+  complex_distillation(5/5), heating_setup(1/5)
+
+### 5.5 data/presets.yaml
+
+Předdefinované aparatury (aktuálně prázdný — připraveno pro rozšíření).
+
+### 5.6 data/aktuality.yaml (13 verzí, od v0.1 po v2.4)
+
+Changelog s barevným kódováním (bg, border, badge).
+Aktuální: v2.3.2 (02.03.2026). Připravujeme: v2.4.
+
+### 5.7 data/edulab_apps.yaml
+
+3 aktivní (Poznávačka, Sandbox, EBEDOX), 4 prepared (kalkulačka, speedrun, …),
+2 externí (Futurebooks UK).
+
+### 5.8 data/helpdesk.yaml
+
+13 videí (5 sekcí), 21 FAQ. YouTube URL parsing (youtu.be + youtube.com).
+
+### 5.9 data/tutorials.yaml
+
+Interaktivní průvodci: index(5 kroků), dashboard(5), workspace, sign-in, sign-up.
+Každý krok: title, text(HTML), icon(Material Symbol), btnPreview(inline HTML).
+
+
+## 6. JSON schémata
+
+  schema/components.schema.json — Draft 2020-12 pro components.yaml
+  schema/presets.schema.json    — Draft 2020-12 pro presets.yaml
+
+
+## 7. Frontend — Souborová struktura
+
+### 7.1 Kořenový adresář (/)
+
+  index.php          — Veřejná landing page (1046 řádků, tmavé téma #050510)
+  docker-compose.yml — Docker stack (5 služeb)
+  Database.sql       — SQL dump (1096 řádků, 27 tabulek)
+  nginx.conf         — Nginx reverse proxy + SSL
+  info.txt           — Tento dokumentační soubor
+  logo.png, pedf_logo.png — Loga (app + PedF UK)
+
+### 7.2 Dashboard (/dashboard/)
+
+  db_config.php, composer.json, package.json, gulpfile.mjs, genezio.yaml, template.html
+
+  includes/
+    auth.php           — Session management (127 řádků):
+                         httponly+secure+samesite=Strict cookies,
+                         session_regenerate_id(true), 30-min timeout,
+                         requireLogin(), logActivity() (deduplikace),
+                         sanitizeInput(), CSRF token (random_bytes(32)),
+                         checkRateLimit() (5 pokusů / 15 min)
+    sidebar.php        — Navigace (250px, Material Symbols, PEDF logo)
+    chemcaptcha.php    — Chemická CAPTCHA (130+ komponent, 3×3 grid,
+                         konfety 8-barev 40-particles, 2 pokusy,
+                         gradient #6366f1→#8b5cf6, shake animace)
+
+  pages/
+    dashboard.php      — Přehled (1273 ř.): 16 DB dotazů, aktuality YAML,
+                         denní pozdrav, liga pozice, pending úkoly
+    classes.php        — Třídy (1974 ř.): CRUD, kód CLASS-ID****,
+                         10 preset barev, materiály, úkoly, CSRF
+    projects.php       — Aparatury: složky, oblíbené, duplikace,
+                         sdílení (@XXXXXX / @GXXXXXX)
+    profile.php        — Profil: přátelé, párovací ID, foto,
+                         heslo, bio, telefon, čas, toggle tutoriálů
+    edulab.php         — EduLAB hub (658 ř.): YAML katalog, filtry,
+                         liga SUM scores, status active/disabled/soon
+    library.php        — Knihovna komponent (7 kategorií, konektory)
+    helpdesk.php       — Nápověda: YAML parser, fulltextový search,
+                         sekční pilulky, YouTube click-to-play,
+                         FAQ akordeon, 21:9 video náhledy
+    league.php         — Liga: top 3 podium animace, ties, SUM/COUNT/AVG
+    sign-in.php        — Přihlášení: rate limiting, CSRF, ChemCaptcha,
+                         animované pozadí (gradient orbs + particles)
+    sign-up.php        — Registrace: kód, role, min 8 znaků, newsletter,
+                         email unikátnost, transakce, auto pairing_id
+    admin.php          — Admin (3 taby): troubleshooting, třídy, uživatelé,
+                         mazání s heslem, kaskádové mazání
+    test.php           — Fotogalerie (1170 ř.): glob() WebP, lightbox,
+                         EXIF orientace (image-orientation: from-image)
+    db-edit.php        — Správa úloh (admin)
+    logout.php         — session_destroy()
+    notifications.php  — Notifikace (template pro budoucí verze)
+
+  api/
+    classroom.php      — REST API tříd (15+ operací): get_classroom,
+                         get_tasks, get_leaderboard, assign_task,
+                         remove_task, save_score, update_classroom,
+                         get_stats, get_grades
+    get_layout_shares.php — Sdílení aparatur
+    lookup_user.php    — Vyhledávání přes pairing_id
+    troubleshooting.php — Bug report (POST JSON, 6 kategorií)
+
+### 7.3 Laboratoř (/lab/)
+
+  workspace.php        — Hlavní workspace (4852 řádků monolith):
+                         PHP(1–122): auth, query params (?layout/?readonly/
+                           ?classroom&task), permission model (own→shared→redirect),
+                           recent layouts (3 newest)
+                         CSS(~2000+ řádků): glassmorphism, 5 breakpoints
+                           (1200/1024/850/768/600px), 10+ animací, connector states
+                         HTML: 3-sloupcový layout (240+canvas+340px),
+                           16 toolbar tlačítek, 5 modálů (save/API config/
+                           validation/challenge/completion), responsive toggle bar
+                         JS: 9 deferred scriptů, globální proměnné, validační
+                           pipeline (5-stage animace), draggable sekce
+
+  app.js               — Centrální orchestrátor (2346 řádků):
+                         currentGroups, catalog, presets, instanceParams(Map),
+                         instanceRotations(Map), drawComponent(), rotační systém
+                         (15° krok, 2D matice, blokace při spojení),
+                         undo/redo (DOM snapshot + DockingEngine state backup)
+
+  information.php      — Detail komponenty: YAML parser, galerie (SVG+fotky),
+                         konektory, kompatibilita, lightbox, keyboard navigace
+  settingsMenu.html    — Nastavení (iframe, 3 taby): Obecné (profil, auto-save),
+                         Vzhled (dark/light, zoom 50–200%), Pokročilé (debug, cache)
+                         postMessage komunikace, localStorage persistování
+
+  api/
+    catalog.php        → Python /catalog (GET proxy)
+    challenges.php     — 15+ akcí: random, get, list, count, start, complete,
+                         validate, validate_classroom, abandon, rate,
+                         get_hint, get_required_components, active_attempt,
+                         completed, submit_feedback
+    presets.php        → Python /presets (GET proxy)
+    save-layout.php    — CRUD: GET(list/detail), POST(create), PUT(update),
+                         DELETE. Permission: own→shares→session_grant
+    validate.php       — PHP validate + proxy → Python:
+                         GET ?templates, GET ?template_id, POST (graph)
+
+  components/          — PHP panely workspace:
+    components-box.php — Katalog (2-sloupcový grid, drag, search SVG ikona)
+    controls-box.php   — Help carousel (8 slidů, keyboard shortcuts)
+    help-box.php, knowledge-box.php, parameters-box.php
+
+  scripts/
+    docking-engine.js  (1466 ř.) — Viz sekce 8.1
+    challenge-system.js (1949 ř.)— Viz sekce 8.3
+    apparatus-manager.js (444 ř.)— CRUD layoutů, URL-based loading
+    saved-layouts.js   (450+ ř.) — Layout serialization/restoration, ID remapping
+    text.js            (550 ř.)  — SVG textové anotace, direct editing
+    task-browser.js    — 5 embedded úloh + YAML fallback
+    settings-overlay.js— iframe inject + postMessage
+    workspace-init.js  — Fetch override (API URL routing), API health check
+
+### 7.4 Komponenty (/components/)
+
+220+ komponent. Formáty: SVG (vektor), PNG (raster 40×40), WebP (fotky).
+CSS: image-orientation: from-image (EXIF oprava WebP).
+
+### 7.5 Includes (kořen)
+
+  includes/component_loader.php — Třída: loadSvg(), getComponentPath(),
+    getThumbnailPath(), componentExists(), loadScalableSvg(), getAvailableComponents()
+    Dual formát: SVG (priorita) + WebP (fallback). Podpora anchor point škálování.
+
+  includes/tutorial.php — Tutoriálový systém:
+    loadTutorialSteps(pageId) → custom YAML parser s cache,
+    renderTutorial(pageId) → HTML overlay, progress dots, button preview,
+    gradient bar (4px, pulsing), Escape closes, DB persistování
+    (users.tutorials_disabled), localStorage (prelab_tutorial_{pageId}),
+    responsive (mobile: 85vh, 95vw), slide-in animace (cubic-bezier)
+
+### 7.6 Kořenové skripty / styly
+
+  css/components.css   — SVG styly (.scalable-component, .anchor-point, loading anim)
+  css/lite-mode.css    — .lite-mode: deaktivace animací, blur, particles, GPU efektů
+  js/lite-mode.js      — IIFE: URL > localStorage, FAB button, auto-retract 1600ms
+  js/external-components.js  — ES6 ExternalComponentHandler: DOMParser, viewBox,
+                               createScalableComponent(), anchor point marker
+  js/workspace-components.js — COMPONENT_CATEGORIES (7 kategorií s ikonami)
+  scripts/app.js       — Kořenový katalog UI (dynamické kategorie, lazy render)
+  scripts/grouping.js  — IIFE seskupování: proximity BFS (100px tolerance),
+                         componentGroups Map, visual feedback (2s)
+
+
+## 8. Klíčové mechanismy — detailně
+
+### 8.1 Docking Engine (lab/scripts/docking-engine.js — 1466 řádků)
+
+IIFE modul: (function(global) { ... })(window)
+
+Konfigurace (CONFIG):
+  SNAP_DISTANCE: 18px          — Automatické přicvaknutí
+  HIGHLIGHT_DISTANCE: 35px     — Zelené zvýraznění
+  CONNECTOR_RADIUS: 8px        — Velikost kresleného konektoru
+  CONNECTOR_COLOR: '#6366f1'   — Volný (indigo)
+  CONNECTOR_PARTIAL: '#a855f7' — Částečně obsazený (fialová)
+  CONNECTOR_HOVER: '#22c55e'   — Blízký kompatibilní (zelená)
+  CONNECTOR_CONNECTED: '#ef4444'— Plně obsazený (červená)
+  CONNECTOR_STROKE: '#ffffff'  — Bílý obrys
+  ANIMATION_DURATION: 120ms    — Snap animace
+
+State:
+  components Map  — instanceId → { componentId, name, scale, zIndex, connectors[] }
+  connections Map — "instA:portA--instB:portB" → { from, to }
+  dragState       — { active, instanceId, startPos, nearbyConnectors[] }
+
+5 stavů konektoru (state machine):
+  FREE       (modrá #3b82f6)    — prázdný single
+  MULTI-FREE (fialová)          — prázdný multi (capacity > 1)
+  PARTIAL    (fialová + počet)  — částečně obsazený multi
+  FULL       (červená #ef4444)  — plně obsazený
+  NEARBY     (zelená + pulse)   — blízký kompatibilní
+
+Algoritmy:
+  a) Proximity Detection — euklidovská vzdálenost, každý pointermove:
+     sqrt((x2-x1)² + (y2-y1)²), filtr < HIGHLIGHT_DISTANCE, sort nearest
+  b) Snap-to-Grid — při pointerup < SNAP_DISTANCE:
+     snap pozice (zarovnání konektorů), 2D rotační matice pro rotované,
+     CSS transition 120ms ease-out, BFS průchod spojeným stromem,
+     zvukový feedback (600Hz sine, Web Audio API)
+  c) Connected Tree Traversal (BFS) — fronta, navštívené Set<instanceId>
+  d) Rotation-Aware Positioning — 2D matice: x'=x*cos-y*sin, y'=x*sin+y*cos
+  e) Multi-connector — capacity field, stavy: empty→partial→full
+
+API (window.DockingEngine):
+  registerComponent(), unregisterComponent(), createConnection(),
+  disconnect(), disconnectAll(), exportConnectionGraph(),
+  importConnectionGraph(), enableDragAndDrop(), getConnections(),
+  getState(), restoreState()
+
+### 8.2 Undo/Redo systém (lab/app.js)
+
+DOM snapshot + DockingEngine state backup:
+  undoStack[], redoStack[], pendingSnapshot
+
+  1. pointerdown → captureUndoSnapshot() → pendingSnapshot (stav PŘED operací)
+  2. pointerup  → push pendingSnapshot do undoStack
+  3. Ctrl+Z     → undoAction(): pop, obnoví innerHTML + DockingEngine state
+  4. Ctrl+Y     → redoAction(): analogicky z redoStack
+
+captureUndoSnapshot() je exponována globálně pro použití dalšími moduly.
+
+### 8.3 Challenge System (lab/scripts/challenge-system.js — 1949 řádků)
+
+Singleton ChallengeSystem s lifecycle:
+  idle → active_attempt → completed / failed / abandoned
+
+Bodování (začíná na 100 bodech, klesá):
+  - Čas:        každých time_penalty_interval sekund (default 30) → -2 body
+  - Neúspěšná validace: wrong_validations × 10 bodů
+  - Nápověda (3 úrovně):  hint1/2/3 → -15 bodů za každou
+  - Speciální nápověda:    -25 bodů (one-time, vloží komponenty na canvas)
+  - Vzorec: currentScore = max(0, 100 - timePenalty - hintPenalty - wrongPenalty)
+
+Nápovědy:
+  hint1 — textová rada (nejmenší penalizace)
+  hint2 — podrobnější text
+  hint3 — grafická nápověda / obrázek
+  special_hint — přímé řešení (největší penalizace, -25 bodů)
+
+Timer: setInterval 1000ms, elapsedSeconds++, MM:SS formát, score bar (% šířka)
+
+Classroom mode:
+  Aktivace: window.CLASSROOM_MODE = true, window.CLASSROOM_CHALLENGE_DATA
+  Výsledky: zápis do classroom_scores + challenge_attempts současně
+
+Persistování:
+  Výsledky → challenge_attempts (via challenges.php API)
+  Nejlepší skóre → user_challenge_scores (INSERT ON DUPLICATE KEY UPDATE)
+  Třídní skóre → classroom_scores
+  localStorage: prelab_completed_challenges, prelab_completed_scores (cache)
+
+API volání (fetch):
+  GET  /api/challenges.php?action=count|completed|active_attempt|random
+  POST /api/challenges.php?action=start|validate|validate_classroom|abandon|submit_feedback
+
+### 8.4 Apparatus Manager (lab/scripts/apparatus-manager.js — 444 řádků)
+
+ES6 třída pro CRUD:
+  getCurrentLayoutData() — iteruje currentGroups, serializuje pozice
+    (relative k referenčnímu bodu), rotace, parametry, texty
+  save(name, data)  → POST /lab/api/save-layout.php
+  load(id)          → GET  /lab/api/save-layout.php?id=...
+  delete(id)        → DELETE /lab/api/save-layout.php?id=...
+  checkUrlForLayout()— parsuje ?load_layout=ID, čeká na katalog (max 100 pokusů)
+
+### 8.5 Saved Layouts (lab/scripts/saved-layouts.js — 450+ řádků)
+
+IIFE modul pro layout serialization / restoration:
+
+  collectLayoutData() — pro každou instanci:
+    čte transform (authoritative), fallback meta.at,
+    instanceRotations, text properties, component params
+
+  renderSavedLayout(layout):
+    1. Čeká na katalog (polling, max 15s)
+    2. clearSVG() → vymaže canvas
+    3. Pro každou komponentu: nové instanceId (timestamp+random),
+       idMapping: old→new, drawComponentAsync(), store rotace+params PŘED rendere
+    4. Restore texts: SVG <text> elementy, drag handlery
+    5. remapConnectionGraph(): přemapuje edges s novým ID mappingem
+
+### 8.6 Text Module (lab/scripts/text.js — 550 řádků)
+
+IIFE pro SVG textové anotace:
+  createTextAt(x, y) — SVG group + text element, text-anchor: middle
+  beginDirectTyping() — přímý vstup klávesnicí (single char, Enter, Backspace)
+  Drag handler (pointerdown/move/up), Delete key smaže instanci
+  Export: window.textModule, window.deselectAllTexts()
+
+### 8.7 Workspace Init (lab/scripts/workspace-init.js — 300 řádků)
+
+  Fetch override — přepisuje window.fetch():
+    /catalog, /presets, /validate → lokální .php proxy nebo remote API
+    Statické soubory → průchod bez úprav
+  validateApiConnection() — health check s 5s timeout, status indikátor
+
+### 8.8 Grouping Module (scripts/grouping.js — 300+ řádků)
+
+IIFE pro seskupování komponent:
+  joinComponents() — findNearbyComponents() (BFS, 100px tolerance),
+    párování skupin (nová / sloučení / přidání),
+    vizuální feedback ('grouped' class, 2s timeout)
+  componentGroups Map<groupId, Set<instanceIds>>
+  instanceToGroup Map<instanceId, groupId>
+
+### 8.9 Validační pipeline (end-to-end)
+
+  1. Uživatel klikne "Ověřit" → toolbar button (zelený, checkbox SVG ikona)
+  2. JS serializuje stav: DockingEngine.exportConnectionGraph() + currentGroups
+  3. POST na lab/api/validate.php (PHP proxy)
+  4. PHP validate.php:
+     a. Pokud template_id: porovná topologii s lab_templates (validateGraph)
+     b. Jinak: přepošle na Python API POST /validate
+  5. Python validator.py: YAML + JSON Schema + kompatibilita + topologie
+  6. Výsledek: { status: "ok"/"error", message, details, errors[], score }
+  7. JS zobrazí validační modál s 5-stupňovou animací:
+     loading spinner → result (success/errors list)
+  8. Pokud ChallengeSystem.activeAttempt: aktualizuje skóre, wrong_validations++
+
+### 8.10 Komponentní systém (Data-Driven Design)
+
+Chování laboratoře je řízeno daty, ne kódem:
+  - Přidání nové komponenty    = editace components.yaml + přidání SVG/PNG/WebP
+  - Přidání výzvy             = INSERT do challenge_tasks (DB)
+  - Přidání presetu           = editace presets.yaml
+  - Přidání EduLAB aktivity   = editace edulab_apps.yaml + kód
+  - Přidání video nápovědy    = editace helpdesk.yaml
+  - Přidání tutoriálu         = editace tutorials.yaml
+
+→ Doménoví experti (učitelé chemie) mohou tvořit obsah pouze editací YAML
+  bez znalosti PHP/JS/Python kódu.
+
+### 8.11 Autentizace a session management
+
+Soubor dashboard/includes/auth.php (127 řádků):
+
+  Session cookie flags:
+    httponly=true, secure=true, samesite='Strict', use_only_cookies=true
+
+  Session fixation protection:
+    session_regenerate_id(true) při prvním přístupu a po přihlášení
+
+  Session timeout: 30 minut ($timeout_duration = 1800)
+    $_SESSION['last_activity'] kontrola při každém požadavku
+
+  CSRF ochrana:
+    Token: bin2hex(random_bytes(32)) → $_SESSION['csrf_token']
+    Validace: všechny POST požadavky porovnávají token z formuláře
+
+  Rate limiting:
+    checkRateLimit($identifier, $maxAttempts = 5, $timeWindow = 900)
+    $_SESSION['rate_limit'][$identifier] = [{timestamp, count}]
+    Po překročení → vrátí false → redirect s chybou
+
+  Activity logging:
+    logActivity($action, $details) → INSERT activity_logs
+    Automatická deduplikace: DELETE FROM activity_logs WHERE user_id AND action
+    (smaže starý záznam stejné akce → předchází nafukování DB)
+
+  Funkce:
+    requireLogin()    — kontrola $_SESSION['user_id'], redirect sign-in
+    getLoginUrl()     — dynamická URL (protocol + host + /dashboard/pages/sign-in.php)
+    sanitizeInput()   — trim + strip_tags + htmlspecialchars
+
+  Role:
+    student — workspace, výzvy, třídy (jako člen), liga
+    teacher — navíc: správa tříd, zadávání úkolů, hodnocení, materiály
+    admin   — navíc: admin.php (troubleshooting, uživatelé, třídy), db-edit.php
+
+### 8.12 Registrační systém (sign-up.php)
+
+  1. Formulář: jméno, email, heslo (min 8 znaků), registrační kód, newsletter
+  2. Validace kódu: registration_codes (max_uses, expires_at, current_uses)
+  3. Role přiřazení: role = registration_codes.role_granted
+  4. Email unikátnost: SELECT COUNT FROM users WHERE email = ?
+  5. Heslo hashování: password_hash($password, PASSWORD_DEFAULT) — bcrypt
+  6. Transakce: BEGIN → INSERT users → UPDATE registration_codes (uses+1) → COMMIT
+  7. Auto-generování pairing_id: @{random6}
+  8. ChemCaptcha ověření před registrací
+  9. Chyba → ROLLBACK, úspěch → redirect sign-in
+
+
+## 9. Stránky — detailní popis
+
+### 9.1 index.php — Veřejná vstupní stránka (1046 řádků)
+
+Tmavé téma (#050510), single-page prezentace. Nevyžaduje přihlášení.
+Inter font, smooth scroll, animated gradient background.
+
+Sekce (shora dolů):
+  1. Navigation  — Fixed header, logo, sekční odkazy, CTA tlačítko (ctaPulse anim)
+  2. Hero         — "Virtuální chemická laboratoř", gradient text, CTA
+  3. Marquee      — Nekonečný scrollující pás (animace 30s linear infinite)
+  4. Aktuality    — Z data/aktuality.yaml (PHP yaml_parse_file), barevné karty
+  5. Showcase 1   — Screenshoty aplikace (border-radius, shadow)
+  6. EduLAB       — Představení EduLAB platformy
+  7. Video        — YouTube embed (iframe, rounded, privacy-enhanced)
+  8. Features     — 6 karet s SVG ikonami (drag&drop, validace, konektory, …)
+  9. Stats        — Živé statistiky z DB (uživatelé, aparatury, výzvy, třídy)
+                    PHP COUNT query přes PDO
+  10. Showcase 2  — Další screenshoty
+  11. CTA         — Výzva k registraci
+  12. Milestones  — Timeline v0.1→v2.3.2 (vertikální čára, kolečka, gradient)
+  13. PedF brand  — Logo a text Pedagogické fakulty UK
+  14. Footer      — Copyright + odkaz na Nápovědu
+
+Animated background: CSS grid pattern, 3 gradient orbs (float anim), particles
+(rise animation, scale/opacity transitions).
+
+Tutorial: renderTutorialFromYaml('index') — 5 kroků (verze, lite mód, nápověda).
+Lite mode: FAB button v pravém dolním rohu (auto-retract).
+
+### 9.2 dashboard.php — Přehled (1273 řádků)
+
+Světlé téma (#f8fafc), hlavní dashboard po přihlášení.
+12-sloupcový CSS Grid responsive design.
+
+16 DB dotazů:
+  totalUsers, newThisWeek, totalClasses, userClasses (owned+enrolled),
+  userLayouts, totalLayouts, activeUsers24h, sharedLayouts,
+  userTotalPoints, userGroupsCount, leaguePosition (ranking s ties),
+  totalComponents (YAML regex), pendingAssignments, pendingClassroomTasks,
+  recentLayouts (5 newest), sharedLayoutsMeta
+
+Funkce:
+  - Denní pozdrav (00–12 ráno, 12–18 odpoledne, 18–24 večer)
+  - Statistické karty s čísly a ikonami
+  - Aktuality z YAML s filtrováním a badge
+  - Kompatibilita infografika (jak fungují konektory)
+  - Pending úkolů (UNION class_assignments + classroom_tasks, LIMIT 10)
+  - Footer: 4-sloupcový grid (About, Rychlé odkazy, Podpora, Instituce)
+
+### 9.3 classes.php — Správa tříd (1974 řádků)
+
+Kompletní CRUD pro třídy:
+  Učitel:
+  - Vytvoření: název, předmět, popis, max studentů → generuje kód CLASS-{id}{4 random}
+  - 10 preset barev (#111827, #1e40af, #059669, #dc2626, #7c3aed, …)
+  - Správa členů: přidání/odebrání studentů
+  - Sdílení materiálů: titul + URL (studenti vidí jen titul)
+  - Třídní úkoly: přiřazení výzvy z challenge_tasks, termín (due_date),
+    násobitel bodů (points_multiplier), sledování plnění (tabulka skóre)
+  - Leaderboard per třída: SUM(classroom_scores.score), řazení DESC
+
+  Student:
+  - Přihlášení ke třídě zadáním kódu (validace existence + kapacity)
+  - Přehled zapsaných tříd (vlastní barevné téma)
+  - Plnění úkolů → klik → workspace.php?classroom=ID&task=ID
+
+CSRF ochrana na všech POST akcích. Overflow řešení pro dlouhý obsah.
+
+### 9.4 edulab.php — EduLAB hub (658 řádků)
+
+Katalog z data/edulab_apps.yaml. Header se zpětným tlačítkem.
+Filtrování podle kategorií. Liga (SUM user_challenge_scores.best_score).
+Aplikace zobrazeny jako karty se statusem (active/disabled/soon + tag_class).
+Footer: shodný s dashboardem.
+
+### 9.5 helpdesk.php — Nápověda
+
+Světlé téma s fialovým hero bannerem. Custom YAML parser pro helpdesk.yaml.
+
+Funkce:
+  - Search: Fulltextové vyhledávání (keywords + title + description)
+  - Section pills: Navigační pilulky s Material Symbols ikonami
+    (login, school, science, emoji_events, quiz, help)
+  - Video tutoriály: Karty s YouTube thumbnail (21:9 aspect ratio),
+    click-to-play (iframe replace na youtube-nocookie.com)
+  - FAQ akordeon: Klik na otázku → rozbalí/sbalí odpověď (toggleFaq JS)
+  - Tags: Barevné štítky klíčových slov
+  - YouTube URL konverze: zpracování youtu.be i youtube.com formátů
+  - Footer: Shodný 4-sloupcový grid
+
+### 9.6 league.php — Ligová tabulka
+
+Top 3 podium display (animované CSS — scale, gold/silver/bronze gradient).
+Ranking algoritmus s vazbami (ties): stejné skóre = stejná pozice.
+Sloupoce: pozice, jméno, total_score (SUM), completed_challenges (COUNT).
+VIEW user_total_scores pro efektivní dotaz.
+
+### 9.7 test.php — Fotogalerie komponent (1170 řádků)
+
+Galerie reálných fotografií:
+  PHP: glob('components/*.webp'), mapování na components.yaml
+  JS: Grid karet, filtr, vyhledávání, lightbox (fullscreen overlay)
+  CSS: image-orientation: from-image (EXIF oprava WebP)
+
+### 9.8 admin.php — Administrace (pouze admin)
+
+Přístup: email tomekstepan@seznam.cz + fallback login formulář.
+
+3 taby:
+  1. Troubleshooting — reporty (ID, user, kategorie badge, popis, status, datum,
+     browser info). Delete s potvrzením hesla.
+  2. Třídy — všechny systémové (ID, název, kód, předmět, učitel, studenti, datum).
+     Kaskádové mazání.
+  3. Uživatelé — všichni (ID, jméno, email, role badge, projekty, třídy, datum).
+     Nelze smazat sebe. Kaskádové mazání (layouts, class_students, activity_logs,
+     scores, shares).
+
+Dark header gradient (#374151→#1f2937), responsive tables, badge system.
+
+### 9.9 workspace.php — Laboratoř (4852 řádků)
+
+Hlavní pracovní prostředí — monolitický soubor (PHP+CSS+HTML+JS inline).
+
+Toolbar (16 tlačítek):
+  Ověřit (zelený), Undo (Ctrl+Z), Redo (Ctrl+Y), Fit All (vycentrovat),
+  Recompose (přeskupit), Toggle Connectors (zobrazit/skrýt),
+  Zoom In (×1.2), Zoom Out (÷1.2), Save (uložit), Export (JSON),
+  Help (→ helpdesk.php), Settings (disabled placeholder),
+  Disconnect All (červený), + Preset Select dropdown
+
+Panely:
+  Levý (#leftStack, 240px): Katalog komponent, Parametry, Konektory
+  Střed (canvas, #canvasWrap): SVG pracovní plocha (viewport, nekonečný)
+  Pravý (#rightStack, 340px): Výzvy (normální/classroom), Znalosti (knowledge box)
+
+Modály (5):
+  Save Layout — název (required) + popis + 3 tlačítka
+  API Config — URL input (default "api") + validation status
+  Validation — 2 stavy: loading spinner → results (success/error list)
+  Challenge — header + body (zadání) + footer (start button)
+  Completion — trophy animace + konfety + 5-star rating + comment textarea
+
+Responsivita:
+  ≤1024px: panely se skládají, toggle bar se zobrazí
+  ≤768px: toolbar se zmenší, panely přes overlay
+  ≤600px: mobilní úpravy
+
+Read-only banner: modrý gradient s jménem autora (pokud ?readonly=1).
+
+
+## 10. API endpointy — kompletní přehled
+
+### 10.1 Python API (FastAPI, port 8080)
+
+  GET  /catalog     → components.yaml (celý katalog)
+  GET  /presets      → presets.yaml
+  POST /validate    → run_all_validations() (JSON: mode, components, connections)
+  GET  /validate    → Alternativní GET validace
+
+### 10.2 PHP API — Lab (lab/api/)
+
+  catalog.php       — GET proxy → Python /catalog
+  presets.php       — GET proxy → Python /presets
+  validate.php      — GET ?templates → seznam lab_templates
+                      GET ?template_id=X → detail šablony
+                      GET ?layout_id=X&template_id=Y → validace uloženého
+                      POST → validace connection_graph payloadu
+
+  save-layout.php   — GET (seznam vlastních layoutů)
+                      GET ?id=X (detail + permission check: own/shared/session)
+                      POST (create: name, description, layout_data, connection_graph)
+                      PUT (update: jen vlastní)
+                      DELETE ?id=X (smazání: jen vlastní)
+
+  challenges.php    — GET ?action=random → náhodná výzva (mimo completed)
+                      GET ?action=get&id=X → konkrétní výzva
+                      GET ?action=list → všechny aktivní
+                      GET ?action=count → počet výzev
+                      GET ?action=leaderboard → žebříček
+                      GET ?action=completed → splněné (user)
+                      GET ?action=active_attempt → aktuální in_progress pokus
+                      POST ?action=start → nový attempt (challenge_attempts INSERT)
+                      POST ?action=complete → dokončení (update score, is_correct)
+                      POST ?action=validate → validace aparatury proti referenci
+                      POST ?action=validate_classroom → classroom validace
+                      POST ?action=abandon → status='abandoned'
+                      POST ?action=rate → hodnocení (difficulty, duration, overall)
+                      POST ?action=submit_feedback → komentář + rating
+                      GET ?action=get_hint&id=X → nápověda z hints JSON
+                      GET ?action=get_required_components → referenční komponenty
+
+  apparatus.php     — Legacy CRUD (starší formát, zachováno pro kompatibilitu)
+
+### 10.3 PHP API — Dashboard (dashboard/api/)
+
+  classroom.php     — GET ?action=get_classroom&id=X → detail třídy
+                      GET ?action=get_tasks&classroom_id=X → úlohy třídy
+                      GET ?action=get_leaderboard&classroom_id=X → žebříček třídy
+                      GET ?action=get_stats&classroom_id=X → statistiky třídy
+                      GET ?action=get_grades&classroom_id=X → známky studentů
+                      POST ?action=assign_task → přiřazení úlohy (teacher only)
+                      POST ?action=remove_task → odebrání úlohy (teacher only)
+                      POST ?action=save_score → zápis skóre
+                      POST ?action=update_classroom → aktualizace třídy
+
+  get_layout_shares.php — GET → sdílené aparatury pro uživatele
+                          POST → vytvoření sdílení (pairing_id → user lookup)
+
+  lookup_user.php   — GET ?pairing_id=@XXXXXX → vyhledání uživatele/skupiny
+                      Rozlišuje: @X (user) vs @GX (skupina)
+
+  troubleshooting.php — POST (JSON: category, description, user_agent, ip_address)
+                        Kategorie: bug/feature/ui/performance/data/other
+                        Status: new → in_progress → resolved/closed/duplicate
+
+
+## 11. Bezpečnost
+
+### 11.1 Autentizace
+  - Password hashing: PASSWORD_DEFAULT (bcrypt, cost factor automaticky)
+  - Session: httponly, secure, samesite=Strict cookies
+  - Session fixation: session_regenerate_id(true) při přihlášení
+  - Session timeout: 30 minut neaktivity (kontrola každý request)
+  - Rate limiting: max 5 pokusů / 15 minut na přihlášení
+
+### 11.2 Ochrana proti útokům
+  - CSRF: Token (bin2hex(random_bytes(32))) na všech POST formulářích
+  - XSS: htmlspecialchars(ENT_QUOTES, UTF-8) na výstupech, sanitizeInput()
+  - SQL injection: PDO prepared statements (EMULATE_PREPARES=false)
+  - SameSite cookies: Strict (ochrana proti CSRF přes cookies)
+  - ChemCaptcha: Anti-bot na registraci/přihlášení
+
+### 11.3 Infrastruktura
+  - SSL/TLS: TLSv1.2+ s vlastním certifikátem
+  - CORS: Nginx hlavičky + FastAPI CORSMiddleware (whitelist domén)
+  - DB credentials: V separátních config souborech, ne inline
+  - Activity logging: Kompletní audit trail (IP, user agent, akce)
+  - Admin ochrana: Hardcoded email + password verify pro admin panel
+  - Permission model: Třístupňový (own → shared → session grant)
+
+
+## 12. Modulová komunikace (JavaScript architektura)
+
+### 12.1 Stavový model — globální proměnné
+
+  window.currentGroups     — {instanceId → {groupEl, meta{ref, at, params}}}
+  window.catalog           — {components[], signatures{}}
+  window.presets           — {presets[]}
+  window.selectedId        — Vybraná instance (string nebo null)
+  window.instanceParams    — Map<instanceId, {paramName→value}>
+  window.instanceRotations — Map<instanceId, angle>
+  window.instanceRotationCenters — Map<instanceId, {x,y}>
+  window.textInstances     — Map<textId, {text, fontSize, bold, ...}>
+
+### 12.2 Komunikační diagram mezi moduly
+
+  app.js (centrální orchestrátor)
+    ↕ window.currentGroups, window.catalog
+    ├→ DockingEngine (konektory, connections Map)
+    │    ↕ exportConnectionGraph(), importConnectionGraph()
+    ├→ ChallengeSystem (lifecycle výzev, scoring)
+    │    ↕ challenges.php API, activeAttempt state
+    ├→ ApparatusManager (save/load/delete layouts)
+    │    ↕ save-layout.php API
+    ├→ SavedLayouts (serialization, ID remapping)
+    │    ↕ idMapping Map, collectLayoutData()
+    ├→ TextModule (SVG textové anotace)
+    │    ↕ textInstances Map
+    ├→ GroupingModule (proximity-based groups)
+    │    ↕ componentGroups Map
+    └→ WorkspaceInit (fetch override, API health)
+
+### 12.3 Pořadí načítání skriptů (závislostu)
+
+  1. external-components.js  — ExternalComponentHandler
+  2. workspace-components.js — COMPONENT_CATEGORIES
+  3. docking-engine.js       — DockingEngine (IIFE)
+  4. grouping.js             — GroupingModule (IIFE)
+  5. text.js                 — TextModule (IIFE)
+  6. app.js                  — Centrální orchestrátor
+  7. challenge-system.js     — ChallengeSystem singleton
+  8. apparatus-manager.js    — ApparatusManager class
+  9. saved-layouts.js        — SavedLayouts IIFE
+  10. task-browser.js        — TaskBrowser
+  11. settings-overlay.js    — Nastavení iframe
+  12. workspace-init.js      — Fetch override, API check
+
+
+## 13. Uživatelské průchody (User Journeys)
+
+### Scénář A: Nový student — první registrace a aparatura
+
+  1.  Návštěve index.php (veřejná landing page, tmavé téma)
+  2.  Tutoriál se zobrazí (5 kroků: uvítání, verze, lite mód, nápověda, průzkum)
+  3.  Klik "Registrace" → sign-up.php
+  4.  Vyplní: jméno, email, heslo (min 8), registrační kód od učitele
+  5.  ChemCaptcha: 3×3 grid, vybere správnou komponentu podle názvu
+  6.  Úspěch → konfety animace → redirect na sign-in.php
+  7.  Přihlášení: email + heslo → session start + session_regenerate_id
+  8.  Dashboard tutoriál (5 kroků: uvítání, první aparatura, ukládání, třídy, EduLAB)
+  9.  Dashboard: statistiky, denní pozdrav, pending úkoly
+  10. Klik "Laboratoř" → workspace.php
+  11. Workspace tutoriál: orientace, panely, toolbar
+  12. Katalog komponent (levý panel): vyhledávání, kategorie, drag na plátno
+  13. DockingEngine: přetahování → zelené zvýraznění → snap (600Hz zvuk)
+  14. Klik "Uložit" → Save Layout modál → název + popis → POST save-layout.php
+  15. Aparatura viditelná v Projekty (projects.php)
+
+### Scénář B: Student plní výzvu
+
+  1.  Přihlášení → Dashboard → Laboratoř (workspace.php)
+  2.  Pravý panel "Výzvy" → task-browser.js načte seznam z challenges.php
+  3.  Výběr výzvy (karta s emoji, obtížností, odhadovaným časem)
+  4.  Klik "Start" → ChallengeSystem.startChallenge():
+      - POST /api/challenges.php?action=start → nový attempt
+      - Timer startuje (setInterval 1000ms)
+      - Score bar = 100 bodů (zelená, plná šířka)
+  5.  Student přetahuje komponenty z katalogu, propojuje konektory
+  6.  Potřebuje nápovědu → klik "Hint 1" → -15 bodů → textová rada
+  7.  Klik "Ověřit" → JS serializuje stav → POST validate
+      - Neúspěch: -10 bodů (wrong_validations++), error list v modálu
+      - Opravuje a zkouší znovu
+  8.  Úspěch: Completion modál → trophy animace + konfety + skóre
+  9.  Hodnocení: 1–5 hvězdiček (difficulty, duration, overall) + komentář
+  10. Výsledky do DB: challenge_attempts, user_challenge_scores (best score)
+  11. Liga pozice se aktualizuje (user_total_scores VIEW)
+
+### Scénář C: Učitel spravuje třídu a zadává úkoly
+
+  1.  Přihlášení (role = teacher) → Dashboard
+  2.  Třídy (classes.php) → "Vytvořit třídu"
+  3.  Formulář: název (Chemie 3.A), předmět, popis, max studentů
+  4.  Systém generuje kód: CLASS-{id}{4 random} (např. CLASS-127845)
+  5.  Učitel sdílí kód studentům (ústně nebo přes materiály)
+  6.  V třídě: klik "Přiřadit úkol"
+  7.  Výběr z challenge_tasks (dropdown), termín (date picker), násobitel bodů
+  8.  INSERT classroom_tasks (classroom_id, task_id, due_date, points_multiplier)
+  9.  Sdílení materiálů: přidání URL + titul (studenti vidí jen titul)
+  10. Sledování: leaderboard třídy → tabulka studentů s body, časy, statusem
+  11. Třídní view: get_stats → počty splněných, průměrné skóre, časy
+
+### Scénář D: Student plní třídní úkol (Classroom Mode)
+
+  1.  Přihlášení → Dashboard → Třídy → vybere svou třídu
+  2.  Vidí seznam přiřazených úkolů (classroom_tasks) s termíny
+  3.  Klik na úkol → workspace.php?classroom=ID&task=ID
+  4.  PHP kontrola: student je člen třídy? Task existuje? → jinak redirect
+  5.  Workspace v classroom režimu:
+      - Hnědý border, class badge v headeru, timer
+      - window.CLASSROOM_MODE = true
+      - window.CLASSROOM_CHALLENGE_DATA = {task data}
+  6.  ChallengeSystem detekuje mode → načte správnou výzvu
+  7.  Po úspěšné validaci:
+      - POST /api/challenges.php?action=validate_classroom
+      - Zápis do classroom_scores (classroom_id, user_id, task_id, score, time)
+      - Zápis do challenge_attempts (standardní záznam)
+  8.  Skóre viditelné v třídním leaderboardu učitelovi
+  9.  Zpět na Dashboard → třída ukazuje aktualizované skóre
+
+### Scénář E: Student sdílí aparaturu s přítelem
+
+  1.  Přihlášení → Projekty (projects.php)
+  2.  Najde svou aparaturu → klik "Sdílet"
+  3.  Zadá párovací ID přítele (@XXXXXX) → lookup_user.php → najde uživatele
+  4.  Potvrdí sdílení → INSERT layout_shares (layout_id, owner, shared_with)
+  5.  Přítel vidí sdílenou aparaturu ve svých Projektech
+  6.  Klik → workspace.php?layout=ID&readonly=1
+  7.  Read-only banner: "Sdíleno uživatelem [jméno]"
+  8.  Přítel může duplikovat → "Duplikovat" → nový saved_layout s jeho user_id
+
+### Scénář F: Uživatel přidává přátele a vytváří skupinu
+
+  1.  Profil (profile.php) → sekce "Přátelé"
+  2.  Zadá párovací ID (@XXXXXX) → lookup_user.php → najde uživatele
+  3.  Klik "Přidat" → INSERT friend_requests (status='pending')
+  4.  Přítel vidí žádost v profilu → přijme/odmítne
+  5.  Přijetí: friend_requests.status = 'accepted'
+      + INSERT friends (2 řádky — oba směry)
+  6.  Vytvoření skupiny: název + barva → INSERT user_groups (pairing_id @GXXXXXX)
+  7.  Přidání členů do skupiny → INSERT user_group_members
+  8.  Sdílení s celou skupinou: zadá @GXXXXXX místo @XXXXXX
+      → aparatura sdílena se všemi členy
+
+### Scénář G: Uživatel hledá pomoc
+
+  1.  Klik "Nápověda" (footer dashboard / edulab / toolbar workspace / index)
+  2.  helpdesk.php → fialový hero s vyhledávacím polem
+  3.  Zadá klíčové slovo (např. "konektory") → filtrují se FAQ i videa
+  4.  Section pills → klik "Laboratoř" → vidí jen videa o workspace
+  5.  Klik na video thumbnail → iframe replace (YouTube, privacy-enhanced)
+  6.  FAQ akordeon → klik na otázku → rozbalí odpověď
+  7.  Nenašel odpověď → kontakt: tomekstepan@seznam.cz
+
+### Scénář H: Uživatel nahlásí problém (bug report)
+
+  1.  V helpdesku nebo dashboardu → sekce "Nahlásit problém"
+  2.  Formulář: kategorie (bug/feature/ui/performance/data/other), popis
+  3.  POST troubleshooting.php → INSERT troubleshooting_reports
+      (+ automaticky user_agent, ip_address, page_url)
+  4.  Admin vidí report v admin.php → tab Troubleshooting
+  5.  Admin může: přidat poznámku, změnit status (new→in_progress→resolved)
+  6.  Smazání reportu s potvrzením hesla
+
+### Scénář I: Nový uživatel s pomalým zařízením (Lite Mode)
+
+  1.  Otevře index.php → stránka se seká (animace, particles, backdrop-blur)
+  2.  Tutoriál krok 3: "Zapněte Lite mód"
+  3.  Klik na FAB button vpravo dole (šedé kolečko / fialové)
+  4.  body.lite-mode se aktivuje → deaktivace animací, particles, blur
+  5.  ~40% rychlejší načítání
+  6.  URL aktualizována: ?lite=1 (persist přes refresh)
+  7.  localStorage: prelab_lite_mode = true (persist přes session)
+  8.  Ikona se změní: "auto_fix_high" → "visibility_off"
+  9.  Přepnutí zpět: klik na FAB → deaktivace lite mode
+
+### Scénář J: Učitel kontroluje EduLAB aktivitu
+
+  1.  Přihlášení → EduLAB (edulab.php)
+  2.  Vidí katalog mini-aplikací (Poznávačka, Sandbox, EBEDOX)
+  3.  Liga blok: celkový leaderboard (SUM scores z user_challenge_scores)
+  4.  Klik "Poznávačka" → test.php (fotogalerie komponent, 3 herní módy)
+  5.  Student hraje → identifikuje komponentu z fotky → body
+  6.  Body se zapisují do user_challenge_scores → liga se aktualizuje
+
+### Scénář K: Student zkoumá komponentu v knihovně
+
+  1.  Dashboard → Knihovna (library.php)
+  2.  7 kategorií: Nádoby, Přístroje, Nástroje, Měřidla, …
+  3.  Klik na kategorii → dlaždice s komponentami
+  4.  Klik na komponentu → information.php:
+      - Galerie: SVG vektor + WebP fotografie (lightbox, fullscreen)
+      - Technické specifikace: ID, typ, zdroj
+      - Konektory: seznam s pozicemi a kompatibilitou
+      - Podobné komponenty: grid stejného typu
+      - Externí odkazy: Wikipedia, EBEDOX
+  5.  Klik "Přejít do laboratoře" → workspace.php
+
+
+## 14. Nasazení a provoz
+
+### 14.1 Hostování
+  - Hardware: Synology NAS (Kobyla_NAS), Docker-ready
+  - Orchestrace: Docker Compose (docker-compose up -d)
+  - SSL certifikáty: /ssl/ adresář (cert.pem, privkey.pem, chain.pem)
+  - Doménové jméno: db.tomeklab.cz (alias tomekst123.synology.me)
+  - Port: 444 (→ 443 interně v Nginx kontejneru)
+
+### 14.2 Údržba
+  - phpMyAdmin: port 8081 (přímý přístup k DB)
+  - Activity logs: audit trail v DB (akce, IP, user agent, čas)
+  - Database.sql: exportovatelný backup schématu + dat
+  - docker-compose logs: monitoring kontejnerů
+  - Migrace: PHP runnery (run_*_migration.php)
+  - Troubleshooting reports: admin.php tab s kategorizací
+
+### 14.3 Rozšiřování obsahu (bez programování)
+  - Nová komponenta    → components.yaml + SVG/PNG/WebP obrázky
+  - Nové pravidlo      → compatibility.yaml
+  - Nová výzva         → INSERT challenge_tasks (DB) nebo db-edit.php
+  - Nový preset        → presets.yaml
+  - Nový EduLAB kvíz   → edulab_apps.yaml + kód aplikace
+  - Nové video          → helpdesk.yaml
+  - Nový tutoriál       → tutorials.yaml
+  - Nová aktualita      → aktuality.yaml
+
+→ Systém je navržen tak, aby obsah mohli tvořit doménoví experti (učitelé chemie)
+  se základní znalostí YAML, bez nutnosti zasahovat do PHP/JS/Python kódu.
+
+
+## 15. Verze a changelog
+
+  v0.1     (02/2025)  — Prototyp: statické SVG, grid strategy, proof of concept
+  v1.0     (10/2025)  — Gridový workspace, drag&drop, základní sada komponent
+  v1.1     (12/2025)  — Dashboard, ukládání layoutů, uživatelské účty
+  v1.2     (12/2025)  — Zoom/pan, konektory, YAML schéma, Docking Engine
+  v1.5     (01/2026)  — EduLAB hub, Poznávačka, preset systém, Python API
+  v2.0     (02/2026)  — Redesign dashboardu (12-sloupcový Grid), liga, plovoucí panely
+  v2.1     (02/2026)  — Classroom tasks, vylepšené validace, knowledge panel
+  v2.2     (02/2026)  — Redesign EduLAB, animace karet, podmínky užití
+  v2.2.1   (02/2026)  — Aktuality na dashboard, plovoucí panely, černá hlavička
+  v2.3.0   (21.02.26) — ChemCaptcha, přepracované statistiky, nová landing page
+  v2.3.1   (25.02.26) — Oprava nesplněných úkolů, WebP podpora, responsivita
+  v2.3.2   (02.03.26) — Tutoriálový systém, sdílené aparatury, plovoucí nápověda,
+                         lite mód opravy, helpdesk 21:9, changelog
+  v2.4     (plán)     — EduLAB mini-hry, sdílení mezi třídami, notifikace,
+                         pokročilé statistiky, export do PDF
+
+
+## 16. Statistiky kódu
+
+### 16.1 Řádky kódu (přibližné)
+
+  workspace.php           4 852 řádků   (PHP+CSS+HTML+JS monolith)
+  app.js                  2 346 řádků   (centrální orchestrátor)
+  challenge-system.js     1 949 řádků   (challenge lifecycle)
+  classes.php             1 974 řádků   (classroom management)
+  docking-engine.js       1 466 řádků   (connector engine)
+  dashboard.php           1 273 řádků   (hlavní přehled)
+  test.php                1 170 řádků   (fotogalerie)
+  Database.sql            1 096 řádků   (databázové schéma)
+  index.php               1 046 řádků   (landing page)
+  components.yaml         2 292 řádků   (katalog 220+ komponent)
+  text.js                   550 řádků   (text annotations)
+  saved-layouts.js          450 řádků   (layout I/O)
+  apparatus-manager.js      444 řádků   (CRUD)
+  workspace-init.js         300 řádků   (fetch override)
+  grouping.js               300 řádků   (proximity groups)
+
+### 16.2 Celkové počty
+
+  PHP soubory:             ~35
+  JavaScript moduly:       ~13
+  YAML datové soubory:      9
+  JSON schémata:            2
+  SQL soubory:              3
+  CSS/SCSS soubory:        ~10
+  Grafické soubory:       660+ (220 × 3 formáty)
+  Databázové tabulky:      27 + 2 views + 1 trigger
+  API endpointů:          ~40 (Python + PHP)
+
+### 16.3 Architekturní vzory
+
+  - Data-Driven Design:    Chování řízeno YAML soubory, ne kódem
+  - IIFE Module Pattern:   DockingEngine, TextModule, GroupingModule, LiteMode
+  - Singleton:             ChallengeSystem (globální stav výzvy)
+  - ES6 Class:             ApparatusManager, ExternalComponentHandler
+  - Proxy Pattern:         PHP API soubory forwadují na Python API
+  - Observer:              DockingEngine → onConnectionChange callback
+  - State Machine:         Connector states (free→partial→full→nearby)
+  - DOM Snapshot:          Undo/redo systém (innerHTML + engine state)
+  - BFS Traversal:         Connected component tree, proximity grouping
+  - Fetch Override:        workspace-init.js přepisuje window.fetch
+
+
+## 17. Klíčové designové rozhodnutí (pro diplomovou práci)
+
+### 17.1 Proč Vanilla JavaScript (žádný framework)?
+  - Nezávislost na frameworkových verzích a migracích
+  - Plná kontrola nad SVG DOM (React/Vue komplikuje SVG interakci)
+  - Menší bundle size (žádný runtime overhead)
+  - Vzdělávací hodnota (studenti vidí čisté JS API)
+
+### 17.2 Proč YAML místo JSON pro data?
+  - Čitelnější pro netechnické uživatele (učitelé chemie)
+  - Podpora víceřádkových popisů (note_long s blokovým stylem "|")
+  - Komentáře (JSON neumožňuje komentovat konfiguraci)
+  - Python YAML parser (PyYAML) a PHP (yaml_parse_file + custom parser)
+
+### 17.3 Proč dvoujazyčný backend (PHP + Python)?
+  - PHP: Přirozený pro web dashboard, session management, template rendering
+  - Python: Lepší pro validační logiku, JSON Schema, matematické operace
+  - FastAPI: Automatická dokumentace, async, typování
+  - Docker: Izolace jazykových runtime prostředí v kontejnerech
+
+### 17.4 Proč SVG a ne HTML5 Canvas?
+  - DOM manipulace: SVG elementy jsou součást DOM → snadné CSS styling
+  - Vektory: Bezeztrátový zoom (kritické pro laboratorní diagramy)
+  - Interakce: Nativní pointer events na SVG elementech
+  - Export: SVG export pro tisk a dokumentaci
+  - Accessibility: SVG elementy popsatelné aria atributy
+
+### 17.5 Proč monolitický workspace.php?
+  - Single HTTP request → rychlejší načítání (žádné FOUC)
+  - Inline CSS/JS: bez dalších souborů pro kritické styly
+  - PHP template: server-side rendering podmíněného obsahu (classroom mode)
+  - Trade-off: horší udržovatelnost vs. rychlejší LCP (Largest Contentful Paint)
+
+### 17.6 Proč Data-Driven přístup?
+  - Oddělení obsahu od logiky (Separation of Concerns)
+  - Učitelé mohou přidávat/upravovat komponenty bez programování
+  - Validace dat přes JSON Schema → automatická kontrola konzistence
+  - Snazší testování (data jsou deklarativní, ne imperativní)

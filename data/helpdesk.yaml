@@ -1,0 +1,210 @@
+ 
+ 
+
+videos:
+  - title: "Prvotní registrace a přihlášení"
+    description: "Návod na registraci a přihlášení do aplikace PRELAB. Video ukazuje celý proces od vytvoření účtu po první přihlášení na dashboard."
+    youtube_url: "https://youtu.be/Jxgtelfzfp4"
+    keywords:
+      - přihlášení
+      - registrace
+      - účet
+      - login
+      - heslo
+    section: "Začínáme" 
+
+  - title: "Registrace do systému a přihlášení"
+    description: "Návod na registraci a přihlášení do aplikace PRELAB. Video ukazuje celý proces od vytvoření účtu po první přihlášení na dashboard."
+    youtube_url: "https://youtu.be/Jxgtelfzfp4"
+    keywords:
+      - přihlášení
+      - registrace
+      - účet
+      - login
+      - heslo
+    section: "Přihlášení a registrace"
+
+  - title: "Přihlášení do starších verzí Prelabu"
+    description: "Návod na registraci a přihlášení do staršíchverzí aplikace PRELAB. Video ukazuje celý proces od vytvoření účtu po první přihlášení dojednotlivých verzí."
+    youtube_url: "https://youtu.be/6vr_4mFvHd4"
+    keywords:
+      - přihlášení
+      - registrace
+      - outdated
+      - verze
+      - login
+    section: "Přihlášení a registrace"
+
+  - title: "Tvorba třídy a přidání studentů"
+    description: "Jak vytvořit novou třídu, vygenerovat přístupový kód a přidat studenty. Naučíte se také spravovat členy třídy a měnit nastavení."
+    youtube_url: "https://youtu.be/PWd9baYiA3M"
+    keywords:
+      - třída
+      - studenti
+      - kód
+      - učitel
+      - classroom
+    section: "Správa tříd"
+
+  - title: "Orientace ve Workspace"
+    description: "Přehled pracovního prostředí laboratoře – levý a pravý panel, horní lišta nástrojů, plátno pro sestavování aparatur a navigace mezi sekcemi."
+    youtube_url: "https://youtu.be/CTz3MindPhk"
+    keywords:
+      - workspace
+      - laboratoř
+      - prostředí
+      - panel
+      - plátno
+    section: "Laboratoř"
+
+  - title: "Přidávání komponent na plátno"
+    description: "Jak vybrat komponentu z katalogu, přetáhnout ji na pracovní plochu a umístit ji na požadované místo. Popisuje také změnu velikosti a otáčení."
+    youtube_url: "https://youtu.be/0QUdcwDLsU8"
+    keywords:
+      - komponenty
+      - katalog
+      - přidání
+      - drag
+      - přetažení
+    section: "Laboratoř"
+
+  - title: "Propojování konektorů"
+    description: "Jak správně propojit konektory dvou komponent – přiblížení, zvýraznění a přicvaknutí. Video vysvětluje detekci blízkosti a kompatibilitu konektorů."
+    youtube_url: "https://youtu.be/SYzwjOvRtoc"
+    keywords:
+      - konektory
+      - propojení
+      - spojení
+      - snap
+      - docking
+    section: "Laboratoř"
+
+  - title: "Validace aparatury"
+    description: "Jak ověřit správnost sestavené aparatury pomocí tlačítka Ověřit. Vysvětluje zpětnou vazbu systému – chybové hlášky, skóre a úspěšné dokončení."
+    youtube_url: "https://youtu.be/nBowGq-_0iE"
+    keywords:
+      - validace
+      - ověření
+      - kontrola
+      - chyba
+      - skóre
+    section: "Laboratoř"
+
+  - title: "Jak vypnout tutoriály a nápovědy"
+    description: "Návod na vypnutí průvodců stránkami a interaktivních návodů v aplikaci PRELAB. Video ukazuje, kde najít nastavení tutoriálů, jak je deaktivovat globálně nebo v jednotlivých sekcích."
+    youtube_url: "https://youtu.be/EsqrBJKC3oE"
+    keywords:
+      - tutoriály
+      - nápovědy
+      - průvodce
+      - nastavení
+      - vypnutí
+    section: "Nastavení"
+
+  - title: "Systém výzev a bodování"
+    description: "Jak fungují výzvy (challenges) – výběr úlohy, časový limit, bodování, nápovědy a odeslání výsledku. Obsahuje tipy pro maximalizaci skóre."
+    youtube_url: "https://youtu.be/nBowGq-_0iE"
+    keywords:
+      - výzvy
+      - challenges
+      - body
+      - skóre
+      - úkoly
+      - nápověda
+    section: "Výzvy"
+
+  - title: "Ukládání a načítání aparatur"
+    description: "Jak uložit rozdělanou práci, načíst ji později a exportovat aparaturu. Popis správy uložených aparatur v sekci Moje aparatury na dashboardu."
+    youtube_url: "https://youtu.be/CTz3MindPhk"
+    keywords:
+      - uložení
+      - načtení
+      - export
+      - projekty
+      - aparatura
+    section: "Laboratoř"
+
+faq:
+  - question: "Jak se zaregistruji?"
+    answer: "Klikněte na tlačítko Registrace na úvodní stránce, vyplňte jméno, e-mail a heslo. Po odeslání formuláře budete automaticky přihlášeni."
+
+  - question: "Zapomněl/a jsem heslo – co mám dělat?"
+    answer: "Na přihlašovací stránce klikněte na odkaz „Zapomenuté heslo" a zadejte svůj e-mail. Na e-mail vám přijde odkaz pro obnovení hesla."
+
+  - question: "Jak se připojím ke třídě?"
+    answer: "Na stránce Třídy klikněte na „Připojit se ke třídě" a zadejte kód, který vám dal učitel. Po potvrzení se třída objeví ve vašem přehledu."
+
+  - question: "Proč se mi nezobrazuje video?"
+    answer: "Pokud používáte rozšíření pro blokování reklam (AdBlock, uBlock), může blokovat načítání YouTube videí. Zkuste rozšíření dočasně vypnout."
+
+  - question: "Jak funguje bodování výzev?"
+    answer: "Začínáte na 100 bodech. Body se odečítají za čas strávený nad úlohou, neúspěšné pokusy o validaci a použití nápověd. Cílem je dosáhnout co nejvyššího skóre."
+
+  - question: "Mohu si uložit rozdělanou práci?"
+    answer: "Ano, klikněte na tlačítko Uložit v horní liště workspace. Aparatura se uloží a později ji najdete v sekci Moje aparatury na dashboardu."
+
+  - question: "Jak přidám studenty do třídy?"
+    answer: "Jako učitel vytvořte třídu a sdílejte vygenerovaný kód se studenty. Studenti se pak připojí zadáním tohoto kódu na stránce Třídy."
+
+  - question: "Co znamená chyba při validaci?"
+    answer: "Systém kontroluje správnost zapojení – zda jsou komponenty kompatibilní, zda nejsou volné konektory a zda je zapojení logicky správné. Chybová hláška vám napoví, co opravit."
+
+  - question: "Jak změním profilový obrázek?"
+    answer: "Přejděte na stránku Profil a klikněte na svůj profilový obrázek – zobrazí se tlačítko pro nahrání nového souboru. Podporovány jsou formáty JPG a PNG do 2 MB."
+
+  - question: "Jak funguje Lite mód?"
+    answer: "Lite mód vypne animace pozadí, částice a vizuální efekty, čímž výrazně zrychlí načítání stránek. Aktivujete ho tlačítkem vpravo dole na úvodní stránce. Je šedý (Fancy mód je fialový)."
+
+  - question: "Jak exportuji aparaturu?"
+    answer: "V laboratoři klikněte na tlačítko Export v horní liště. Aparatura se stáhne jako JSON soubor, který můžete sdílet nebo importovat zpět přes tlačítko Import."
+
+  - question: "Co je to EduLAB?"
+    answer: "EduLAB je sada interaktivních vzdělávacích aplikací dostupná z dashboardu – například kvízy z laboratorního nádobí, bezpečnosti v laboratoři a dalších chemických témat."
+
+  - question: "Jak se zobrazí moje skóre učiteli?"
+    answer: "Po splnění výzvy se výsledek automaticky uloží do systému třídy. Učitel vidí skóre a čas splnění ve přehledu výsledků na stránce Třídy."
+
+  - question: "Mohu aparaturu sdílet se spolužáky?"
+    answer: "Ano, z dashboardu (sekce Aparatury) lze aparaturu sdílet odkazem nebo přímo ve třídě. Sdílená aparatura se příjemci zobrazí jako pouze k zobrazení."
+
+  - question: "Proč se komponenty nepřipojí?"
+    answer: "Konektory mají typy – ne každá dvojice je kompatibilní (např. skleněný spoj vs. gumová hadička). Přibližte konektory těsně k sobě; pokud jsou kompatibilní, automaticky se přichytí."
+
+  - question: "Jak fungují skupiny?"
+    answer: "Skupiny slouží učiteli k organizaci žáků – například pro přiřazení různých úloh různým skupinám ve třídě. Nejde o nástroj pro real-time spolupráci nebo sdílení aparatur."
+
+  - question: "Jak zapnu nebo vypnu průvodce stránkami?"
+    answer: "Na stránce Profil najdete sekci Nastavení. Tam přepínačem „Průvodci stránkami" tutoriály zapnete nebo vypnete. Vypnout je lze také přímo v okně průvodce tlačítkem Vypnout."
+
+  - question: "Jak se dostanu zpět z laboratoře na dashboard?"
+    answer: "Klikněte na tlačítko Zpět v levém horním rohu laboratoře. Pokud pracujete s výzvou, systém vás upozorní, že neuložená práce bude ztracena."
+
+  - question: "Jak otočím komponentu?"
+    answer: "Klikněte pravým tlačítkem myši na komponentu na plátně a zvolte „Otočit". Komponenta se otočí o 15°. Opakovaným klikáním lze dosáhnout libovolné orientace."
+
+  - question: "Jak najdu konkrétní komponentu v katalogu?"
+    answer: "Použijte vyhledávací pole ve vrchní části panelu Komponenty vlevo. Stačí zadat část názvu (např. „baňka", „chladič") a katalog se okamžitě filtruje."
+
+  - question: "Co dělat, když se stránka nenačte nebo zamrzne?"
+    answer: "Zkuste obnovit stránku (Ctrl+F5). Pokud problém přetrvává, zkuste jiný prohlížeč nebo aktivujte Lite mód. Chybu můžete nahlásit přes kontaktní formulář v patičce."
+
+  - question: "Kde najdu svůj párovací kód?"
+    answer: "Párovací kód (ID) najdete na stránce Profil. Sdílejte ho s přáteli nebo učitelem, který vás přidává do skupiny nebo třídy."
+
+  - question: "Jak si zkontroluji, která výzva mi zbývá?"
+    answer: "Na dashboardu v sekci „Nesplněné úlohy" najdete přehled výzev zadaných v rámci tříd. Kliknutím na úlohu přejdete přímo do příslušné třídy."
+
+  - question: "Mohu pracovat na výzvě offline?"
+    answer: "Ne, PRELAB vyžaduje připojení k internetu – výsledky se odesílají na server a video nápovědy načítají z YouTube. Bez internetu nelze ani načíst workspace."
+
+  - question: "Jak změním jazyk aplikace?"
+    answer: "PRELAB je momentálně dostupný pouze v češtině. Lokalizace do dalších jazyků je plánována pro budoucí verze."
+
+  - question: "Jak se přihlásím do starší verze PRELABu?"
+    answer: "Na úvodní stránce klikněte na tlačítko s označením starší verze (bp.tomeklab.cz). Přihlašovací údaje jsou stejné jako v aktuální verzi."
+
+  - question: "Jsou moje data v bezpečí?"
+    answer: "Veškerá data jsou uložena na zabezpečeném serveru. Hesla jsou hashována – nikdy se neukládají jako prostý text. Pro citlivé dotazy kontaktujte správce na tomekstepan@seznam.cz."
+
+  - question: "Jak se odhlásím?"
+    answer: "Klikněte na svůj profilový avatar v pravém horním rohu dashboardu a zvolte „Odhlásit se" (Logout)."

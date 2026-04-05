@@ -1,0 +1,286 @@
+ 
+ 
+ 
+ 
+ 
+ 
+
+atoms:
+  H:
+    color: "#FFFFFF"
+    stroke: "#999999"
+    radius: 14
+  O:
+    color: "#FF2020"
+    stroke: "#AA0000"
+    radius: 18
+  N:
+    color: "#3050F8"
+    stroke: "#1A30A0"
+    radius: 18
+  C:
+    color: "#404040"
+    stroke: "#222222"
+    radius: 20
+  Cl:
+    color: "#1FF01F"
+    stroke: "#0FA00F"
+    radius: 22
+  S:
+    color: "#FFC832"
+    stroke: "#B08A00"
+    radius: 20
+  Na:
+    color: "#AB5CF2"
+    stroke: "#7030B0"
+    radius: 22
+  Ca:
+    color: "#3DFF00"
+    stroke: "#2AA000"
+    radius: 24
+  Fe:
+    color: "#E06633"
+    stroke: "#A04020"
+    radius: 22
+
+reactions:
+   
+  - id: water
+    title: "Příprava vody"
+    equation: "2 H₂ + O₂ → 2 H₂O"
+    reactants:
+      - formula: "H₂"
+        coeff: 2
+        atoms:
+          - { element: H, dx: -8, dy: 0 }
+          - { element: H, dx: 8, dy: 0 }
+      - formula: "O₂"
+        coeff: 1
+        atoms:
+          - { element: O, dx: -10, dy: 0 }
+          - { element: O, dx: 10, dy: 0 }
+    products:
+      - formula: "H₂O"
+        coeff: 2
+        atoms:
+          - { element: O, dx: 0, dy: 0 }
+          - { element: H, dx: -14, dy: 12 }
+          - { element: H, dx: 14, dy: 12 }
+
+   
+  - id: ammonia
+    title: "Syntéza amoniaku"
+    equation: "N₂ + 3 H₂ → 2 NH₃"
+    reactants:
+      - formula: "N₂"
+        coeff: 1
+        atoms:
+          - { element: N, dx: -10, dy: 0 }
+          - { element: N, dx: 10, dy: 0 }
+      - formula: "H₂"
+        coeff: 3
+        atoms:
+          - { element: H, dx: -8, dy: 0 }
+          - { element: H, dx: 8, dy: 0 }
+    products:
+      - formula: "NH₃"
+        coeff: 2
+        atoms:
+          - { element: N, dx: 0, dy: 0 }
+          - { element: H, dx: -14, dy: 13 }
+          - { element: H, dx: 14, dy: 13 }
+          - { element: H, dx: 0, dy: -16 }
+
+   
+  - id: methane
+    title: "Spalování metanu"
+    equation: "CH₄ + 2 O₂ → CO₂ + 2 H₂O"
+    reactants:
+      - formula: "CH₄"
+        coeff: 1
+        atoms:
+          - { element: C, dx: 0, dy: 0 }
+          - { element: H, dx: -16, dy: 0 }
+          - { element: H, dx: 16, dy: 0 }
+          - { element: H, dx: 0, dy: -16 }
+          - { element: H, dx: 0, dy: 16 }
+      - formula: "O₂"
+        coeff: 2
+        atoms:
+          - { element: O, dx: -10, dy: 0 }
+          - { element: O, dx: 10, dy: 0 }
+    products:
+      - formula: "CO₂"
+        coeff: 1
+        atoms:
+          - { element: C, dx: 0, dy: 0 }
+          - { element: O, dx: -20, dy: 0 }
+          - { element: O, dx: 20, dy: 0 }
+      - formula: "H₂O"
+        coeff: 2
+        atoms:
+          - { element: O, dx: 0, dy: 0 }
+          - { element: H, dx: -14, dy: 12 }
+          - { element: H, dx: 14, dy: 12 }
+
+   
+  - id: ammonia_combustion
+    title: "Spalování amoniaku"
+    equation: "4 NH₃ + 3 O₂ → 2 N₂ + 6 H₂O"
+    reactants:
+      - formula: "NH₃"
+        coeff: 4
+        atoms:
+          - { element: N, dx: 0, dy: 0 }
+          - { element: H, dx: -14, dy: 13 }
+          - { element: H, dx: 14, dy: 13 }
+          - { element: H, dx: 0, dy: -16 }
+      - formula: "O₂"
+        coeff: 3
+        atoms:
+          - { element: O, dx: -10, dy: 0 }
+          - { element: O, dx: 10, dy: 0 }
+    products:
+      - formula: "N₂"
+        coeff: 2
+        atoms:
+          - { element: N, dx: -10, dy: 0 }
+          - { element: N, dx: 10, dy: 0 }
+      - formula: "H₂O"
+        coeff: 6
+        atoms:
+          - { element: O, dx: 0, dy: 0 }
+          - { element: H, dx: -14, dy: 12 }
+          - { element: H, dx: 14, dy: 12 }
+
+   
+  - id: hcl
+    title: "Syntéza chlorovodíku"
+    equation: "H₂ + Cl₂ → 2 HCl"
+    reactants:
+      - formula: "H₂"
+        coeff: 1
+        atoms:
+          - { element: H, dx: -8, dy: 0 }
+          - { element: H, dx: 8, dy: 0 }
+      - formula: "Cl₂"
+        coeff: 1
+        atoms:
+          - { element: Cl, dx: -12, dy: 0 }
+          - { element: Cl, dx: 12, dy: 0 }
+    products:
+      - formula: "HCl"
+        coeff: 2
+        atoms:
+          - { element: Cl, dx: 0, dy: 0 }
+          - { element: H, dx: 16, dy: 0 }
+
+   
+  - id: carbon_combustion
+    title: "Spalování uhlíku"
+    equation: "C + O₂ → CO₂"
+    reactants:
+      - formula: "C"
+        coeff: 1
+        atoms:
+          - { element: C, dx: 0, dy: 0 }
+      - formula: "O₂"
+        coeff: 1
+        atoms:
+          - { element: O, dx: -10, dy: 0 }
+          - { element: O, dx: 10, dy: 0 }
+    products:
+      - formula: "CO₂"
+        coeff: 1
+        atoms:
+          - { element: C, dx: 0, dy: 0 }
+          - { element: O, dx: -20, dy: 0 }
+          - { element: O, dx: 20, dy: 0 }
+
+   
+  - id: nacl
+    title: "Syntéza chloridu sodného"
+    equation: "2 Na + Cl₂ → 2 NaCl"
+    reactants:
+      - formula: "Na"
+        coeff: 2
+        atoms:
+          - { element: Na, dx: 0, dy: 0 }
+      - formula: "Cl₂"
+        coeff: 1
+        atoms:
+          - { element: Cl, dx: -12, dy: 0 }
+          - { element: Cl, dx: 12, dy: 0 }
+    products:
+      - formula: "NaCl"
+        coeff: 2
+        atoms:
+          - { element: Na, dx: -10, dy: 0 }
+          - { element: Cl, dx: 14, dy: 0 }
+
+   
+  - id: cao
+    title: "Syntéza oxidu vápenatého"
+    equation: "2 Ca + O₂ → 2 CaO"
+    reactants:
+      - formula: "Ca"
+        coeff: 2
+        atoms:
+          - { element: Ca, dx: 0, dy: 0 }
+      - formula: "O₂"
+        coeff: 1
+        atoms:
+          - { element: O, dx: -10, dy: 0 }
+          - { element: O, dx: 10, dy: 0 }
+    products:
+      - formula: "CaO"
+        coeff: 2
+        atoms:
+          - { element: Ca, dx: -12, dy: 0 }
+          - { element: O, dx: 14, dy: 0 }
+
+   
+  - id: so2
+    title: "Spalování síry"
+    equation: "S + O₂ → SO₂"
+    reactants:
+      - formula: "S"
+        coeff: 1
+        atoms:
+          - { element: S, dx: 0, dy: 0 }
+      - formula: "O₂"
+        coeff: 1
+        atoms:
+          - { element: O, dx: -10, dy: 0 }
+          - { element: O, dx: 10, dy: 0 }
+    products:
+      - formula: "SO₂"
+        coeff: 1
+        atoms:
+          - { element: S, dx: 0, dy: 0 }
+          - { element: O, dx: -18, dy: 0 }
+          - { element: O, dx: 18, dy: 0 }
+
+   
+  - id: rust
+    title: "Koroze železa"
+    equation: "4 Fe + 3 O₂ → 2 Fe₂O₃"
+    reactants:
+      - formula: "Fe"
+        coeff: 4
+        atoms:
+          - { element: Fe, dx: 0, dy: 0 }
+      - formula: "O₂"
+        coeff: 3
+        atoms:
+          - { element: O, dx: -10, dy: 0 }
+          - { element: O, dx: 10, dy: 0 }
+    products:
+      - formula: "Fe₂O₃"
+        coeff: 2
+        atoms:
+          - { element: Fe, dx: -14, dy: -8 }
+          - { element: Fe, dx: 14, dy: -8 }
+          - { element: O, dx: -18, dy: 10 }
+          - { element: O, dx: 0, dy: 14 }
+          - { element: O, dx: 18, dy: 10 }

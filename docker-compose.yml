@@ -1,0 +1,81 @@
+services:
+  prelab_api:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./app:/app
+      - ./data:/data:ro
+      - ./schema:/schema:ro
+    expose:
+      - "8080"
+    command: bash -lc "pip install -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8080"
+    restart: unless-stopped
+    depends_on:
+      - prelab_db
+    networks:
+      - prelab_network
+
+  prelab_db:
+    image: mariadb:10.11
+    container_name: prelab_db_service
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: VaseSilneRootHeslo
+      MYSQL_DATABASE: prelab_db
+      MYSQL_USER: prelab_user
+      MYSQL_PASSWORD: VaseSilneUserHeslo
+    ports:
+       
+      - "3306:3306"
+    volumes:
+      - prelab_db_volume:/var/lib/mysql
+    networks:
+      - prelab_network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: prelab_pma_service
+    restart: always
+    depends_on:
+      - prelab_db
+    environment:
+      PMA_HOST: prelab_db
+      PMA_PORT: 3306
+    ports:
+      - "8081:80"
+    networks:
+      - prelab_network
+
+  nginx:
+    image: nginx:alpine
+    container_name: prelab_nginx
+    restart: always
+    ports:
+      - "444:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/ssl/prelab:ro
+       
+      - ./lab:/var/www/html:ro
+    depends_on:
+      - prelab_api
+      - prelab_php
+    networks:
+      - prelab_network
+
+  prelab_php:
+    image: php:8.2-fpm-alpine
+    container_name: prelab_php_service
+    restart: always
+    volumes:
+       
+      - ./lab:/var/www/html:ro
+    networks:
+      - prelab_network
+
+volumes:
+  prelab_db_volume:
+
+networks:
+  prelab_network:
+    driver: bridge

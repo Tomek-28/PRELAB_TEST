@@ -1,0 +1,143 @@
+apps:
+  - id: prepoznavacka
+    name: "LabTech poznávačka - Výběr ze tří"
+    description: "Fixní poznávačka 20 základních pomůcek. Zadání je vždy z této sady, odpovědi jsou vždy výběr ze tří možností."
+    href: "./prepoznavacka.php"
+    target: "_self"
+    type: game
+    status: active
+    image: "../../edulab/images/test3.webp"
+    image_fallback_icon: science
+    tag_label: "Dostupné"
+    tag_class: tag-active
+    arrow_icon: arrow_forward
+
+  - id: poznavacka
+    name: "Poznávačka chemického nádobí"
+    description: "Rozpoznej laboratorní pomůcky podle schémat nebo fotografií. Tři herní módy, ligové body za každé kolo."
+    href: "./test.php"
+    target: "_self"
+    type: game
+    status: active
+    image: "../../edulab/images/test4.webp"
+    image_fallback_icon: science
+    tag_label: "Dostupné"
+    tag_class: tag-active
+    arrow_icon: arrow_forward
+
+  - id: prelab_sandbox
+    name: "PreLAB Sandbox"
+    description: "Virtuální chemická laboratoř – sestavuj aparatury z komponent, propojuj konektory a ověřuj správnost zapojení."
+    href: "../../lab/workspace.php"
+    target: "_self"
+    type: app
+    status: active
+    image: "../../edulab/images/2.webp"
+    image_fallback_icon: science
+    tag_label: "Dostupné"
+    tag_class: tag-active
+    arrow_icon: arrow_forward
+
+  - id: ebedox
+    name: "EBEDOX – Databáze pokusů"
+    description: "Komplexní databáze chemických experimentů s návody, bezpečnostními listy a videi."
+    href: "https://ebedox.cz"
+    target: "_blank"
+    type: link
+    status: active
+    image: "../../edulab/images/ebedox2.webp"
+    image_fallback_icon: menu_book
+    tag_label: "Externí odkaz"
+    tag_class: tag-external
+    arrow_icon: open_in_new
+
+  - id: balance
+    name: "Balancování rovnic"
+    description: "Interaktivní simulace pro modelování chemických rovnic a výpočet limitujícího reaktantu. Naklikej reaktanty a sleduj, co vznikne."
+    href: "../../balance/index.php"
+    target: "_self"
+    type: app
+    status: active
+    image: "../../edulab/images/balance1.webp"
+    image_fallback_icon: balance
+    tag_label: "Ve vývoji"
+    tag_class: tag-soon
+    arrow_icon: arrow_forward
+
+  - id: chemcalc
+    name: "Chemická kalkulačka"
+    description: "Interaktivní kalkulačka pro molární hmotnosti, ředění roztoků a stechiometrické výpočty."
+    href: "#"
+    target: "_self"
+    type: app
+    status: disabled
+    image: "../../edulab/images/calc.webp"
+    image_fallback_icon: calculate
+    tag_label: "6–7/2026"
+    tag_class: tag-soon
+    arrow_icon: arrow_forward
+
+  - id: book1
+    name: "Futurebook Modelové edukační chemické experimenty - IVM"
+    description: "Interaktivní sbírka obsahuje 20 chemických pokusů s videoukázkami a doplňujícími úlohami."
+    href: "https://pedf.cuni.futurebooks.cz/detail-knihy/94-modelove-edukacni-chemicke-experimenty-ivm-i"
+    target: "_blank"
+    type: link
+    status: active
+    image: "../../edulab/images/book1.webp"
+    image_fallback_icon: menu_book
+    tag_label: "Externí odkaz"
+    tag_class: tag-external
+    arrow_icon: open_in_new
+
+  - id: book2
+    name: "Adaptivní e-book pro podporu výuky chemických výpočtů principem převrácené třídy"
+    description: "Uunikátní studijní opora chemické výpočty nabízí stručnou teorii a úlohy s rostoucí náročností, které jsou doplněné o praktické nápovědy."
+    href: "https://pedf.cuni.futurebooks.cz/detail-knihy/96-adaptivni-e-book-pro-podporu-vyuky-chemickych-vypoctu-principem-prevracene-tridy-2"
+    target: "_blank"
+    type: link
+    status: active
+    image: "../../edulab/images/book2.webp"
+    image_fallback_icon: menu_book
+    tag_label: "Externí odkaz"
+    tag_class: tag-external
+    arrow_icon: open_in_new
+
+  - id: speedrun
+    name: "Speedrun názvosloví"
+    description: "Pojmenuj co nejvíce chemických sloučenin na čas. Trénuj systematické i triviální názvosloví."
+    href: "#"
+    target: "_self"
+    type: game
+    status: disabled
+    image: ""
+    image_fallback_icon: speed
+    tag_label: "Brzy"
+    tag_class: tag-soon
+    arrow_icon: arrow_forward
+
+  - id: poznej_vedce
+    name: "Poznej vědce"
+    description: "Poznávačka slavných chemiků a vědců – přiřaď objev k osobnosti a ověř si znalost historie vědy."
+    href: "#"
+    target: "_self"
+    type: game
+    status: disabled
+    image: ""
+    image_fallback_icon: person_search
+    tag_label: "Brzy"
+    tag_class: tag-soon
+    arrow_icon: arrow_forward
+
+  - id: pravda_lez
+    name: "Pravda nebo lež"
+    description: "Je tvrzení o chemii pravdivé, nebo falešné? Rychlá hra na ověření znalostí a odhalení mýtů."
+    href: "#"
+    target: "_self"
+    type: game
+    status: disabled
+    image: ""
+    image_fallback_icon: quiz
+    tag_label: "Brzy"
+    tag_class: tag-soon
+    arrow_icon: arrow_forward

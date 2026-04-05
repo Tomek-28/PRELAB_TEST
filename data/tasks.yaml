@@ -1,0 +1,104 @@
+tasks:
+  - id: simple_join
+    title: Jednoduché spojení dvou baněk 24/29
+    difficulty: 2
+    icon_component: round_flask_250
+    description: |
+      Vytvořte jednoduché spojení mezi kulatou baňkou (250ml) a přijímací baňkou (250ml) pomocí příslušných konektorů 24/29.
+      
+      Postupujte takto:
+      1. Umístěte kulatou baňku na levou stranu pracovní plochy
+      2. Umístěte přijímací baňku napravo od kulaté baňky
+      3. Spojte obě baňky pomocí krčku 24/29
+      
+      Baňky musí být správně propojeny a dotýkat se konektory pro úspěšné splnění úkolu.
+    components:
+      - ref: round_flask_250
+        at: { x: 0, y: 0, rotation: 0 }
+      - ref: receiving_flask_250
+        at: { x: 360, y: 300, rotation: 0 }
+    connections:
+      - from: round_flask_250:neck_24_29
+        to: receiving_flask_250:neck_24_29
+
+  - id: tri_join
+    title: Tři baňky – rozbočení 24/29
+    difficulty: 3
+    icon_component: round_flask_250
+    description: |
+      Vytvořte rozbočovací aparaturu se třemi baňkami pomocí konektorů 24/29.
+      
+      Cíl: Propojte jednu hlavní baňku se dvěma dalšími baňkami tak, aby vzniklo rozbočení.
+    components:
+      - ref: round_flask_250
+        at: { x: 0, y: 0, rotation: 0 }
+      - ref: receiving_flask_250
+        at: { x: 320, y: -160, rotation: 0 }
+      - ref: random_flask_250
+        at: { x: 320, y: 160, rotation: 0 }
+    connections:
+      - from: round_flask_250:neck_24_29
+        to: receiving_flask_250:neck_24_29
+      - from: round_flask_250:neck_24_29
+        to: random_flask_250:neck_24_29
+
+  - id: complex_distillation
+    title: Destilační aparatura
+    difficulty: 5
+    icon_component: distillation_column
+    description: |
+      Sestavte kompletní destilační aparaturu pro separaci směsí.
+      
+      Aparatura musí obsahovat: kolbu, destilační kolonu, kondenzátor a přijímací nádobu.
+    components:
+      - ref: round_flask_500
+        at: { x: 0, y: 200, rotation: 0 }
+      - ref: distillation_column
+        at: { x: 200, y: 0, rotation: 0 }
+      - ref: condenser
+        at: { x: 400, y: 50, rotation: 0 }
+      - ref: receiving_flask_250
+        at: { x: 600, y: 200, rotation: 0 }
+    connections:
+      - from: round_flask_500:neck_24_29
+        to: distillation_column:bottom_24_29
+      - from: distillation_column:top_14_20
+        to: condenser:inlet_14_20
+      - from: condenser:outlet_14_20
+        to: receiving_flask_250:neck_24_29
+
+  - id: filtration_setup
+    title: Filtrační soustava
+    difficulty: 4
+    icon_component: filter_funnel
+    description: |
+      Vytvořte filtrační aparaturu pro oddělení pevných částic od kapaliny.
+      
+      Použijte filtrační nálevku, kádinku a přijímací nádobu.
+    components:
+      - ref: beaker_500
+        at: { x: 0, y: 100, rotation: 0 }
+      - ref: filter_funnel
+        at: { x: 200, y: 0, rotation: 0 }
+      - ref: receiving_flask_500
+        at: { x: 200, y: 200, rotation: 0 }
+    connections:
+      - from: filter_funnel:stem
+        to: receiving_flask_500:neck_24_29
+
+  - id: heating_setup
+    title: Ohřívací aparatura s termostatem
+    difficulty: 1
+    icon_component: heating_mantle
+    description: |
+      Sestavte jednoduchý ohřívací systém s kontrolou teploty.
+      
+      Použijte kulatou baňku, topné hnízdo a teploměr pro monitoring teploty.
+    components:
+      - ref: round_flask_250
+        at: { x: 100, y: 50, rotation: 0 }
+      - ref: heating_mantle
+        at: { x: 100, y: 150, rotation: 0 }
+      - ref: thermometer
+        at: { x: 150, y: 30, rotation: 0 }
+    connections: []

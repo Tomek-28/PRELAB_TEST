@@ -1,0 +1,237 @@
+
+
+
+
+
+
+ 
+.fab-lite {
+    position: fixed;
+    bottom: 32px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    z-index: 9999;
+    text-decoration: none;
+    transform: translateX(calc(100% - 52px));
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 26px 0 0 26px;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4),
+                0 0 30px rgba(99, 102, 241, 0.3),
+                0 0 60px rgba(139, 92, 246, 0.15);
+    overflow: hidden;
+    border: none;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    animation: fancyGlow 2.5s ease-in-out infinite;
+}
+.fab-help ~ .fab-lite,
+.fab-lite.has-help-btn {
+    bottom: 96px;
+}
+.fab-lite:hover,
+.fab-lite:focus {
+    transform: translateX(0);
+    box-shadow: 0 6px 28px rgba(99, 102, 241, 0.5);
+}
+.fab-lite__icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s ease;
+}
+.fab-lite:hover .fab-lite__icon {
+    transform: rotate(60deg);
+}
+.fab-lite__label {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 0 24px 0 0;
+    height: 52px;
+    line-height: 52px;
+    white-space: nowrap;
+}
+
+ 
+body.lite-mode .fab-lite {
+    background: linear-gradient(135deg, #475569, #64748b) !important;
+    box-shadow: 0 4px 20px rgba(71, 85, 105, 0.4) !important;
+    animation: none !important;
+}
+
+@keyframes fancyGlow {
+    0%, 100% {
+        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4),
+                    0 0 30px rgba(99, 102, 241, 0.3),
+                    0 0 60px rgba(139, 92, 246, 0.15);
+    }
+    50% {
+        box-shadow: 0 4px 28px rgba(99, 102, 241, 0.6),
+                    0 0 45px rgba(99, 102, 241, 0.45),
+                    0 0 80px rgba(139, 92, 246, 0.25);
+    }
+}
+
+
+
+
+
+
+
+body.lite-mode,
+body.lite-mode *,
+body.lite-mode *::before,
+body.lite-mode *::after {
+    animation: none !important;
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    transition: none !important;
+    transition-delay: 0s !important;
+    transition-duration: 0s !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    perspective: none !important;
+}
+
+ 
+body.lite-mode .faq-answer {
+    transition: max-height 0.3s ease !important;
+}
+body.lite-mode .faq-item.open .faq-question .material-symbols-rounded {
+    transform: rotate(180deg) !important;
+}
+
+ 
+body.lite-mode .fab-lite {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+ 
+body.lite-mode .fab-help {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+ 
+body.lite-mode .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+ 
+body.lite-mode .particles,
+body.lite-mode .particle,
+body.lite-mode .bg-grid,
+body.lite-mode .bg-glow,
+body.lite-mode .bg-glow--1,
+body.lite-mode .bg-glow--2,
+body.lite-mode .bg-glow--3,
+body.lite-mode #cursorGlow,
+body.lite-mode .cursor-glow,
+body.lite-mode .bg-gradient .bg-orb {
+    display: none !important;
+}
+
+ 
+body.lite-mode .ripple {
+    display: none !important;
+}
+
+ 
+body.lite-mode .gradient,
+body.lite-mode .brand-title,
+body.lite-mode .stat__number,
+body.lite-mode .news-card__version {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+    -webkit-text-fill-color: currentColor !important;
+}
+
+ 
+body.lite-mode .nav-brand__text {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+}
+
+ 
+body.lite-mode .hero::before,
+body.lite-mode .hero::after,
+body.lite-mode .feature-card::before,
+body.lite-mode .cta-box::before,
+body.lite-mode .btn::before,
+body.lite-mode .btn::after,
+body.lite-mode .btn-login::after,
+body.lite-mode .btn-register::after,
+body.lite-mode .btn--primary::before {
+    display: none !important;
+}
+
+ 
+body.lite-mode .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+ 
+body.lite-mode .hero-logo img,
+body.lite-mode .nav-brand img,
+body.lite-mode .brand-logo {
+    filter: none !important;
+    transform: none !important;
+}
+
+ 
+body.lite-mode *:hover,
+body.lite-mode *:focus {
+    transform: none !important;
+}
+
+ 
+body.lite-mode .nav {
+    background: rgba(5, 5, 16, 0.97) !important;
+}
+body.lite-mode .nav.scrolled {
+    background: rgba(5, 5, 16, 0.99) !important;
+}
+
+ 
+body.lite-mode .brand-feature,
+body.lite-mode .brand-stat {
+    background: rgba(255, 255, 255, 0.07) !important;
+}
+
+ 
+body.lite-mode .showcase-card__overlay {
+    opacity: 1 !important;
+}
+
+ 
+body.lite-mode .showcase-card__img,
+body.lite-mode .showcase-card:hover .showcase-card__img,
+body.lite-mode .edulab-img img,
+body.lite-mode .edulab-img:hover img {
+    transform: none !important;
+    transition: none !important;
+}
+
+ 
+body.lite-mode .marquee-track {
+    animation: none !important;
+    transform: none !important;
+}
+
+ 
+body.lite-mode.page-helpdesk .hero::before,
+body.lite-mode.page-helpdesk .hero::after {
+    display: none !important;
+}
